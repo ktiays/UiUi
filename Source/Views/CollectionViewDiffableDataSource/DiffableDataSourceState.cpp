@@ -560,15 +560,23 @@ void SnapshotStorage::reloadSections(std::vector<Identifier> identifiers) {
     commit(std::move(update));
 }
 
-std::vector<Identifier> SnapshotStorage::itemsInSection(const Identifier &section) const {
-    const auto index = state_->sections.indexOf(section);
+namespace {
+
+SectionRanges::Range checkedSectionRange(const State &state, const Identifier &section) {
+    const auto index = state.sections.indexOf(section);
     if (!index) {
         throw std::logic_error(
             "Section identifier was not found. You can verify the section exists by calling the "
             "indexOfSectionIdentifier API (which has O(1) performance)"
         );
     }
-    const auto range = state_->ranges.rangeForSection(*index);
+    return state.ranges.rangeForSection(*index);
+}
+
+} // namespace
+
+std::vector<Identifier> SnapshotStorage::itemsInSection(const Identifier &section) const {
+    const auto range = checkedSectionRange(*state_, section);
     const auto &items = state_->items.values();
     return {
         items.begin() + static_cast<std::ptrdiff_t>(range.location),
@@ -577,7 +585,7 @@ std::vector<Identifier> SnapshotStorage::itemsInSection(const Identifier &sectio
 }
 
 size_t SnapshotStorage::numberOfItemsInSection(const Identifier &section) const {
-    return itemsInSection(section).size();
+    return checkedSectionRange(*state_, section).length;
 }
 
 std::optional<Identifier> SnapshotStorage::sectionContainingItem(const Identifier &item) const {
