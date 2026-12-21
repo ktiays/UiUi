@@ -1,0 +1,17 @@
+// Created by ktiays on 2026/11/18.
+// Copyright (c) 2026 ktiays. All rights reserved.
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = 'KitGalleryAndroid'
+include ':app'

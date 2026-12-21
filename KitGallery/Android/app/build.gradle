@@ -1,0 +1,40 @@
+// Created by ktiays on 2026/11/18.
+// Copyright (c) 2026 ktiays. All rights reserved.
+plugins {
+    id 'com.android.application'
+}
+android {
+    namespace 'me.ktiays.kitgallery'
+    compileSdk 36
+    ndkVersion '29.0.14206865'
+    defaultConfig {
+        applicationId 'me.ktiays.kitgallery'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '0.1'
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+        externalNativeBuild {
+            cmake {
+                arguments '-DUIUI_BUILD_TESTS=OFF', '-DUIUI_BUILD_ANDROID=ON'
+            }
+        }
+    }
+    sourceSets {
+        main {
+            java.srcDirs += ['../../../Platform/Android/java']
+        }
+    }
+    // Validation libraries are opt-in, local and debug-only; never ship them in release APKs.
+    if (project.hasProperty('iprValidationLayers')) {
+        sourceSets.debug.jniLibs.srcDirs += [project.property('iprValidationLayers')]
+    }
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+            version '3.22.1'
+        }
+    }
+}

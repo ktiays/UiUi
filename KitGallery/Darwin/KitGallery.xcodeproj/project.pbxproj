@@ -1,0 +1,2358 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 110;
+	objects = {
+
+/* Begin PBXFileReference section */
+		002918EFC69E5C5B71BDE36E /* SceneSnapshot.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneSnapshot.h; sourceTree = "<group>"; };
+		0032F2B8F715BF04B6F97FE4 /* LayerContent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LayerContent.h; sourceTree = "<group>"; };
+		01BFF1E7CF6292E85BF9BF5E /* IPRLayerContent.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRLayerContent.mm; sourceTree = "<group>"; };
+		0274008888CD82A44A6B6C30 /* SDGPrecisionTraversal.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDGPrecisionTraversal.h; sourceTree = "<group>"; };
+		038A096BCBE30585477BE5F7 /* clipper.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = clipper.h; sourceTree = "<group>"; };
+		03D15B93681F576170EDAB10 /* clipper.engine.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = clipper.engine.cpp; sourceTree = "<group>"; };
+		03E1D58B91AFC3191CE9EF70 /* IPRColor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRColor.h; sourceTree = "<group>"; };
+		03FBE516BA0C46866659D668 /* IPRSDFLayerEllipseSource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRSDFLayerEllipseSource.h; sourceTree = "<group>"; };
+		0434CD5F2D64C169CB1842FA /* VelocityIntegrator.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VelocityIntegrator.h; sourceTree = "<group>"; };
+		05859E0D9489E823C65095B0 /* SDFLayer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFLayer.h; sourceTree = "<group>"; };
+		060E9437A3EAA6DA3810A633 /* IPRSDFLayerSegmentSource.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRSDFLayerSegmentSource.mm; sourceTree = "<group>"; };
+		071D86DA81CBF4A54C82F69F /* Gaussian.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Gaussian.metal; sourceTree = "<group>"; };
+		0728A74B9D59CC945648FA48 /* FlexUpdate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FlexUpdate.h; sourceTree = "<group>"; };
+		07DB693D37BE68CD0A688737 /* SegmentedControl.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SegmentedControl.cpp; sourceTree = "<group>"; };
+		07F6CF8350485A6D57F600A9 /* ImageDecoder.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ImageDecoder.h; sourceTree = "<group>"; };
+		08CBD682A525CF4F3013E93D /* SDFSourceContent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFSourceContent.h; sourceTree = "<group>"; };
+		0985EF4B41FE399227B00563 /* IPRColorAddFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRColorAddFilter.mm; sourceTree = "<group>"; };
+		0A1BD77E0582D0A861FA5474 /* RenderContext.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = RenderContext.mm; sourceTree = "<group>"; };
+		0A3E1111CCD5009A8BA61F3E /* WindowScene.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WindowScene.h; sourceTree = "<group>"; };
+		0A7427E495F95DC93984097C /* Diagnostics.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Diagnostics.cpp; sourceTree = "<group>"; };
+		0B7DF740DCBFD95AE1C85C30 /* FlexInteraction.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FlexInteraction.h; sourceTree = "<group>"; };
+		0C48A83E46487B50890EE6C6 /* ColorBrightnessFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ColorBrightnessFilter.cpp; sourceTree = "<group>"; };
+		0CF76588BEF6B5905FF040C8 /* SwipeGestureRecognizer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SwipeGestureRecognizer.h; sourceTree = "<group>"; };
+		0E445AC53AABF6685264CDB4 /* SegmentedControl.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SegmentedControl.h; sourceTree = "<group>"; };
+		0E9D1A510A0819AC5E071B51 /* SDFGlassDisplacementFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = SDFGlassDisplacementFilter.mm; sourceTree = "<group>"; };
+		0EF46137526781752A6494A2 /* TabBar.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TabBar.cpp; sourceTree = "<group>"; };
+		0F7F2F57C097C335972AA51C /* OpacityPair.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = OpacityPair.metal; sourceTree = "<group>"; };
+		113E61AE17C88C81474EFBC2 /* MaterialView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MaterialView.h; sourceTree = "<group>"; };
+		1282C71F2962A63B2A4AAD80 /* SDFSource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFSource.h; sourceTree = "<group>"; };
+		1292AC84E6AD82DCADA5C9EC /* IPRLayerContentBridge.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRLayerContentBridge.mm; sourceTree = "<group>"; };
+		1374C38F99A46AE1DB99E9F2 /* Shaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Shaders.metal; sourceTree = "<group>"; };
+		1379A62264E9C0E13FF4BDC8 /* IPRDisplacementMapFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRDisplacementMapFilter.mm; sourceTree = "<group>"; };
+		161374C97F20D5675EDC4B5D /* OpacityPairFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = OpacityPairFilter.mm; sourceTree = "<group>"; };
+		166CD88218777E4920736467 /* KeyFillHighlightFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = KeyFillHighlightFilter.cpp; sourceTree = "<group>"; };
+		16EE233549B770AA110AD247 /* AlphaThresholdFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = AlphaThresholdFilter.cpp; sourceTree = "<group>"; };
+		171EBE6A347F66E7F109AAC7 /* GlassBackgroundFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GlassBackgroundFilter.h; sourceTree = "<group>"; };
+		1750D0D0F1BD694BF9A5553E /* TapGestureRecognizer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TapGestureRecognizer.cpp; sourceTree = "<group>"; };
+		181DBC9BECBA0E16602AC86B /* GlassVisualization.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GlassVisualization.h; sourceTree = "<group>"; };
+		19C074973A139212A4433280 /* MaterialUtilities.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MaterialUtilities.h; sourceTree = "<group>"; };
+		1B208E1867176E9075CD4F22 /* Rect.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Rect.h; sourceTree = "<group>"; };
+		1B4E3403552E2144340AC2AD /* IPRIntrinsicLayerContent.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRIntrinsicLayerContent.mm; sourceTree = "<group>"; };
+		1B6B59E74EF169FC5181479B /* RenderContext.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = RenderContext.cpp; sourceTree = "<group>"; };
+		1BFF1BD5541DB4A9FB8B11B8 /* SDFMath.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFMath.h; sourceTree = "<group>"; };
+		1C8181351BDB6C2F322DCC06 /* Projection.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Projection.h; sourceTree = "<group>"; };
+		1EE3CF8CCBD07D8B58F53427 /* IPRBackdropLayer.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRBackdropLayer.mm; sourceTree = "<group>"; };
+		1FA85DF6A9CBCD1EA899CF07 /* IPRPortalLayer.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRPortalLayer.mm; sourceTree = "<group>"; };
+		2037EA42B4237C3E0325DAB7 /* PathGeometry.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PathGeometry.cpp; sourceTree = "<group>"; };
+		20D1E941395CF8425797F5F1 /* NSBundle+IPRModule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSBundle+IPRModule.h"; sourceTree = "<group>"; };
+		2192360CAABFD3AF1E8752F0 /* ContentView.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ContentView.cpp; sourceTree = "<group>"; };
+		222CA13F182DACC11CC5000F /* PathCache.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PathCache.h; sourceTree = "<group>"; };
+		2352419E8B1032B29EC8EBDF /* KeyFillHighlightFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = KeyFillHighlightFilter.mm; sourceTree = "<group>"; };
+		239E6E10C50611BC0A3677E1 /* LongPressGestureRecognizer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LongPressGestureRecognizer.h; sourceTree = "<group>"; };
+		23DE6C6C09DD3EE794DFF591 /* HoverGestureRecognizer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = HoverGestureRecognizer.cpp; sourceTree = "<group>"; };
+		24295C260BBA8D5359D31A65 /* ColorMatrixFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ColorMatrixFilter.h; sourceTree = "<group>"; };
+		253E0F0000E2101CF242A67A /* IPRBlurFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRBlurFilter.h; sourceTree = "<group>"; };
+		26E1D4E613B8F4788E3A3629 /* VelocityIntegrator.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VelocityIntegrator.cpp; sourceTree = "<group>"; };
+		271311B9BBAE16BC9FCA9B60 /* IPRColorMatrix.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRColorMatrix.h; sourceTree = "<group>"; };
+		278D1E6394BA6C782E838F84 /* LayerOutput.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LayerOutput.h; sourceTree = "<group>"; };
+		295BB8491A31603BA72CB823 /* IPRSDFKeyFillHighlightFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRSDFKeyFillHighlightFilter.h; sourceTree = "<group>"; };
+		29EE1F901A99C4AE65C1A4FC /* IPRLayerRenderer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRLayerRenderer.h; sourceTree = "<group>"; };
+		2A17F7EAF4AF62ECA08C03F8 /* ContentRegistry.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = ContentRegistry.mm; sourceTree = "<group>"; };
+		2A3EA6B7BAC692253108A08D /* FlexPanGestureRecognizer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = FlexPanGestureRecognizer.cpp; sourceTree = "<group>"; };
+		2AE1E7948C9D93E18CBE3FED /* Diagnostics.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Diagnostics.h; sourceTree = "<group>"; };
+		2AE5B8405C3B1A0019323CE2 /* TexturePoolStorage.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TexturePoolStorage.h; sourceTree = "<group>"; };
+		2B01B1D8EE2391395CE69C67 /* DisplacementMapFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DisplacementMapFilter.h; sourceTree = "<group>"; };
+		2DA08BD4123B6E92A2B9D426 /* IPRLayerRenderer.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRLayerRenderer.mm; sourceTree = "<group>"; };
+		2DA51A451E495C72019B9205 /* ColorBrightnessFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ColorBrightnessFilter.h; sourceTree = "<group>"; };
+		2E32CA862BBD6C770B511A36 /* IPRBuiltInFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRBuiltInFilter.mm; sourceTree = "<group>"; };
+		2E57063509960529E33C36C1 /* TexturePool.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = TexturePool.mm; sourceTree = "<group>"; };
+		2E71D7C03FF4767EA6F5D7D9 /* IPRSDFGenerationFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRSDFGenerationFilter.mm; sourceTree = "<group>"; };
+		2F00BEE4E2EF3E43944AED15 /* Image.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Image.cpp; sourceTree = "<group>"; };
+		2F843468F05883182F6EC544 /* ImageContent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ImageContent.h; sourceTree = "<group>"; };
+		2F8BCD6BD717595CF1326E80 /* IPRVariableBlurFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRVariableBlurFilter.h; sourceTree = "<group>"; };
+		2FD7136E1257C8993092BB5C /* IPRPath.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRPath.mm; sourceTree = "<group>"; };
+		2FF9E6111345518BD07FC291 /* SDFSourceRegistry.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = SDFSourceRegistry.mm; sourceTree = "<group>"; };
+		300BC9607F386C1304CF45AA /* IPRGlassBackgroundFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRGlassBackgroundFilter.h; sourceTree = "<group>"; };
+		301DB1331F893BEFD35E89DE /* ContinuousSelectionGestureRecognizer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ContinuousSelectionGestureRecognizer.cpp; sourceTree = "<group>"; };
+		307A37894BA7EB726E4C7D06 /* WindowScene.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WindowScene.cpp; sourceTree = "<group>"; };
+		3141C3B3C213E7F09F28790F /* CornerRadii.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CornerRadii.h; sourceTree = "<group>"; };
+		31547DA9A865D0821C2CC230 /* TextureDescriptor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TextureDescriptor.h; sourceTree = "<group>"; };
+		31C69184AE11B4BAA8B8DB7D /* GlassConfiguration.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GlassConfiguration.h; sourceTree = "<group>"; };
+		31E5758D13FA92ABD79E2702 /* IPRSDFSegmentFieldSource+Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "IPRSDFSegmentFieldSource+Private.h"; sourceTree = "<group>"; };
+		32441C75A9771C6CABFB2396 /* IPRFilter+Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "IPRFilter+Private.h"; sourceTree = "<group>"; };
+		325BDFB4B410C2A37DB0901A /* SDFCompositing.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = SDFCompositing.metal; sourceTree = "<group>"; };
+		3261C6D59463A37085CD88BD /* IPRSDFLayerPathSource.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRSDFLayerPathSource.mm; sourceTree = "<group>"; };
+		32CAAF6FBE87A2353A21B3E0 /* IPRSDFLayerRectangleSource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRSDFLayerRectangleSource.h; sourceTree = "<group>"; };
+		336DDFDD20E7F4B85F45579D /* SDF.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = SDF.metal; sourceTree = "<group>"; };
+		3537667760A10C5F2E7761AB /* ViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ViewController.h; sourceTree = "<group>"; };
+		353E423844219A8E4ACA1646 /* RenderState.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RenderState.h; sourceTree = "<group>"; };
+		359FDF3CAB4B9D69DFF95E87 /* PathSegmentCache.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PathSegmentCache.h; sourceTree = "<group>"; };
+		364F762F6989312FDB24403A /* SDFGeneration.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = SDFGeneration.metal; sourceTree = "<group>"; };
+		367375F19DC2E1C05B849FBC /* GaussianPasses.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GaussianPasses.h; sourceTree = "<group>"; };
+		36DE60BB11D8EE41CA658124 /* IPRSDFKeyFillHighlightFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRSDFKeyFillHighlightFilter.mm; sourceTree = "<group>"; };
+		36F99C00C6962C752B84F8DD /* GlassForeground.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = GlassForeground.metal; sourceTree = "<group>"; };
+		377ECB2CDD1B00924558CE71 /* IPRFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRFilter.mm; sourceTree = "<group>"; };
+		37F3CBDAE856B79779B84B70 /* GaussianPasses.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = GaussianPasses.mm; sourceTree = "<group>"; };
+		3824D8B6D69C132DF2368788 /* RotationGestureRecognizer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = RotationGestureRecognizer.cpp; sourceTree = "<group>"; };
+		38F1C5EDBDB08C23136D6498 /* Switch.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Switch.h; sourceTree = "<group>"; };
+		39411ED8CD37AF7B9D2428E6 /* IPRGlassBackgroundFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRGlassBackgroundFilter.mm; sourceTree = "<group>"; };
+		39747852468203EDFB3A4F13 /* clipper.offset.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = clipper.offset.h; sourceTree = "<group>"; };
+		3AABC8AA35B68BAAA4C20BAB /* UpdateLink.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UpdateLink.h; sourceTree = "<group>"; };
+		3BE73D494887EC699F7BD9E6 /* SDFExpression.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFExpression.h; sourceTree = "<group>"; };
+		3C7F5E2A40EFAFDF89715351 /* KeyFillHighlightConfiguration.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KeyFillHighlightConfiguration.h; sourceTree = "<group>"; };
+		3CBD0BF5F9C2A07D01F92621 /* IPRKeyFillHighlightConfiguration.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRKeyFillHighlightConfiguration.h; sourceTree = "<group>"; };
+		3D01E188B575EBC5F5FADA87 /* IPRLayerContent+Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "IPRLayerContent+Private.h"; sourceTree = "<group>"; };
+		3D5C3415CBEB1A3A72F3CEE9 /* Responder.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Responder.h; sourceTree = "<group>"; };
+		3E04171EDB58B09DDFE797B5 /* AlphaThresholdFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AlphaThresholdFilter.h; sourceTree = "<group>"; };
+		3ED09D5F6513B1F6C7CE2AE5 /* IPRSDFLayerSegmentSource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRSDFLayerSegmentSource.h; sourceTree = "<group>"; };
+		3F8D7E3498861DE9F4F51363 /* AlphaSmoothThresholdFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AlphaSmoothThresholdFilter.h; sourceTree = "<group>"; };
+		410FD6B14468586A29F71A48 /* BlurFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = BlurFilter.cpp; sourceTree = "<group>"; };
+		414D8E742FED949EEA644824 /* ScreenEdgePanGestureRecognizer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ScreenEdgePanGestureRecognizer.h; sourceTree = "<group>"; };
+		4193184B5167E442C66D1D59 /* ResourceBundle.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ResourceBundle.h; sourceTree = "<group>"; };
+		41C9081E762E6EB9687D909D /* GlassForegroundFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = GlassForegroundFilter.mm; sourceTree = "<group>"; };
+		42CFC3822E8AF50D0692C9AA /* UnsupportedImageDecoder.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = UnsupportedImageDecoder.cpp; sourceTree = "<group>"; };
+		4305FEA24E7B20C8E73382B3 /* SDGStorageFormat.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDGStorageFormat.h; sourceTree = "<group>"; };
+		4333AC3B4FFDFCD40BF18AFD /* IPRGlassVisualization.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRGlassVisualization.h; sourceTree = "<group>"; };
+		4364BACA63F727CA8274DE10 /* PinchGestureRecognizer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PinchGestureRecognizer.cpp; sourceTree = "<group>"; };
+		43E851D730778790271C7D48 /* Responder.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Responder.cpp; sourceTree = "<group>"; };
+		449276D8DD38098D07F36726 /* AtlasPolicy.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AtlasPolicy.h; sourceTree = "<group>"; };
+		4493A91E5B73B7320C8181B3 /* Layer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Layer.cpp; sourceTree = "<group>"; };
+		4626252E0B819156A608BD62 /* SceneSnapshot.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SceneSnapshot.cpp; sourceTree = "<group>"; };
+		46819DD70991DD94A26CBE5C /* IPRSDFLayerRoundedRectangleSource.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRSDFLayerRoundedRectangleSource.mm; sourceTree = "<group>"; };
+		489E09F380DC55C817193A3F /* PathFieldKernel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PathFieldKernel.h; sourceTree = "<group>"; };
+		4A047D3893CE6A6D00AAF552 /* IPRBlurFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRBlurFilter.mm; sourceTree = "<group>"; };
+		4A23C8B2E43D3F0D35D9F7DC /* IPRSDFLayerTriangleSource.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRSDFLayerTriangleSource.mm; sourceTree = "<group>"; };
+		4A33631D5887953902C3BC69 /* RasterCache.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RasterCache.h; sourceTree = "<group>"; };
+		4BCA8CF07E15EDD849E63EF8 /* IPRLayerOutput+Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "IPRLayerOutput+Private.h"; sourceTree = "<group>"; };
+		4BF94000A9F30C115C93D8E5 /* SDFFieldMerge.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = SDFFieldMerge.mm; sourceTree = "<group>"; };
+		4C10CD4F04B03FD9EEC84E17 /* clipper.core.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = clipper.core.h; sourceTree = "<group>"; };
+		4D7FA7BA79FBE04BAE433233 /* IPRValueBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRValueBridge.h; sourceTree = "<group>"; };
+		4E4D9A39B83DD7A59BC7C687 /* IPRBuiltInFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRBuiltInFilter.h; sourceTree = "<group>"; };
+		4F149FCE1D369540CDD3528D /* IPRRenderContext.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRRenderContext.mm; sourceTree = "<group>"; };
+		4FEFA8423797D772D1B83EDE /* SDFGlassDisplacementFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SDFGlassDisplacementFilter.cpp; sourceTree = "<group>"; };
+		50D56DCB39127CFEFDBA0794 /* VariableBlurFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VariableBlurFilter.cpp; sourceTree = "<group>"; };
+		50F7C2A3B1267C8A405FE0EC /* AlphaSmoothThreshold.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = AlphaSmoothThreshold.metal; sourceTree = "<group>"; };
+		517288583115D879CA3F1950 /* IPRLayerContentBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRLayerContentBridge.h; sourceTree = "<group>"; };
+		5247804B8863607926CA6084 /* IPRGlassForegroundFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRGlassForegroundFilter.mm; sourceTree = "<group>"; };
+		5331089426D0F34FD8724BC7 /* IPRBackdropLayer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRBackdropLayer.h; sourceTree = "<group>"; };
+		5355E73DAC6B1CF7595FA1D1 /* VariableBlurFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = VariableBlurFilter.mm; sourceTree = "<group>"; };
+		53641B917A5727E63D6C53CC /* LayerGeometry.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LayerGeometry.h; sourceTree = "<group>"; };
+		561F7B19B9264D75BD4A9C34 /* MultiplyColorFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = MultiplyColorFilter.mm; sourceTree = "<group>"; };
+		565C8DAAAEDE7C6D86A53F84 /* IPRSDFLayer.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRSDFLayer.mm; sourceTree = "<group>"; };
+		5665B391D089DF45A8D5969F /* VariableBlur.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = VariableBlur.metal; sourceTree = "<group>"; };
+		5708F401F341AE3FF6CC66AB /* TransformAnalyzer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TransformAnalyzer.h; sourceTree = "<group>"; };
+		574D98C2B065700DD08773C4 /* IPRLayerRenderContent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRLayerRenderContent.h; sourceTree = "<group>"; };
+		576F68554406EE972B212E81 /* SDFVisualizationFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFVisualizationFilter.h; sourceTree = "<group>"; };
+		59499D433364446A8C628604 /* Filter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Filter.h; sourceTree = "<group>"; };
+		59892F02F1546E30F68AF652 /* PathGeometry.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PathGeometry.h; sourceTree = "<group>"; };
+		59A44DFF110A2946D2A4ECC7 /* IPRMultiplyColorFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRMultiplyColorFilter.mm; sourceTree = "<group>"; };
+		59A5342450D3858F40AEACF4 /* IPRTexturePool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRTexturePool.h; sourceTree = "<group>"; };
+		5A3E6D9675AF9456C87F48E6 /* IPRSDFGlassDisplacementFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRSDFGlassDisplacementFilter.h; sourceTree = "<group>"; };
+		5B27B8D3FED22A8B40425EA1 /* DiagnosticSink.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DiagnosticSink.h; sourceTree = "<group>"; };
+		5B3D3657817F5A87730C7FA7 /* FlexInteraction.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = FlexInteraction.cpp; sourceTree = "<group>"; };
+		5B64BF221EF73721F170F708 /* VariableBlurFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VariableBlurFilter.h; sourceTree = "<group>"; };
+		5C383FC6D198870D80FD5EAF /* ScreenEdgePanGestureRecognizer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ScreenEdgePanGestureRecognizer.cpp; sourceTree = "<group>"; };
+		5CF62EFAF555BFB1823EDAB6 /* PinchGestureRecognizer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PinchGestureRecognizer.h; sourceTree = "<group>"; };
+		5D4823C45C4B0617C8E541EC /* IPRRenderContext+Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "IPRRenderContext+Private.h"; sourceTree = "<group>"; };
+		5E946112FA1A737560311C68 /* TabBar.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TabBar.h; sourceTree = "<group>"; };
+		6004A2603479C16D91E60166 /* ItemView.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ItemView.cpp; sourceTree = "<group>"; };
+		6005C09D8449DAF28E42033C /* IPRLayer+Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "IPRLayer+Private.h"; sourceTree = "<group>"; };
+		607B0203507B73550B3D9DAF /* ShapeLayer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShapeLayer.h; sourceTree = "<group>"; };
+		6180B46DCCE9F6A546236E5F /* ColorMatrixFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ColorMatrixFilter.h; sourceTree = "<group>"; };
+		623C90A7D023C83E5F8A8A7B /* PathTopology.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PathTopology.cpp; sourceTree = "<group>"; };
+		62B2FC56C9C7A2809102A090 /* IPROpacityPairFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPROpacityPairFilter.h; sourceTree = "<group>"; };
+		633D1B97A27007A3A39D1988 /* FlexAnimation.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FlexAnimation.h; sourceTree = "<group>"; };
+		63D32EB6195C9CD44A70911E /* ColorBrightnessFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ColorBrightnessFilter.h; sourceTree = "<group>"; };
+		64776C8C5656DB2BBA0A8195 /* SDFSourceContent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFSourceContent.h; sourceTree = "<group>"; };
+		64D13580559A90D37F4A8B06 /* Blur.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Blur.metal; sourceTree = "<group>"; };
+		65193799227E5624B80281C4 /* MaterialUtilities.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MaterialUtilities.h; sourceTree = "<group>"; };
+		6650DC670A6DF5475562D6B9 /* View.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = View.h; sourceTree = "<group>"; };
+		6681B499EF7B0420AB38E28B /* IPRSDFLayerSource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRSDFLayerSource.h; sourceTree = "<group>"; };
+		6793940E1DD6CC1A2B263510 /* IPRVibrantColorMatrixFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRVibrantColorMatrixFilter.mm; sourceTree = "<group>"; };
+		67A31D77F2C47929F52BBC06 /* ContentView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ContentView.h; sourceTree = "<group>"; };
+		68B75824C84CF4959F37FBEF /* ColorAddFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ColorAddFilter.cpp; sourceTree = "<group>"; };
+		69A3520D638DF8CA5AFE0ECC /* IPRAPIAttributes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRAPIAttributes.h; sourceTree = "<group>"; };
+		6A45DEEE30AFCAD2EA334577 /* IPRLayerRenderer+Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "IPRLayerRenderer+Private.h"; sourceTree = "<group>"; };
+		6ABD54C70FC941B7C915EA60 /* LayerPropertyMatching.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = LayerPropertyMatching.cpp; sourceTree = "<group>"; };
+		6B02F99E8CA7970FE7102896 /* clipper.triangulation.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = clipper.triangulation.cpp; sourceTree = "<group>"; };
+		6B491B40FD923A9787D31394 /* IPRSDFSourceBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRSDFSourceBridge.h; sourceTree = "<group>"; };
+		6BC5F3FF615159EA13046BA3 /* GestureEnvironment.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = GestureEnvironment.cpp; sourceTree = "<group>"; };
+		6BECAC00D03934D602CB43ED /* IPRSDFLayer+Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "IPRSDFLayer+Private.h"; sourceTree = "<group>"; };
+		6BFE917B8A92737AFBE407B6 /* ContentRegistry.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ContentRegistry.h; sourceTree = "<group>"; };
+		6D0E21B17BEB6460829DFF06 /* IPRContentEncoding.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRContentEncoding.h; sourceTree = "<group>"; };
+		6DB5D5774692A82C1B59F476 /* MaterialUtilities.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = MaterialUtilities.cpp; sourceTree = "<group>"; };
+		6F359B842CD385A8204F1D56 /* SceneComposition.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SceneComposition.cpp; sourceTree = "<group>"; };
+		70F1C612B682BC46275E52A9 /* Interaction.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Interaction.cpp; sourceTree = "<group>"; };
+		72D21B410AD7495A70DD34F7 /* PathCache.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PathCache.cpp; sourceTree = "<group>"; };
+		72F91C11AF498F9C9D1D633E /* Event.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Event.h; sourceTree = "<group>"; };
+		730993DDB84F237B9AC74227 /* IPRGlassConfiguration.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRGlassConfiguration.h; sourceTree = "<group>"; };
+		746150ACB8B79CA43B5E3829 /* IPRLayerRenderContent.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRLayerRenderContent.mm; sourceTree = "<group>"; };
+		74A7828BB00C97ABCEFA16BA /* SDGPrecisionTraversal.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SDGPrecisionTraversal.cpp; sourceTree = "<group>"; };
+		74E7DC0E8CA7B435EDD934D8 /* SDGPrecision.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDGPrecision.h; sourceTree = "<group>"; };
+		76092FC4FDF38EC012E39041 /* View.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = View.cpp; sourceTree = "<group>"; };
+		774197DFE4B000D211584CA0 /* ContinuousSelectionGestureRecognizer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ContinuousSelectionGestureRecognizer.h; sourceTree = "<group>"; };
+		780FD1D22797C44E289E908A /* IPRSDFLayerPrimitiveSource+Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "IPRSDFLayerPrimitiveSource+Private.h"; sourceTree = "<group>"; };
+		784D9E7DC00F4DA8F69EC380 /* PanGestureRecognizer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PanGestureRecognizer.h; sourceTree = "<group>"; };
+		797003EA637D428D1EE154B5 /* IPRColorBrightnessFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRColorBrightnessFilter.mm; sourceTree = "<group>"; };
+		7A991E74887EA6ADAE6C8AFB /* IPRTextureDescriptor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRTextureDescriptor.h; sourceTree = "<group>"; };
+		7AC4C4EECDB18A4BBD90410E /* IPRVibrantColorMatrixFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRVibrantColorMatrixFilter.h; sourceTree = "<group>"; };
+		7AF258AA38BD71B7C807BC97 /* RendererFactory.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = RendererFactory.mm; sourceTree = "<group>"; };
+		7B53ABF1FC9B89ABBA8CCB6A /* FilterInputs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FilterInputs.h; sourceTree = "<group>"; };
+		7CC93B371D9D1D14758A0900 /* ContentView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ContentView.h; sourceTree = "<group>"; };
+		7CFDC428EA2AC34BE46928C7 /* IPRLayerOutput.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRLayerOutput.h; sourceTree = "<group>"; };
+		7DA0DE814A456B487B2D24B4 /* IPRSDFGlassDisplacementFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRSDFGlassDisplacementFilter.mm; sourceTree = "<group>"; };
+		7EF3B5D307028421D9D6A859 /* AlphaSmoothThresholdFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AlphaSmoothThresholdFilter.h; sourceTree = "<group>"; };
+		7F16E3F5D7BDC9CE63F5273F /* PanGestureRecognizer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PanGestureRecognizer.cpp; sourceTree = "<group>"; };
+		7F5B820E8019701CDCA6C4C0 /* IPRLayerContent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRLayerContent.h; sourceTree = "<group>"; };
+		80B35E0F7EED57B9B6DEB9D0 /* AdditiveArithmetic.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AdditiveArithmetic.h; sourceTree = "<group>"; };
+		80C049034D2A70894B96DD19 /* IPRLayerOutputContent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRLayerOutputContent.h; sourceTree = "<group>"; };
+		80CE14B5000BFD0E768749AA /* DisplacementMapFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = DisplacementMapFilter.cpp; sourceTree = "<group>"; };
+		817F5F0C9C626ADE3D4074FE /* LayerRenderer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LayerRenderer.h; sourceTree = "<group>"; };
+		81A9BABBF7515AC7D8EC7AA0 /* LayerContent.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = LayerContent.cpp; sourceTree = "<group>"; };
+		820216B3991895A3717303B6 /* BackgroundView.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = BackgroundView.cpp; sourceTree = "<group>"; };
+		82025B3874AF38CB2B985016 /* IPRSDFLayerPathSource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRSDFLayerPathSource.h; sourceTree = "<group>"; };
+		832BDA98866FBD4B8A34A833 /* clipper.offset.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = clipper.offset.cpp; sourceTree = "<group>"; };
+		8388C600305FE6319058AE99 /* PointerEvent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PointerEvent.h; sourceTree = "<group>"; };
+		842E8993D5214CB91097AFED /* ViewController.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ViewController.cpp; sourceTree = "<group>"; };
+		843DEC2B15EBA5B35E67D1CA /* Spring.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Spring.cpp; sourceTree = "<group>"; };
+		84AE789976E6CEA4C73734A5 /* IPRLayer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRLayer.h; sourceTree = "<group>"; };
+		84F07AAFD940D0725D0DF9C4 /* Rect.cc */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Rect.cc; sourceTree = "<group>"; };
+		8625EBED4552E1426BC378C7 /* IPRSDFLayerRectangleSource.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRSDFLayerRectangleSource.mm; sourceTree = "<group>"; };
+		86CFD5217380BE8486260099 /* Switch.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Switch.cpp; sourceTree = "<group>"; };
+		87952A81541301D472A4963B /* IPRPath+Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "IPRPath+Private.h"; sourceTree = "<group>"; };
+		879899686B8D3E2467259FDA /* LayerRenderer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LayerRenderer.h; sourceTree = "<group>"; };
+		883CA698AAC8EDC526AFE62E /* Geometry.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Geometry.h; sourceTree = "<group>"; };
+		884BE1273152B64DBCCC8944 /* ContentView.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ContentView.cpp; sourceTree = "<group>"; };
+		88D3E90871DE090ADA7EDDF0 /* PortalLayer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PortalLayer.h; sourceTree = "<group>"; };
+		897D0CB3BC4A7B7EF7352BE7 /* AlphaSmoothThresholdFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = AlphaSmoothThresholdFilter.cpp; sourceTree = "<group>"; };
+		89A9312E30816933181C677D /* LayerProperty.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LayerProperty.h; sourceTree = "<group>"; };
+		89D507D61D1680580F4BA551 /* SDFVisualizationFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = SDFVisualizationFilter.mm; sourceTree = "<group>"; };
+		8A662071BEDCD41947701F34 /* FrameSubmissionStorage.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FrameSubmissionStorage.h; sourceTree = "<group>"; };
+		8AD8D4584C56640F802A0AF4 /* MultiLayer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MultiLayer.h; sourceTree = "<group>"; };
+		8B88F9770B3BA3CC3733CA14 /* IPRShapeLayer+Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "IPRShapeLayer+Private.h"; sourceTree = "<group>"; };
+		8C476BE475C9AA534A5B0AE5 /* Touch.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Touch.h; sourceTree = "<group>"; };
+		8D002C55B510197C5A14E98C /* AtlasPolicy.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = AtlasPolicy.cpp; sourceTree = "<group>"; };
+		8E720147103FD3F3E10D7419 /* LayerGeometry.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = LayerGeometry.cpp; sourceTree = "<group>"; };
+		8EAA5B44356459401F2CDBEC /* Path.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Path.cpp; sourceTree = "<group>"; };
+		8EF7D77681BB7F4A69669F14 /* SDFGenerationFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = SDFGenerationFilter.mm; sourceTree = "<group>"; };
+		8F047E6C34CBD994CF2C36C3 /* Color.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Color.h; sourceTree = "<group>"; };
+		8F1141AAC8360ED177036A5A /* PathValidity.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PathValidity.cpp; sourceTree = "<group>"; };
+		90274CAA644696C5B1FC984B /* IPRAlphaThresholdFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRAlphaThresholdFilter.mm; sourceTree = "<group>"; };
+		9154375F4DD1CECB62C6967E /* GlassBackgroundFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = GlassBackgroundFilter.cpp; sourceTree = "<group>"; };
+		91D4C08EE5032CBCF85AEA14 /* SDFGlassDisplacementFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFGlassDisplacementFilter.h; sourceTree = "<group>"; };
+		92FF30D77596FB652C7C73C1 /* MaterialUtilities.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = MaterialUtilities.cpp; sourceTree = "<group>"; };
+		933EB12E3BC08AE056F7C3ED /* FilterBindings.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FilterBindings.h; sourceTree = "<group>"; };
+		93733EDCA3796F1A2395588F /* OpacityPairFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OpacityPairFilter.h; sourceTree = "<group>"; };
+		93BB11515F9294035DB117E0 /* ImageContent.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = ImageContent.mm; sourceTree = "<group>"; };
+		9508A33FC1007DCBE632D744 /* IPRBuiltInFilter+Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "IPRBuiltInFilter+Private.h"; sourceTree = "<group>"; };
+		9649D93BB232F9811A75B772 /* HoverGestureRecognizer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HoverGestureRecognizer.h; sourceTree = "<group>"; };
+		9653782E1F8175A2E08113AC /* IPRIntrinsicLayerContent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRIntrinsicLayerContent.h; sourceTree = "<group>"; };
+		965CD69D3DF10FDCACE54302 /* IPRSDFLayerPrimitiveSource.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRSDFLayerPrimitiveSource.mm; sourceTree = "<group>"; };
+		96DA19ABFB0B18B8B8473C57 /* GlassForegroundFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GlassForegroundFilter.h; sourceTree = "<group>"; };
+		970B7C2977F2CF936D54D39A /* SDFGenerationFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFGenerationFilter.h; sourceTree = "<group>"; };
+		97191F90081795E3FDA8C271 /* ColorAddFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ColorAddFilter.h; sourceTree = "<group>"; };
+		972C5E053E69954015022899 /* ShapeContent.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = ShapeContent.mm; sourceTree = "<group>"; };
+		97807A68E081CA94AACA340A /* SDFVisualizationFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFVisualizationFilter.h; sourceTree = "<group>"; };
+		97ADE2F34FA63AD650E7E14E /* IPRDisplacementMapFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRDisplacementMapFilter.h; sourceTree = "<group>"; };
+		99DCA834A78B26184AF8C572 /* ImageContent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ImageContent.h; sourceTree = "<group>"; };
+		99DCED85A8E4ED4993382612 /* EventDispatcher.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EventDispatcher.h; sourceTree = "<group>"; };
+		9A0D8BB0601416A368F7DAA7 /* RenderOutput.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RenderOutput.h; sourceTree = "<group>"; };
+		9A38FF1106A29DC5A7F920B0 /* TapGestureRecognizer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TapGestureRecognizer.h; sourceTree = "<group>"; };
+		9A500DE65285FBA2484AA530 /* RasterGeometry.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RasterGeometry.h; sourceTree = "<group>"; };
+		9A68DE3B89CFDE2E58149BC2 /* IPRSDFVisualizationFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRSDFVisualizationFilter.mm; sourceTree = "<group>"; };
+		9AA6E10CF5C960BB1A032BB2 /* IPRSDFLayerTriangleSource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRSDFLayerTriangleSource.h; sourceTree = "<group>"; };
+		9B41E5141EE3F704CB79E6E9 /* DisplacementMapFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DisplacementMapFilter.h; sourceTree = "<group>"; };
+		9BC2B969F5976F559FCB4FDA /* VibrantColorMatrixFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VibrantColorMatrixFilter.h; sourceTree = "<group>"; };
+		9C24B2FF613F318D631463A6 /* IPRPortalLayer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRPortalLayer.h; sourceTree = "<group>"; };
+		9C57F8357825A0CE21F3F75B /* RenderContentGeometry.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RenderContentGeometry.h; sourceTree = "<group>"; };
+		9C5BC3A6C620C552FE57FA74 /* KeyFillHighlight.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = KeyFillHighlight.metal; sourceTree = "<group>"; };
+		9C8283CED9CC12EB5111BAC4 /* FrameMetrics.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = FrameMetrics.cpp; sourceTree = "<group>"; };
+		9C9E092A2BEBAAA31BE3AB25 /* IPRSDFLayerCircleSource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRSDFLayerCircleSource.h; sourceTree = "<group>"; };
+		9D49D57F2CB3EFEC6F49C7A4 /* GlassBackground.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = GlassBackground.metal; sourceTree = "<group>"; };
+		9D7D87A89450DE141ED3C8E8 /* MultiplyColorFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = MultiplyColorFilter.cpp; sourceTree = "<group>"; };
+		9E0C95E188395D21E63E9B7F /* GlassBackgroundFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GlassBackgroundFilter.h; sourceTree = "<group>"; };
+		9E825D8B5A057B10F05FD041 /* ColorAddFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ColorAddFilter.h; sourceTree = "<group>"; };
+		9FF575E961879E6DC353751E /* VectorArithmetic.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VectorArithmetic.h; sourceTree = "<group>"; };
+		A0765CE7AB240F4379AB65E6 /* IPROpacityPairFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPROpacityPairFilter.mm; sourceTree = "<group>"; };
+		A0DAF659558AF313D710ECD0 /* UiUiHostView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UiUiHostView.h; sourceTree = "<group>"; };
+		A2099F3B3C5F88A6428FC820 /* Control.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Control.cpp; sourceTree = "<group>"; };
+		A284C64DA8A90FB9DFBEBE20 /* FrameMetrics.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FrameMetrics.h; sourceTree = "<group>"; };
+		A40AC5D08F1FC102BB62943F /* IPRSDFVisualizationFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRSDFVisualizationFilter.h; sourceTree = "<group>"; };
+		A68955D31A10B8F2758F01CB /* SDFFieldMerge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFFieldMerge.h; sourceTree = "<group>"; };
+		A759C0600BDF1B6A99D3A74A /* clipper.triangulation.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = clipper.triangulation.h; sourceTree = "<group>"; };
+		A7780E2789320D3B0F05D5C7 /* SceneComposition.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneComposition.h; sourceTree = "<group>"; };
+		A81F81ABDDB4195802F8E158 /* ShaderResources.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShaderResources.h; sourceTree = "<group>"; };
+		A90BCAA9B9A7B5E27C5A4191 /* FlexPanGestureRecognizer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FlexPanGestureRecognizer.h; sourceTree = "<group>"; };
+		A98E626B2AD912C04F5B1C5D /* clipper.engine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = clipper.engine.h; sourceTree = "<group>"; };
+		AA0000000000000000000100 /* LayerOutput.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LayerOutput.h; sourceTree = "<group>"; };
+		AA0000000000000000000101 /* UiUiHostView.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = UiUiHostView.mm; sourceTree = "<group>"; };
+		AA0000000000000000000102 /* include/UiUiHostView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = include/UiUiHostView.h; sourceTree = "<group>"; };
+		AA310F5A2F32CF87AC7336C0 /* SDFGlassDisplacementFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFGlassDisplacementFilter.h; sourceTree = "<group>"; };
+		AA4121EB3365A577BF4EF425 /* ColorBrightnessFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = ColorBrightnessFilter.mm; sourceTree = "<group>"; };
+		AB32B4DA332B014B6F1300C2 /* VibrantColorMatrixFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = VibrantColorMatrixFilter.mm; sourceTree = "<group>"; };
+		ABADC746FF5F6871D7FC7671 /* BlurFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BlurFilter.h; sourceTree = "<group>"; };
+		ACDF631600A28A49B6B8CD69 /* Window.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Window.h; sourceTree = "<group>"; };
+		AD0C1A1CF8768354636EF921 /* IPRColorAddFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRColorAddFilter.h; sourceTree = "<group>"; };
+		ADAD440C881FD3DF008FE893 /* BackdropLayer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BackdropLayer.h; sourceTree = "<group>"; };
+		ADB6DE9CDA03C0286618FA01 /* SDFPointsProvider.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFPointsProvider.h; sourceTree = "<group>"; };
+		AE403C0A22B7365D3BE84820 /* IPRFilterBridge.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRFilterBridge.mm; sourceTree = "<group>"; };
+		AEF36D30060486A675516865 /* FrameSubmissionQueue.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = FrameSubmissionQueue.mm; sourceTree = "<group>"; };
+		AFD042036B15B33A68AA651B /* GestureRecognizer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = GestureRecognizer.cpp; sourceTree = "<group>"; };
+		B033CB9AE9BC0D97999AF209 /* clipper.minkowski.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = clipper.minkowski.h; sourceTree = "<group>"; };
+		B096CE50AED259D26C88216D /* IPRSDFGenerationFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRSDFGenerationFilter.h; sourceTree = "<group>"; };
+		B0EC7541B039562E68EB2056 /* IPRLayerImageContent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRLayerImageContent.h; sourceTree = "<group>"; };
+		B1096B07BA1A787C357BAB1E /* DrawableProvider.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DrawableProvider.h; sourceTree = "<group>"; };
+		B19B582D9E7BCB7D335552E5 /* ColorAddFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = ColorAddFilter.mm; sourceTree = "<group>"; };
+		B31BF4F0E59590DB1FD8E6D9 /* IPRSDFLayerCircleSource.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRSDFLayerCircleSource.mm; sourceTree = "<group>"; };
+		B34D961FFEF9F497B429B1C2 /* RenderDependencies.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = RenderDependencies.cpp; sourceTree = "<group>"; };
+		B350749F69D277F0F3BF0F21 /* SDFSourceContent.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = SDFSourceContent.mm; sourceTree = "<group>"; };
+		B35C61151D6FB0A5E5579D9D /* MaxRectsBinPack.cc */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = MaxRectsBinPack.cc; sourceTree = "<group>"; };
+		B372FD6523ECC25A3D1AA1D5 /* AlphaSmoothThresholdFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = AlphaSmoothThresholdFilter.mm; sourceTree = "<group>"; };
+		B3957238022FF6DEB808544E /* RenderDependencies.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RenderDependencies.h; sourceTree = "<group>"; };
+		B3ECA662CD2E46EE69F35D2D /* ColorMatrixFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = ColorMatrixFilter.mm; sourceTree = "<group>"; };
+		B5C62883D2EDC8E63BCC25A4 /* ShaderResources.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = ShaderResources.mm; sourceTree = "<group>"; };
+		B6AFEE831115C440A557A83F /* EventDispatcher.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = EventDispatcher.cpp; sourceTree = "<group>"; };
+		B6ECAAD32B66756F294C597B /* IPRAlphaSmoothThresholdFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRAlphaSmoothThresholdFilter.mm; sourceTree = "<group>"; };
+		B752E9A79BA97F31DC5EEDCA /* IPRSDFLayerPathSource+Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "IPRSDFLayerPathSource+Private.h"; sourceTree = "<group>"; };
+		B828CCEA26ED5D4CA1330E0D /* IPRColorBrightnessFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRColorBrightnessFilter.h; sourceTree = "<group>"; };
+		B8E2D7F3487089CAB3FABA98 /* MultiplyColorFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MultiplyColorFilter.h; sourceTree = "<group>"; };
+		BA155CF290F9B6F17982C9E0 /* FilterRegistry.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FilterRegistry.h; sourceTree = "<group>"; };
+		BA6BA8E66F890E512942A6A0 /* VariableBlurFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VariableBlurFilter.h; sourceTree = "<group>"; };
+		BA995C7BC5182AE864E51B18 /* GestureEnvironment.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GestureEnvironment.h; sourceTree = "<group>"; };
+		BBC47BA635B3410C205075C6 /* ShapeContent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShapeContent.h; sourceTree = "<group>"; };
+		BBCCAAA5A7C8BC62BFF1C8FE /* clipper.export.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = clipper.export.h; sourceTree = "<group>"; };
+		BC6822D4F7F33AB0CFC4B9A5 /* IPRSDFLayerPrimitiveSource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRSDFLayerPrimitiveSource.h; sourceTree = "<group>"; };
+		BCA12E338DD6CD6046F25ADA /* IPRSDFLayerEllipseSource.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRSDFLayerEllipseSource.mm; sourceTree = "<group>"; };
+		BDCDDA663107F37A455C3372 /* DiagnosticSink.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = DiagnosticSink.mm; sourceTree = "<group>"; };
+		C1A2CED628A88B47D6E81884 /* IPRRenderContentEncoding.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRRenderContentEncoding.h; sourceTree = "<group>"; };
+		C2CF04574A1973BA42E64B24 /* IPRRenderOutput.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRRenderOutput.h; sourceTree = "<group>"; };
+		C2E1E5C969D2C7CC4FBAF605 /* IPRLayerImageContent.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRLayerImageContent.mm; sourceTree = "<group>"; };
+		C385D5F44205CA8F7E50442B /* SDFPathSource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFPathSource.h; sourceTree = "<group>"; };
+		C38FBD6381A6CAD30FE8675E /* PathTopology.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PathTopology.h; sourceTree = "<group>"; };
+		C3F861342B9F4B07EED8C601 /* RTree.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RTree.h; sourceTree = "<group>"; };
+		C45B77A61015804922051412 /* Window.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Window.cpp; sourceTree = "<group>"; };
+		C57727B1135FF9735E84A537 /* DisplacementMapFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = DisplacementMapFilter.mm; sourceTree = "<group>"; };
+		C587A3C31F2C35E26633B329 /* ColorMatrix.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = ColorMatrix.metal; sourceTree = "<group>"; };
+		C5E65A3847F9D7A3A4DD93A5 /* ColorMatrix.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ColorMatrix.h; sourceTree = "<group>"; };
+		C631161B9E296C59F94DA4D0 /* IPRVariableBlurFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRVariableBlurFilter.mm; sourceTree = "<group>"; };
+		C6D9CA30E8AC8D15631AEAFF /* IPRContentEncodingBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRContentEncodingBridge.h; sourceTree = "<group>"; };
+		C7955B0A1D8F0AFC8983BAB3 /* Path.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Path.h; sourceTree = "<group>"; };
+		C7A191610684A91EA618181F /* UiUiHostView.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = UiUiHostView.mm; sourceTree = "<group>"; };
+		C7C67BCB5492A6277A97EAA7 /* SDFSourceRegistry.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFSourceRegistry.h; sourceTree = "<group>"; };
+		C86BB16E3C22E0966D0C348A /* AlphaThresholdFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = AlphaThresholdFilter.mm; sourceTree = "<group>"; };
+		C87EB4FEB668E6E6EE0995D1 /* SDFVisualizationFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SDFVisualizationFilter.cpp; sourceTree = "<group>"; };
+		C8C02253BA239E53FDD8E22B /* IPRContentEncoding.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRContentEncoding.mm; sourceTree = "<group>"; };
+		C901BDEF9EF6AD0F286898DE /* InputEvents.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = InputEvents.h; sourceTree = "<group>"; };
+		C9606C86080E7B7D56259E4C /* LayerRenderer.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = LayerRenderer.mm; sourceTree = "<group>"; };
+		CAE42697CC00D45406B1AE68 /* FilterRegistry.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = FilterRegistry.mm; sourceTree = "<group>"; };
+		CB56AF8952E39AD52FC6F636 /* SDFExpression.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFExpression.h; sourceTree = "<group>"; };
+		CB5E910F6E5781B7A77CB445 /* SDFGenerationFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFGenerationFilter.h; sourceTree = "<group>"; };
+		CC41B0B767B106BDD318D59E /* RenderContent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RenderContent.h; sourceTree = "<group>"; };
+		CCB9F0B474813F671CE0A802 /* IPRColorMatrixFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRColorMatrixFilter.h; sourceTree = "<group>"; };
+		CCCCFD790BA1A5796715614C /* SDFPrimitiveBuffer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFPrimitiveBuffer.h; sourceTree = "<group>"; };
+		CD385D024EAA8862464B3215 /* LongPressGestureRecognizer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = LongPressGestureRecognizer.cpp; sourceTree = "<group>"; };
+		CD4E5132C26DD8E0AB4641AD /* RenderContext.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RenderContext.h; sourceTree = "<group>"; };
+		CE4AE30845FDD017BBFE52B2 /* GestureRecognizer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GestureRecognizer.h; sourceTree = "<group>"; };
+		CE4F0BDB565913E9CA5D6FD3 /* IPRAlphaThresholdFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRAlphaThresholdFilter.h; sourceTree = "<group>"; };
+		CE6A88F7502E1E6FE8F4AB35 /* ColorMatrixFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ColorMatrixFilter.cpp; sourceTree = "<group>"; };
+		CECA409920249BCD47DF098B /* clipper.version.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = clipper.version.h; sourceTree = "<group>"; };
+		CF80D52B2AB12C3230AB5AF7 /* OpacityPairFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = OpacityPairFilter.cpp; sourceTree = "<group>"; };
+		D00CA633DC03BC486CB3F8AA /* IPRLayerOutput.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRLayerOutput.mm; sourceTree = "<group>"; };
+		D0A12F35CCD35159881DA2AA /* SDFKeyFillHighlightFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFKeyFillHighlightFilter.h; sourceTree = "<group>"; };
+		D0B159A773AF8102585E7DB4 /* VibrantColorMatrixFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VibrantColorMatrixFilter.cpp; sourceTree = "<group>"; };
+		D1107F6781A4EE5DF57D0650 /* Layer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Layer.h; sourceTree = "<group>"; };
+		D195B08EC953376E19F6BC42 /* SDFLayer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SDFLayer.cpp; sourceTree = "<group>"; };
+		D290CF951ABC314EF4075AFF /* IPRGlassForegroundFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRGlassForegroundFilter.h; sourceTree = "<group>"; };
+		D30699B0788DED4A6DD8C5F5 /* PathFieldKernel.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = PathFieldKernel.mm; sourceTree = "<group>"; };
+		D4152BFEA9D4308CB2BBA15C /* clipper.rectclip.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = clipper.rectclip.cpp; sourceTree = "<group>"; };
+		D42C83E13410A6EB34CBC5C9 /* RenderContent.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = RenderContent.mm; sourceTree = "<group>"; };
+		D49E842B55040FB196362D3E /* DrawBatcher.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DrawBatcher.h; sourceTree = "<group>"; };
+		D558569697AF0E7BDC0FA942 /* Application.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Application.h; sourceTree = "<group>"; };
+		D5CCAB3D735A3BE04D2395F0 /* FrameSubmissionQueue.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FrameSubmissionQueue.h; sourceTree = "<group>"; };
+		D64F3C697C162C2588185737 /* Image.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Image.h; sourceTree = "<group>"; };
+		D6A4AABB2E9A72DE84B3FCC1 /* IPRCornerRadii.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRCornerRadii.h; sourceTree = "<group>"; };
+		D7C5998B19825FDB908A1D8A /* LiquidLensView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LiquidLensView.h; sourceTree = "<group>"; };
+		D8127CA82B8A97EC75F03DF2 /* ImageView.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ImageView.cpp; sourceTree = "<group>"; };
+		D879C3F18F1526488965473B /* Interaction.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Interaction.h; sourceTree = "<group>"; };
+		D87C35E6DBDD4804E4469246 /* MultiLayer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = MultiLayer.cpp; sourceTree = "<group>"; };
+		D8F9973155C60FFAA2BBE337 /* ColorAffine.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = ColorAffine.metal; sourceTree = "<group>"; };
+		D93DF0BE797C55651A39D760 /* GlassBackgroundFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = GlassBackgroundFilter.mm; sourceTree = "<group>"; };
+		D9B68E80B0C349D20E35C720 /* IPRFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRFilter.h; sourceTree = "<group>"; };
+		D9C3ADA68CD2D0AC50EAEC36 /* NSBundle+IPRModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSBundle+IPRModule.m"; sourceTree = "<group>"; };
+		DAA1F19164CF4395F866199D /* IPRTexturePool.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRTexturePool.mm; sourceTree = "<group>"; };
+		DABF96520A12BB79AE8F3EED /* Spring.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Spring.h; sourceTree = "<group>"; };
+		DAE0ED1D10B057E1904BCFCA /* DrawableProvider.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = DrawableProvider.mm; sourceTree = "<group>"; };
+		DB2B4F374B00E7062C309D65 /* VibrantColorMatrix.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = VibrantColorMatrix.metal; sourceTree = "<group>"; };
+		DB684BBD6131A2CA1BF33BA0 /* IPRFilterBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRFilterBridge.h; sourceTree = "<group>"; };
+		DBC5F6257AB94315F3BFB266 /* IPRSDFSourceBridge.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRSDFSourceBridge.mm; sourceTree = "<group>"; };
+		DCE7C14DEB18508C817EB54A /* PathField.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = PathField.metal; sourceTree = "<group>"; };
+		DDA00B4170200D16B8C3283F /* ItemView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ItemView.h; sourceTree = "<group>"; };
+		DDAE636BFCBBA897401C88C2 /* ImageView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ImageView.h; sourceTree = "<group>"; };
+		DE8E6D044FF8E846B4AB0D7B /* VibrantColorMatrixFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VibrantColorMatrixFilter.h; sourceTree = "<group>"; };
+		E04C7E8EF9A8B58561102236 /* IPRShapeLayer.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRShapeLayer.mm; sourceTree = "<group>"; };
+		E1407C658D56A9569FA60730 /* IPRRenderState.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRRenderState.h; sourceTree = "<group>"; };
+		E14B37A9C485C9DD77AA8E45 /* PathSegmentCache.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PathSegmentCache.h; sourceTree = "<group>"; };
+		E2028B509F14EE8704EA0831 /* MaxRectsBinPack.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MaxRectsBinPack.h; sourceTree = "<group>"; };
+		E231B74025DDCED93A8B7DAE /* RenderContext.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RenderContext.h; sourceTree = "<group>"; };
+		E2FBFEBABBD46589F09E4315 /* DrawBatcher.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DrawBatcher.h; sourceTree = "<group>"; };
+		E30FB9074E6346B3496C66CF /* Control.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Control.h; sourceTree = "<group>"; };
+		E3288217D79DECB142226A5F /* ContentEncoding.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ContentEncoding.h; sourceTree = "<group>"; };
+		E32FC47C1B115281B8760DB2 /* ImageDecoder.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = ImageDecoder.mm; sourceTree = "<group>"; };
+		E3457480B41B1D2AD1D60BA7 /* Event.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Event.cpp; sourceTree = "<group>"; };
+		E51DF44B83170C80741CF896 /* IPRShapeLayer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRShapeLayer.h; sourceTree = "<group>"; };
+		E55E7EC2FA97F9770AC49310 /* IPRTextureDescriptor.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRTextureDescriptor.mm; sourceTree = "<group>"; };
+		E8AAB8F7626D7342E5B69EA5 /* GlassForegroundFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GlassForegroundFilter.h; sourceTree = "<group>"; };
+		E9B47B7D6F12CA138B71F6CC /* BackgroundView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BackgroundView.h; sourceTree = "<group>"; };
+		EB4910EC66C4F35258B545A3 /* IPRLayer.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRLayer.mm; sourceTree = "<group>"; };
+		EBF5FC6930CEDF05A7C785EE /* IPRRenderContext.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRRenderContext.h; sourceTree = "<group>"; };
+		EC014EB795A196766DEDED97 /* SDFPrimitive.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFPrimitive.h; sourceTree = "<group>"; };
+		EC58B92D97E2BBAD197B66BB /* OpacityPairFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OpacityPairFilter.h; sourceTree = "<group>"; };
+		ED7028353062843F008F48C0 /* KitGalleryIOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KitGalleryIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ED76AC3037A5D4C41B1ABF1B /* ContentRasterizer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ContentRasterizer.h; sourceTree = "<group>"; };
+		ED7820ED306255030052157C /* KitGallery.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KitGallery.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ED882F3E90CB5B55EC93EF4D /* ContactGeometry.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ContactGeometry.h; sourceTree = "<group>"; };
+		EE18B5FC62F240DC742C0159 /* BlurFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = BlurFilter.mm; sourceTree = "<group>"; };
+		EE7DFD729BD9F2E75238DBC8 /* RotationGestureRecognizer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RotationGestureRecognizer.h; sourceTree = "<group>"; };
+		EEB9B5D22344AD335D6016C8 /* PixelFormat.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PixelFormat.h; sourceTree = "<group>"; };
+		EF75CC9AEF8D213CCCF6F02C /* FlexAnimation.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = FlexAnimation.cpp; sourceTree = "<group>"; };
+		EFC1673ABF899A4FF164737F /* ResourceBundle.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ResourceBundle.cpp; sourceTree = "<group>"; };
+		F0273303CC0779ED1B338E8A /* MaterialView.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = MaterialView.cpp; sourceTree = "<group>"; };
+		F035A74E1D7445578A474878 /* BlurFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BlurFilter.h; sourceTree = "<group>"; };
+		F106873FB2CD31F8285AAB80 /* AlphaThreshold.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = AlphaThreshold.metal; sourceTree = "<group>"; };
+		F1B2E46AFC5C5FECA6B3D4FF /* Application.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Application.cpp; sourceTree = "<group>"; };
+		F218FFB72046F8154B5A8592 /* IPRAlphaSmoothThresholdFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRAlphaSmoothThresholdFilter.h; sourceTree = "<group>"; };
+		F2F69E225D847C0A9413F5AF /* IPRMultiplyColorFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRMultiplyColorFilter.h; sourceTree = "<group>"; };
+		F31BAAC8713B89213F90F47D /* IPRLayerRenderContent+Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "IPRLayerRenderContent+Private.h"; sourceTree = "<group>"; };
+		F32D0E2A1083D99717914814 /* ShapeContent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShapeContent.h; sourceTree = "<group>"; };
+		F3549A91ED73B1B2E0DE4293 /* IPRColorMatrixFilter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = IPRColorMatrixFilter.mm; sourceTree = "<group>"; };
+		F35651134E28CA2E71BF2D65 /* PathSegmentCache.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = PathSegmentCache.mm; sourceTree = "<group>"; };
+		F3BD93066F2B024EFC8D76D7 /* PathStroke.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PathStroke.h; sourceTree = "<group>"; };
+		F4176BFCDFCDB2318AF60DC5 /* SwipeGestureRecognizer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SwipeGestureRecognizer.cpp; sourceTree = "<group>"; };
+		F53E382BD9518CAA408BE659 /* SDFGeometry.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SDFGeometry.cpp; sourceTree = "<group>"; };
+		F57CB910802B76856B201F3C /* RectGeometry.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RectGeometry.h; sourceTree = "<group>"; };
+		F6DA25CB6587DAE6752369B1 /* AlphaThresholdFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AlphaThresholdFilter.h; sourceTree = "<group>"; };
+		F7206A889635E1A99DCD502A /* ShaderTypes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShaderTypes.h; sourceTree = "<group>"; };
+		F7FB3D27A3D690DAB0CEC795 /* SDFGeometry.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFGeometry.h; sourceTree = "<group>"; };
+		F879C5496D2377BAA15FAD82 /* IPRPath.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRPath.h; sourceTree = "<group>"; };
+		F8D74E212B77751CA2A39E9C /* MultiplyColorFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MultiplyColorFilter.h; sourceTree = "<group>"; };
+		F9410101015234131EC95108 /* clipper.rectclip.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = clipper.rectclip.h; sourceTree = "<group>"; };
+		F954A2049DD945031EB7CE17 /* FilterPass.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FilterPass.h; sourceTree = "<group>"; };
+		FA98E8A51376A8988E2EEEBA /* IPRTexturePool+Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "IPRTexturePool+Private.h"; sourceTree = "<group>"; };
+		FAC7B9E052E9005EFDFD6E32 /* PathValidity.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PathValidity.h; sourceTree = "<group>"; };
+		FBE8C80ABFF8370A87FE33B1 /* LiquidLensView.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = LiquidLensView.cpp; sourceTree = "<group>"; };
+		FC268F62DB0A272402A86FCE /* IPRSDFLayer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRSDFLayer.h; sourceTree = "<group>"; };
+		FC8EDEFB93270A4D42AA94F8 /* Displacement.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Displacement.metal; sourceTree = "<group>"; };
+		FC9F72098E36D9C5BA470536 /* ChangeObservers.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ChangeObservers.h; sourceTree = "<group>"; };
+		FD0AF1ED68532970DE5996EE /* LayerRenderer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = LayerRenderer.cpp; sourceTree = "<group>"; };
+		FD41FCBF8AC60514FB0FB073 /* SDFKeyFillHighlightFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDFKeyFillHighlightFilter.h; sourceTree = "<group>"; };
+		FD95093F8870D7AF262E4A4B /* Shadow.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Shadow.metal; sourceTree = "<group>"; };
+		FF1CC9A1F9E6C7771F3325FB /* IPRSDFLayerRoundedRectangleSource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPRSDFLayerRoundedRectangleSource.h; sourceTree = "<group>"; };
+		FF5B2EB9E5F59C593CCEBB5C /* TexturePool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TexturePool.h; sourceTree = "<group>"; };
+		FFE6B8D0D2007B622BADB90E /* PathStroke.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PathStroke.cpp; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		ED7028483062843F008F48C0 /* Exceptions for "KitGalleryIOS" folder in "KitGalleryIOS" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = ED7028343062843F008F48C0 /* KitGalleryIOS */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		ED7028363062843F008F48C0 /* KitGalleryIOS */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				ED7028483062843F008F48C0 /* Exceptions for "KitGalleryIOS" folder in "KitGalleryIOS" target */,
+			);
+			path = KitGalleryIOS;
+			sourceTree = "<group>";
+		};
+		ED7820EF306255030052157C /* KitGallery */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = KitGallery;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		ED7028323062843F008F48C0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		ED7820EA306255030052157C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		03277EBE62E433A0CB4535C7 /* RotationGestureRecognizer */ = {
+			isa = PBXGroup;
+			children = (
+				EE7DFD729BD9F2E75238DBC8 /* RotationGestureRecognizer.h */,
+			);
+			path = RotationGestureRecognizer;
+			sourceTree = "<group>";
+		};
+		054B9B1CDCCD62B42C7E5858 /* Shapes */ = {
+			isa = PBXGroup;
+			children = (
+				87952A81541301D472A4963B /* IPRPath+Private.h */,
+				2FD7136E1257C8993092BB5C /* IPRPath.mm */,
+				8B88F9770B3BA3CC3733CA14 /* IPRShapeLayer+Private.h */,
+				E04C7E8EF9A8B58561102236 /* IPRShapeLayer.mm */,
+			);
+			path = Shapes;
+			sourceTree = "<group>";
+		};
+		0A915D693CA3AA1235F02865 /* Application */ = {
+			isa = PBXGroup;
+			children = (
+				F1B2E46AFC5C5FECA6B3D4FF /* Application.cpp */,
+				C45B77A61015804922051412 /* Window.cpp */,
+				307A37894BA7EB726E4C7D06 /* WindowScene.cpp */,
+			);
+			path = Application;
+			sourceTree = "<group>";
+		};
+		123A7F2FCC9AE7CBBBD7C762 /* ../../Platform */ = {
+			isa = PBXGroup;
+			children = (
+				3CB42497B63F7080CF7C9101 /* AppKit */,
+				AA0000000000000000000103 /* UIKit */,
+				5ACB7B3241A0F80F7C7ADCA0 /* Apple */,
+			);
+			path = ../../Platform;
+			sourceTree = "<group>";
+		};
+		13F12A2C26A978FA51F789E4 /* Internal */ = {
+			isa = PBXGroup;
+			children = (
+				92FF30D77596FB652C7C73C1 /* MaterialUtilities.cpp */,
+				19C074973A139212A4433280 /* MaterialUtilities.h */,
+				F0273303CC0779ED1B338E8A /* MaterialView.cpp */,
+				113E61AE17C88C81474EFBC2 /* MaterialView.h */,
+			);
+			path = Internal;
+			sourceTree = "<group>";
+		};
+		16AF52C6CA3B7460B063B1C3 /* LongPressGestureRecognizer */ = {
+			isa = PBXGroup;
+			children = (
+				CD385D024EAA8862464B3215 /* LongPressGestureRecognizer.cpp */,
+			);
+			path = LongPressGestureRecognizer;
+			sourceTree = "<group>";
+		};
+		1AEF0B12AD7453AB788D830C /* Contents */ = {
+			isa = PBXGroup;
+			children = (
+				ED76AC3037A5D4C41B1ABF1B /* ContentRasterizer.h */,
+				6BFE917B8A92737AFBE407B6 /* ContentRegistry.h */,
+				2A17F7EAF4AF62ECA08C03F8 /* ContentRegistry.mm */,
+				2F843468F05883182F6EC544 /* ImageContent.h */,
+				93BB11515F9294035DB117E0 /* ImageContent.mm */,
+				08CBD682A525CF4F3013E93D /* SDFSourceContent.h */,
+				B350749F69D277F0F3BF0F21 /* SDFSourceContent.mm */,
+				BBC47BA635B3410C205075C6 /* ShapeContent.h */,
+				972C5E053E69954015022899 /* ShapeContent.mm */,
+			);
+			path = Contents;
+			sourceTree = "<group>";
+		};
+		1B1B8272347F080CDE57E63E /* PanGestureRecognizer */ = {
+			isa = PBXGroup;
+			children = (
+				7F16E3F5D7BDC9CE63F5273F /* PanGestureRecognizer.cpp */,
+			);
+			path = PanGestureRecognizer;
+			sourceTree = "<group>";
+		};
+		1F6D5B693B2919B579F1FF38 /* LongPressGestureRecognizer */ = {
+			isa = PBXGroup;
+			children = (
+				239E6E10C50611BC0A3677E1 /* LongPressGestureRecognizer.h */,
+			);
+			path = LongPressGestureRecognizer;
+			sourceTree = "<group>";
+		};
+		1FD4EA69452DE14E86C55D9E /* Controllers */ = {
+			isa = PBXGroup;
+			children = (
+				842E8993D5214CB91097AFED /* ViewController.cpp */,
+			);
+			path = Controllers;
+			sourceTree = "<group>";
+		};
+		207BFC3737382E0E2DAE4AF1 /* ImageView */ = {
+			isa = PBXGroup;
+			children = (
+				DDAE636BFCBBA897401C88C2 /* ImageView.h */,
+			);
+			path = ImageView;
+			sourceTree = "<group>";
+		};
+		20A26C70FF720F841332DB84 /* Events */ = {
+			isa = PBXGroup;
+			children = (
+				72F91C11AF498F9C9D1D633E /* Event.h */,
+				99DCED85A8E4ED4993382612 /* EventDispatcher.h */,
+				C901BDEF9EF6AD0F286898DE /* InputEvents.h */,
+				8388C600305FE6319058AE99 /* PointerEvent.h */,
+				3D5C3415CBEB1A3A72F3CEE9 /* Responder.h */,
+				8C476BE475C9AA534A5B0AE5 /* Touch.h */,
+			);
+			path = Events;
+			sourceTree = "<group>";
+		};
+		21ACE2F37EAD74CBE0183595 /* Platform */ = {
+			isa = PBXGroup;
+			children = (
+				A314D9805C786FDF3A93137B /* Bridge */,
+				68EEAC4018F35966F48C8810 /* Metal */,
+				A188BBF2EF7502910A173B8C /* include */,
+			);
+			path = Platform;
+			sourceTree = "<group>";
+		};
+		21AEAF238724F9809BF1840F /* ScreenEdgePanGestureRecognizer */ = {
+			isa = PBXGroup;
+			children = (
+				414D8E742FED949EEA644824 /* ScreenEdgePanGestureRecognizer.h */,
+			);
+			path = ScreenEdgePanGestureRecognizer;
+			sourceTree = "<group>";
+		};
+		274DCD619C33BFA526BA8952 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				03D15B93681F576170EDAB10 /* clipper.engine.cpp */,
+				832BDA98866FBD4B8A34A833 /* clipper.offset.cpp */,
+				D4152BFEA9D4308CB2BBA15C /* clipper.rectclip.cpp */,
+				6B02F99E8CA7970FE7102896 /* clipper.triangulation.cpp */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		35E5F70A7C3645F272A98733 /* TapGestureRecognizer */ = {
+			isa = PBXGroup;
+			children = (
+				1750D0D0F1BD694BF9A5553E /* TapGestureRecognizer.cpp */,
+			);
+			path = TapGestureRecognizer;
+			sourceTree = "<group>";
+		};
+		36A6D42FF25E2F198E851E24 /* clipper2 */ = {
+			isa = PBXGroup;
+			children = (
+				4C10CD4F04B03FD9EEC84E17 /* clipper.core.h */,
+				A98E626B2AD912C04F5B1C5D /* clipper.engine.h */,
+				BBCCAAA5A7C8BC62BFF1C8FE /* clipper.export.h */,
+				038A096BCBE30585477BE5F7 /* clipper.h */,
+				B033CB9AE9BC0D97999AF209 /* clipper.minkowski.h */,
+				39747852468203EDFB3A4F13 /* clipper.offset.h */,
+				F9410101015234131EC95108 /* clipper.rectclip.h */,
+				A759C0600BDF1B6A99D3A74A /* clipper.triangulation.h */,
+				CECA409920249BCD47DF098B /* clipper.version.h */,
+			);
+			path = clipper2;
+			sourceTree = "<group>";
+		};
+		38947950037C83E0C1C5EE30 /* Images */ = {
+			isa = PBXGroup;
+			children = (
+				E32FC47C1B115281B8760DB2 /* ImageDecoder.mm */,
+			);
+			path = Images;
+			sourceTree = "<group>";
+		};
+		39C7DECA4E58F683C2E8CAF4 /* Contents */ = {
+			isa = PBXGroup;
+			children = (
+				9653782E1F8175A2E08113AC /* IPRIntrinsicLayerContent.h */,
+				1B4E3403552E2144340AC2AD /* IPRIntrinsicLayerContent.mm */,
+				3D01E188B575EBC5F5FADA87 /* IPRLayerContent+Private.h */,
+				01BFF1E7CF6292E85BF9BF5E /* IPRLayerContent.mm */,
+				517288583115D879CA3F1950 /* IPRLayerContentBridge.h */,
+				1292AC84E6AD82DCADA5C9EC /* IPRLayerContentBridge.mm */,
+				C2E1E5C969D2C7CC4FBAF605 /* IPRLayerImageContent.mm */,
+			);
+			path = Contents;
+			sourceTree = "<group>";
+		};
+		3CB42497B63F7080CF7C9101 /* AppKit */ = {
+			isa = PBXGroup;
+			children = (
+				C7A191610684A91EA618181F /* UiUiHostView.mm */,
+				AC24535AE1E95BBB88FFCF67 /* include */,
+			);
+			path = AppKit;
+			sourceTree = "<group>";
+		};
+		4107EC4686C6A036407C1770 /* Internal */ = {
+			isa = PBXGroup;
+			children = (
+				820216B3991895A3717303B6 /* BackgroundView.cpp */,
+				E9B47B7D6F12CA138B71F6CC /* BackgroundView.h */,
+				2192360CAABFD3AF1E8752F0 /* ContentView.cpp */,
+				67A31D77F2C47929F52BBC06 /* ContentView.h */,
+				6004A2603479C16D91E60166 /* ItemView.cpp */,
+				DDA00B4170200D16B8C3283F /* ItemView.h */,
+				6DB5D5774692A82C1B59F476 /* MaterialUtilities.cpp */,
+				65193799227E5624B80281C4 /* MaterialUtilities.h */,
+			);
+			path = Internal;
+			sourceTree = "<group>";
+		};
+		41FBDEF1640A306799810EA8 /* FlexInteraction */ = {
+			isa = PBXGroup;
+			children = (
+				633D1B97A27007A3A39D1988 /* FlexAnimation.h */,
+				0B7DF740DCBFD95AE1C85C30 /* FlexInteraction.h */,
+				0728A74B9D59CC945648FA48 /* FlexUpdate.h */,
+			);
+			path = FlexInteraction;
+			sourceTree = "<group>";
+		};
+		42748E2A31D2B00E6D79B018 /* PinchGestureRecognizer */ = {
+			isa = PBXGroup;
+			children = (
+				4364BACA63F727CA8274DE10 /* PinchGestureRecognizer.cpp */,
+			);
+			path = PinchGestureRecognizer;
+			sourceTree = "<group>";
+		};
+		429B301FF2C8BC3BB1BAF99A /* Control */ = {
+			isa = PBXGroup;
+			children = (
+				E30FB9074E6346B3496C66CF /* Control.h */,
+			);
+			path = Control;
+			sourceTree = "<group>";
+		};
+		444F998F4982836F1D1B9974 /* SwipeGestureRecognizer */ = {
+			isa = PBXGroup;
+			children = (
+				0CF76588BEF6B5905FF040C8 /* SwipeGestureRecognizer.h */,
+			);
+			path = SwipeGestureRecognizer;
+			sourceTree = "<group>";
+		};
+		454B5BF9843CA1CFC5EE5E4B /* UiUi */ = {
+			isa = PBXGroup;
+			children = (
+				BDDC36B88E9DCEA421CE13B9 /* Animation */,
+				80765BF32B9B14B2F7CEA74F /* Application */,
+				F6DD458FF089AFFA9EC4C990 /* Controllers */,
+				20A26C70FF720F841332DB84 /* Events */,
+				5EFEA3E12A45421EC70E0643 /* Gestures */,
+				90C11A798F544D346F980629 /* Images */,
+				A059AA4F3AA1053266AFA6E9 /* Interactions */,
+				EE6B829E0A5C878A8DD2D66C /* Resources */,
+				A17564B23332F968F7FE5B34 /* Testing */,
+				8B4E321A81A6A413D4FB4276 /* Views */,
+			);
+			path = UiUi;
+			sourceTree = "<group>";
+		};
+		4953D96089F1AE4E55693590 /* Switch */ = {
+			isa = PBXGroup;
+			children = (
+				38F1C5EDBDB08C23136D6498 /* Switch.h */,
+			);
+			path = Switch;
+			sourceTree = "<group>";
+		};
+		4A2FA3879FA9DB652F36C354 /* include */ = {
+			isa = PBXGroup;
+			children = (
+				36A6D42FF25E2F198E851E24 /* clipper2 */,
+			);
+			path = include;
+			sourceTree = "<group>";
+		};
+		4A9F3F94E84AB4A5CE41D906 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				657D5C246129A3AA8023DEFD /* Diagnostics */,
+				6C144D94E879A5B6D52AD058 /* MaxRects */,
+				D52945FC4A6CAEF1C3657B2B /* Path */,
+				B5DC61390B8BA7DF1999D74E /* RTree */,
+				F31F001579B27E11181CF6D1 /* Rendering */,
+				55A27BFD4CF58369C211C76C /* Scene */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		4FFB26648F2211ECECEC058A /* View */ = {
+			isa = PBXGroup;
+			children = (
+				D87C35E6DBDD4804E4469246 /* MultiLayer.cpp */,
+				76092FC4FDF38EC012E39041 /* View.cpp */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		52FAD17A3901CC9E3D357508 /* Control */ = {
+			isa = PBXGroup;
+			children = (
+				A2099F3B3C5F88A6428FC820 /* Control.cpp */,
+			);
+			path = Control;
+			sourceTree = "<group>";
+		};
+		5463E4C9EA28D839A860B112 /* Interactions */ = {
+			isa = PBXGroup;
+			children = (
+				800ADD99E9AF2862979A500D /* FlexInteraction */,
+				70F1C612B682BC46275E52A9 /* Interaction.cpp */,
+				6CAC8D913C6C7423B69EE34D /* Internal */,
+			);
+			path = Interactions;
+			sourceTree = "<group>";
+		};
+		55A27BFD4CF58369C211C76C /* Scene */ = {
+			isa = PBXGroup;
+			children = (
+				897D0CB3BC4A7B7EF7352BE7 /* AlphaSmoothThresholdFilter.cpp */,
+				7EF3B5D307028421D9D6A859 /* AlphaSmoothThresholdFilter.h */,
+				16EE233549B770AA110AD247 /* AlphaThresholdFilter.cpp */,
+				F6DA25CB6587DAE6752369B1 /* AlphaThresholdFilter.h */,
+				ADAD440C881FD3DF008FE893 /* BackdropLayer.h */,
+				410FD6B14468586A29F71A48 /* BlurFilter.cpp */,
+				F035A74E1D7445578A474878 /* BlurFilter.h */,
+				FC9F72098E36D9C5BA470536 /* ChangeObservers.h */,
+				8F047E6C34CBD994CF2C36C3 /* Color.h */,
+				68B75824C84CF4959F37FBEF /* ColorAddFilter.cpp */,
+				97191F90081795E3FDA8C271 /* ColorAddFilter.h */,
+				0C48A83E46487B50890EE6C6 /* ColorBrightnessFilter.cpp */,
+				63D32EB6195C9CD44A70911E /* ColorBrightnessFilter.h */,
+				C5E65A3847F9D7A3A4DD93A5 /* ColorMatrix.h */,
+				CE6A88F7502E1E6FE8F4AB35 /* ColorMatrixFilter.cpp */,
+				6180B46DCCE9F6A546236E5F /* ColorMatrixFilter.h */,
+				3141C3B3C213E7F09F28790F /* CornerRadii.h */,
+				80CE14B5000BFD0E768749AA /* DisplacementMapFilter.cpp */,
+				2B01B1D8EE2391395CE69C67 /* DisplacementMapFilter.h */,
+				59499D433364446A8C628604 /* Filter.h */,
+				9154375F4DD1CECB62C6967E /* GlassBackgroundFilter.cpp */,
+				171EBE6A347F66E7F109AAC7 /* GlassBackgroundFilter.h */,
+				31C69184AE11B4BAA8B8DB7D /* GlassConfiguration.h */,
+				E8AAB8F7626D7342E5B69EA5 /* GlassForegroundFilter.h */,
+				181DBC9BECBA0E16602AC86B /* GlassVisualization.h */,
+				99DCA834A78B26184AF8C572 /* ImageContent.h */,
+				3C7F5E2A40EFAFDF89715351 /* KeyFillHighlightConfiguration.h */,
+				166CD88218777E4920736467 /* KeyFillHighlightFilter.cpp */,
+				4493A91E5B73B7320C8181B3 /* Layer.cpp */,
+				D1107F6781A4EE5DF57D0650 /* Layer.h */,
+				81A9BABBF7515AC7D8EC7AA0 /* LayerContent.cpp */,
+				0032F2B8F715BF04B6F97FE4 /* LayerContent.h */,
+				278D1E6394BA6C782E838F84 /* LayerOutput.h */,
+				89A9312E30816933181C677D /* LayerProperty.h */,
+				6ABD54C70FC941B7C915EA60 /* LayerPropertyMatching.cpp */,
+				9D7D87A89450DE141ED3C8E8 /* MultiplyColorFilter.cpp */,
+				F8D74E212B77751CA2A39E9C /* MultiplyColorFilter.h */,
+				CF80D52B2AB12C3230AB5AF7 /* OpacityPairFilter.cpp */,
+				EC58B92D97E2BBAD197B66BB /* OpacityPairFilter.h */,
+				88D3E90871DE090ADA7EDDF0 /* PortalLayer.h */,
+				CB5E910F6E5781B7A77CB445 /* SDFGenerationFilter.h */,
+				4FEFA8423797D772D1B83EDE /* SDFGlassDisplacementFilter.cpp */,
+				91D4C08EE5032CBCF85AEA14 /* SDFGlassDisplacementFilter.h */,
+				FD41FCBF8AC60514FB0FB073 /* SDFKeyFillHighlightFilter.h */,
+				D195B08EC953376E19F6BC42 /* SDFLayer.cpp */,
+				05859E0D9489E823C65095B0 /* SDFLayer.h */,
+				C385D5F44205CA8F7E50442B /* SDFPathSource.h */,
+				EC014EB795A196766DEDED97 /* SDFPrimitive.h */,
+				1282C71F2962A63B2A4AAD80 /* SDFSource.h */,
+				64776C8C5656DB2BBA0A8195 /* SDFSourceContent.h */,
+				C87EB4FEB668E6E6EE0995D1 /* SDFVisualizationFilter.cpp */,
+				576F68554406EE972B212E81 /* SDFVisualizationFilter.h */,
+				F32D0E2A1083D99717914814 /* ShapeContent.h */,
+				607B0203507B73550B3D9DAF /* ShapeLayer.h */,
+				50D56DCB39127CFEFDBA0794 /* VariableBlurFilter.cpp */,
+				5B64BF221EF73721F170F708 /* VariableBlurFilter.h */,
+				D0B159A773AF8102585E7DB4 /* VibrantColorMatrixFilter.cpp */,
+				DE8E6D044FF8E846B4AB0D7B /* VibrantColorMatrixFilter.h */,
+			);
+			path = Scene;
+			sourceTree = "<group>";
+		};
+		5ACB7B3241A0F80F7C7ADCA0 /* Apple */ = {
+			isa = PBXGroup;
+			children = (
+				E8373A813B3183217435EE0E /* Presentation */,
+				38947950037C83E0C1C5EE30 /* Images */,
+				E740246A7719F0CFD69C6843 /* Views */,
+			);
+			path = Apple;
+			sourceTree = "<group>";
+		};
+		5D22293C694B9803AB1526FB /* SegmentedControl */ = {
+			isa = PBXGroup;
+			children = (
+				9EC996D02DA32DD46226DA4E /* Internal */,
+				07DB693D37BE68CD0A688737 /* SegmentedControl.cpp */,
+			);
+			path = SegmentedControl;
+			sourceTree = "<group>";
+		};
+		5EFEA3E12A45421EC70E0643 /* Gestures */ = {
+			isa = PBXGroup;
+			children = (
+				F6DD62B5BF8E60A41793F969 /* ContinuousSelectionGestureRecognizer */,
+				CE4AE30845FDD017BBFE52B2 /* GestureRecognizer.h */,
+				AD1AC2320F4AA8847DFAA5A7 /* HoverGestureRecognizer */,
+				B8672889CB11857902815A38 /* Internal */,
+				1F6D5B693B2919B579F1FF38 /* LongPressGestureRecognizer */,
+				5FFCE131E15E4AD4C0BA8664 /* PanGestureRecognizer */,
+				ED6CF04E47E31D606E2C864A /* PinchGestureRecognizer */,
+				03277EBE62E433A0CB4535C7 /* RotationGestureRecognizer */,
+				21AEAF238724F9809BF1840F /* ScreenEdgePanGestureRecognizer */,
+				444F998F4982836F1D1B9974 /* SwipeGestureRecognizer */,
+				DC76BE87C0293EB4DE88F8AE /* TapGestureRecognizer */,
+			);
+			path = Gestures;
+			sourceTree = "<group>";
+		};
+		5FFCE131E15E4AD4C0BA8664 /* PanGestureRecognizer */ = {
+			isa = PBXGroup;
+			children = (
+				784D9E7DC00F4DA8F69EC380 /* PanGestureRecognizer.h */,
+			);
+			path = PanGestureRecognizer;
+			sourceTree = "<group>";
+		};
+		624CA027D754AB66CA1456FA /* RotationGestureRecognizer */ = {
+			isa = PBXGroup;
+			children = (
+				3824D8B6D69C132DF2368788 /* RotationGestureRecognizer.cpp */,
+			);
+			path = RotationGestureRecognizer;
+			sourceTree = "<group>";
+		};
+		6304ABB568C74382406F04A8 /* LiquidLens */ = {
+			isa = PBXGroup;
+			children = (
+				13F12A2C26A978FA51F789E4 /* Internal */,
+				FBE8C80ABFF8370A87FE33B1 /* LiquidLensView.cpp */,
+			);
+			path = LiquidLens;
+			sourceTree = "<group>";
+		};
+		630B13ADFA7232327D41EF35 /* Clipper2 */ = {
+			isa = PBXGroup;
+			children = (
+				4A2FA3879FA9DB652F36C354 /* include */,
+				274DCD619C33BFA526BA8952 /* src */,
+			);
+			path = Clipper2;
+			sourceTree = "<group>";
+		};
+		657D5C246129A3AA8023DEFD /* Diagnostics */ = {
+			isa = PBXGroup;
+			children = (
+				0A7427E495F95DC93984097C /* Diagnostics.cpp */,
+				2AE1E7948C9D93E18CBE3FED /* Diagnostics.h */,
+			);
+			path = Diagnostics;
+			sourceTree = "<group>";
+		};
+		68EEAC4018F35966F48C8810 /* Metal */ = {
+			isa = PBXGroup;
+			children = (
+				1AEF0B12AD7453AB788D830C /* Contents */,
+				D49E842B55040FB196362D3E /* DrawBatcher.h */,
+				E5C6F96F167B3FDDF0455870 /* Filters */,
+				883CA698AAC8EDC526AFE62E /* Geometry.h */,
+				817F5F0C9C626ADE3D4074FE /* LayerRenderer.h */,
+				C9606C86080E7B7D56259E4C /* LayerRenderer.mm */,
+				20D1E941395CF8425797F5F1 /* NSBundle+IPRModule.h */,
+				D9C3ADA68CD2D0AC50EAEC36 /* NSBundle+IPRModule.m */,
+				EEB9B5D22344AD335D6016C8 /* PixelFormat.h */,
+				CC41B0B767B106BDD318D59E /* RenderContent.h */,
+				D42C83E13410A6EB34CBC5C9 /* RenderContent.mm */,
+				E231B74025DDCED93A8B7DAE /* RenderContext.h */,
+				0A1BD77E0582D0A861FA5474 /* RenderContext.mm */,
+				9A0D8BB0601416A368F7DAA7 /* RenderOutput.h */,
+				7AF258AA38BD71B7C807BC97 /* RendererFactory.mm */,
+				F94AE7D2A7919E2CFC852665 /* SDF */,
+				A81F81ABDDB4195802F8E158 /* ShaderResources.h */,
+				B5C62883D2EDC8E63BCC25A4 /* ShaderResources.mm */,
+				FC80E7337C43B50E45174175 /* Shaders */,
+				D1E1B2469AE1F5A9E04CEC71 /* Shapes */,
+				B49533C9AC1A8F8AB21B4C85 /* Submission */,
+				FF5B2EB9E5F59C593CCEBB5C /* TexturePool.h */,
+				2E57063509960529E33C36C1 /* TexturePool.mm */,
+			);
+			path = Metal;
+			sourceTree = "<group>";
+		};
+		6C144D94E879A5B6D52AD058 /* MaxRects */ = {
+			isa = PBXGroup;
+			children = (
+				B35C61151D6FB0A5E5579D9D /* MaxRectsBinPack.cc */,
+				E2028B509F14EE8704EA0831 /* MaxRectsBinPack.h */,
+				84F07AAFD940D0725D0DF9C4 /* Rect.cc */,
+				1B208E1867176E9075CD4F22 /* Rect.h */,
+			);
+			path = MaxRects;
+			sourceTree = "<group>";
+		};
+		6CAC8D913C6C7423B69EE34D /* Internal */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Internal;
+			sourceTree = "<group>";
+		};
+		6DA13ADDB000B67D42A6D663 /* ../../Source */ = {
+			isa = PBXGroup;
+			children = (
+				7DFECEBF3B1D1151507454E1 /* Animation */,
+				0A915D693CA3AA1235F02865 /* Application */,
+				1FD4EA69452DE14E86C55D9E /* Controllers */,
+				D2BF38E265390723B7DDCB12 /* Events */,
+				F14A3002B46B62DE4969A1CD /* Gestures */,
+				CA73B587534AF02EEFB29014 /* Images */,
+				5463E4C9EA28D839A860B112 /* Interactions */,
+				8E4CF6E52E8F269C09485CCC /* Resources */,
+				E91D99FFB225974D7079C9CE /* Testing */,
+				AD2685CBE4CFFD63F153B0EC /* Views */,
+			);
+			path = ../../Source;
+			sourceTree = "<group>";
+		};
+		776D81426068EE6EB7E1F587 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				8AD8D4584C56640F802A0AF4 /* MultiLayer.h */,
+				6650DC670A6DF5475562D6B9 /* View.h */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		78753E351F079E98F48D3DAC /* Filters */ = {
+			isa = PBXGroup;
+			children = (
+				B6ECAAD32B66756F294C597B /* IPRAlphaSmoothThresholdFilter.mm */,
+				90274CAA644696C5B1FC984B /* IPRAlphaThresholdFilter.mm */,
+				4A047D3893CE6A6D00AAF552 /* IPRBlurFilter.mm */,
+				9508A33FC1007DCBE632D744 /* IPRBuiltInFilter+Private.h */,
+				2E32CA862BBD6C770B511A36 /* IPRBuiltInFilter.mm */,
+				0985EF4B41FE399227B00563 /* IPRColorAddFilter.mm */,
+				797003EA637D428D1EE154B5 /* IPRColorBrightnessFilter.mm */,
+				F3549A91ED73B1B2E0DE4293 /* IPRColorMatrixFilter.mm */,
+				1379A62264E9C0E13FF4BDC8 /* IPRDisplacementMapFilter.mm */,
+				32441C75A9771C6CABFB2396 /* IPRFilter+Private.h */,
+				377ECB2CDD1B00924558CE71 /* IPRFilter.mm */,
+				DB684BBD6131A2CA1BF33BA0 /* IPRFilterBridge.h */,
+				AE403C0A22B7365D3BE84820 /* IPRFilterBridge.mm */,
+				39411ED8CD37AF7B9D2428E6 /* IPRGlassBackgroundFilter.mm */,
+				5247804B8863607926CA6084 /* IPRGlassForegroundFilter.mm */,
+				59A44DFF110A2946D2A4ECC7 /* IPRMultiplyColorFilter.mm */,
+				A0765CE7AB240F4379AB65E6 /* IPROpacityPairFilter.mm */,
+				2E71D7C03FF4767EA6F5D7D9 /* IPRSDFGenerationFilter.mm */,
+				7DA0DE814A456B487B2D24B4 /* IPRSDFGlassDisplacementFilter.mm */,
+				36DE60BB11D8EE41CA658124 /* IPRSDFKeyFillHighlightFilter.mm */,
+				9A68DE3B89CFDE2E58149BC2 /* IPRSDFVisualizationFilter.mm */,
+				C631161B9E296C59F94DA4D0 /* IPRVariableBlurFilter.mm */,
+				6793940E1DD6CC1A2B263510 /* IPRVibrantColorMatrixFilter.mm */,
+			);
+			path = Filters;
+			sourceTree = "<group>";
+		};
+		7DFECEBF3B1D1151507454E1 /* Animation */ = {
+			isa = PBXGroup;
+			children = (
+				843DEC2B15EBA5B35E67D1CA /* Spring.cpp */,
+				A3EFF5E9A46F61C6DD3DBEB7 /* VelocityIntegrator */,
+			);
+			path = Animation;
+			sourceTree = "<group>";
+		};
+		7E9A932728F35A3A80543FEE /* HoverGestureRecognizer */ = {
+			isa = PBXGroup;
+			children = (
+				23DE6C6C09DD3EE794DFF591 /* HoverGestureRecognizer.cpp */,
+			);
+			path = HoverGestureRecognizer;
+			sourceTree = "<group>";
+		};
+		800282710324A4611D8A34AD /* IPR */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = IPR;
+			sourceTree = "<group>";
+		};
+		800ADD99E9AF2862979A500D /* FlexInteraction */ = {
+			isa = PBXGroup;
+			children = (
+				EF75CC9AEF8D213CCCF6F02C /* FlexAnimation.cpp */,
+				5B3D3657817F5A87730C7FA7 /* FlexInteraction.cpp */,
+				2A3EA6B7BAC692253108A08D /* FlexPanGestureRecognizer.cpp */,
+				A90BCAA9B9A7B5E27C5A4191 /* FlexPanGestureRecognizer.h */,
+			);
+			path = FlexInteraction;
+			sourceTree = "<group>";
+		};
+		80765BF32B9B14B2F7CEA74F /* Application */ = {
+			isa = PBXGroup;
+			children = (
+				D558569697AF0E7BDC0FA942 /* Application.h */,
+				ACDF631600A28A49B6B8CD69 /* Window.h */,
+				0A3E1111CCD5009A8BA61F3E /* WindowScene.h */,
+			);
+			path = Application;
+			sourceTree = "<group>";
+		};
+		86059739427C26365989CAD4 /* SegmentedControl */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = SegmentedControl;
+			sourceTree = "<group>";
+		};
+		87139CE3AB60C5271075FF74 /* TabBar */ = {
+			isa = PBXGroup;
+			children = (
+				4107EC4686C6A036407C1770 /* Internal */,
+				0EF46137526781752A6494A2 /* TabBar.cpp */,
+			);
+			path = TabBar;
+			sourceTree = "<group>";
+		};
+		8B4E321A81A6A413D4FB4276 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				429B301FF2C8BC3BB1BAF99A /* Control */,
+				207BFC3737382E0E2DAE4AF1 /* ImageView */,
+				D24B517CD12A4019A7320E31 /* LiquidLens */,
+				E07CC1C8358A9441898300DF /* SegmentedControl */,
+				4953D96089F1AE4E55693590 /* Switch */,
+				F08CF48E6106755549224628 /* TabBar */,
+				776D81426068EE6EB7E1F587 /* View */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		8E4CF6E52E8F269C09485CCC /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				EFC1673ABF899A4FF164737F /* ResourceBundle.cpp */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		8ED36AA65C97E471442D0E5D /* ContinuousSelectionGestureRecognizer */ = {
+			isa = PBXGroup;
+			children = (
+				301DB1331F893BEFD35E89DE /* ContinuousSelectionGestureRecognizer.cpp */,
+			);
+			path = ContinuousSelectionGestureRecognizer;
+			sourceTree = "<group>";
+		};
+		90C11A798F544D346F980629 /* Images */ = {
+			isa = PBXGroup;
+			children = (
+				D64F3C697C162C2588185737 /* Image.h */,
+			);
+			path = Images;
+			sourceTree = "<group>";
+		};
+		91CB82A99980F0201B01C12B /* Internal */ = {
+			isa = PBXGroup;
+			children = (
+				ED882F3E90CB5B55EC93EF4D /* ContactGeometry.h */,
+				6BC5F3FF615159EA13046BA3 /* GestureEnvironment.cpp */,
+				5708F401F341AE3FF6CC66AB /* TransformAnalyzer.h */,
+			);
+			path = Internal;
+			sourceTree = "<group>";
+		};
+		92934FC51EEFC20FB3F0DFC6 /* ScreenEdgePanGestureRecognizer */ = {
+			isa = PBXGroup;
+			children = (
+				5C383FC6D198870D80FD5EAF /* ScreenEdgePanGestureRecognizer.cpp */,
+			);
+			path = ScreenEdgePanGestureRecognizer;
+			sourceTree = "<group>";
+		};
+		9A8F1F0DA0B7F05A5CEEB8CB /* SwipeGestureRecognizer */ = {
+			isa = PBXGroup;
+			children = (
+				F4176BFCDFCDB2318AF60DC5 /* SwipeGestureRecognizer.cpp */,
+			);
+			path = SwipeGestureRecognizer;
+			sourceTree = "<group>";
+		};
+		9CDC850DAC9E6FEE33755C2D /* Switch */ = {
+			isa = PBXGroup;
+			children = (
+				86CFD5217380BE8486260099 /* Switch.cpp */,
+			);
+			path = Switch;
+			sourceTree = "<group>";
+		};
+		9EC996D02DA32DD46226DA4E /* Internal */ = {
+			isa = PBXGroup;
+			children = (
+				884BE1273152B64DBCCC8944 /* ContentView.cpp */,
+				7CC93B371D9D1D14758A0900 /* ContentView.h */,
+			);
+			path = Internal;
+			sourceTree = "<group>";
+		};
+		A059AA4F3AA1053266AFA6E9 /* Interactions */ = {
+			isa = PBXGroup;
+			children = (
+				41FBDEF1640A306799810EA8 /* FlexInteraction */,
+				D879C3F18F1526488965473B /* Interaction.h */,
+			);
+			path = Interactions;
+			sourceTree = "<group>";
+		};
+		A17564B23332F968F7FE5B34 /* Testing */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Testing;
+			sourceTree = "<group>";
+		};
+		A188BBF2EF7502910A173B8C /* include */ = {
+			isa = PBXGroup;
+			children = (
+				69A3520D638DF8CA5AFE0ECC /* IPRAPIAttributes.h */,
+				F218FFB72046F8154B5A8592 /* IPRAlphaSmoothThresholdFilter.h */,
+				CE4F0BDB565913E9CA5D6FD3 /* IPRAlphaThresholdFilter.h */,
+				5331089426D0F34FD8724BC7 /* IPRBackdropLayer.h */,
+				253E0F0000E2101CF242A67A /* IPRBlurFilter.h */,
+				4E4D9A39B83DD7A59BC7C687 /* IPRBuiltInFilter.h */,
+				03E1D58B91AFC3191CE9EF70 /* IPRColor.h */,
+				AD0C1A1CF8768354636EF921 /* IPRColorAddFilter.h */,
+				B828CCEA26ED5D4CA1330E0D /* IPRColorBrightnessFilter.h */,
+				271311B9BBAE16BC9FCA9B60 /* IPRColorMatrix.h */,
+				CCB9F0B474813F671CE0A802 /* IPRColorMatrixFilter.h */,
+				6D0E21B17BEB6460829DFF06 /* IPRContentEncoding.h */,
+				D6A4AABB2E9A72DE84B3FCC1 /* IPRCornerRadii.h */,
+				97ADE2F34FA63AD650E7E14E /* IPRDisplacementMapFilter.h */,
+				D9B68E80B0C349D20E35C720 /* IPRFilter.h */,
+				300BC9607F386C1304CF45AA /* IPRGlassBackgroundFilter.h */,
+				730993DDB84F237B9AC74227 /* IPRGlassConfiguration.h */,
+				D290CF951ABC314EF4075AFF /* IPRGlassForegroundFilter.h */,
+				4333AC3B4FFDFCD40BF18AFD /* IPRGlassVisualization.h */,
+				3CBD0BF5F9C2A07D01F92621 /* IPRKeyFillHighlightConfiguration.h */,
+				84AE789976E6CEA4C73734A5 /* IPRLayer.h */,
+				7F5B820E8019701CDCA6C4C0 /* IPRLayerContent.h */,
+				B0EC7541B039562E68EB2056 /* IPRLayerImageContent.h */,
+				7CFDC428EA2AC34BE46928C7 /* IPRLayerOutput.h */,
+				80C049034D2A70894B96DD19 /* IPRLayerOutputContent.h */,
+				574D98C2B065700DD08773C4 /* IPRLayerRenderContent.h */,
+				29EE1F901A99C4AE65C1A4FC /* IPRLayerRenderer.h */,
+				F2F69E225D847C0A9413F5AF /* IPRMultiplyColorFilter.h */,
+				62B2FC56C9C7A2809102A090 /* IPROpacityPairFilter.h */,
+				F879C5496D2377BAA15FAD82 /* IPRPath.h */,
+				9C24B2FF613F318D631463A6 /* IPRPortalLayer.h */,
+				C1A2CED628A88B47D6E81884 /* IPRRenderContentEncoding.h */,
+				EBF5FC6930CEDF05A7C785EE /* IPRRenderContext.h */,
+				C2CF04574A1973BA42E64B24 /* IPRRenderOutput.h */,
+				B096CE50AED259D26C88216D /* IPRSDFGenerationFilter.h */,
+				5A3E6D9675AF9456C87F48E6 /* IPRSDFGlassDisplacementFilter.h */,
+				295BB8491A31603BA72CB823 /* IPRSDFKeyFillHighlightFilter.h */,
+				FC268F62DB0A272402A86FCE /* IPRSDFLayer.h */,
+				9C9E092A2BEBAAA31BE3AB25 /* IPRSDFLayerCircleSource.h */,
+				03FBE516BA0C46866659D668 /* IPRSDFLayerEllipseSource.h */,
+				82025B3874AF38CB2B985016 /* IPRSDFLayerPathSource.h */,
+				BC6822D4F7F33AB0CFC4B9A5 /* IPRSDFLayerPrimitiveSource.h */,
+				32CAAF6FBE87A2353A21B3E0 /* IPRSDFLayerRectangleSource.h */,
+				FF1CC9A1F9E6C7771F3325FB /* IPRSDFLayerRoundedRectangleSource.h */,
+				3ED09D5F6513B1F6C7CE2AE5 /* IPRSDFLayerSegmentSource.h */,
+				6681B499EF7B0420AB38E28B /* IPRSDFLayerSource.h */,
+				9AA6E10CF5C960BB1A032BB2 /* IPRSDFLayerTriangleSource.h */,
+				A40AC5D08F1FC102BB62943F /* IPRSDFVisualizationFilter.h */,
+				E51DF44B83170C80741CF896 /* IPRShapeLayer.h */,
+				7A991E74887EA6ADAE6C8AFB /* IPRTextureDescriptor.h */,
+				59A5342450D3858F40AEACF4 /* IPRTexturePool.h */,
+				2F8BCD6BD717595CF1326E80 /* IPRVariableBlurFilter.h */,
+				7AC4C4EECDB18A4BBD90410E /* IPRVibrantColorMatrixFilter.h */,
+			);
+			path = include;
+			sourceTree = "<group>";
+		};
+		A314D9805C786FDF3A93137B /* Bridge */ = {
+			isa = PBXGroup;
+			children = (
+				39C7DECA4E58F683C2E8CAF4 /* Contents */,
+				5B27B8D3FED22A8B40425EA1 /* DiagnosticSink.h */,
+				BDCDDA663107F37A455C3372 /* DiagnosticSink.mm */,
+				78753E351F079E98F48D3DAC /* Filters */,
+				1EE3CF8CCBD07D8B58F53427 /* IPRBackdropLayer.mm */,
+				C8C02253BA239E53FDD8E22B /* IPRContentEncoding.mm */,
+				C6D9CA30E8AC8D15631AEAFF /* IPRContentEncodingBridge.h */,
+				6005C09D8449DAF28E42033C /* IPRLayer+Private.h */,
+				EB4910EC66C4F35258B545A3 /* IPRLayer.mm */,
+				4BCA8CF07E15EDD849E63EF8 /* IPRLayerOutput+Private.h */,
+				D00CA633DC03BC486CB3F8AA /* IPRLayerOutput.mm */,
+				F31BAAC8713B89213F90F47D /* IPRLayerRenderContent+Private.h */,
+				746150ACB8B79CA43B5E3829 /* IPRLayerRenderContent.mm */,
+				6A45DEEE30AFCAD2EA334577 /* IPRLayerRenderer+Private.h */,
+				2DA08BD4123B6E92A2B9D426 /* IPRLayerRenderer.mm */,
+				1FA85DF6A9CBCD1EA899CF07 /* IPRPortalLayer.mm */,
+				5D4823C45C4B0617C8E541EC /* IPRRenderContext+Private.h */,
+				4F149FCE1D369540CDD3528D /* IPRRenderContext.mm */,
+				E1407C658D56A9569FA60730 /* IPRRenderState.h */,
+				E55E7EC2FA97F9770AC49310 /* IPRTextureDescriptor.mm */,
+				FA98E8A51376A8988E2EEEBA /* IPRTexturePool+Private.h */,
+				DAA1F19164CF4395F866199D /* IPRTexturePool.mm */,
+				4D7FA7BA79FBE04BAE433233 /* IPRValueBridge.h */,
+				E75ED29F79512B93A9627CBB /* SDF */,
+				054B9B1CDCCD62B42C7E5858 /* Shapes */,
+			);
+			path = Bridge;
+			sourceTree = "<group>";
+		};
+		A3EFF5E9A46F61C6DD3DBEB7 /* VelocityIntegrator */ = {
+			isa = PBXGroup;
+			children = (
+				26E1D4E613B8F4788E3A3629 /* VelocityIntegrator.cpp */,
+			);
+			path = VelocityIntegrator;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000103 /* UIKit */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000101 /* UiUiHostView.mm */,
+				AA0000000000000000000102 /* include/UiUiHostView.h */,
+			);
+			path = UIKit;
+			sourceTree = "<group>";
+		};
+		AC24535AE1E95BBB88FFCF67 /* include */ = {
+			isa = PBXGroup;
+			children = (
+				A0DAF659558AF313D710ECD0 /* UiUiHostView.h */,
+			);
+			path = include;
+			sourceTree = "<group>";
+		};
+		AD1AC2320F4AA8847DFAA5A7 /* HoverGestureRecognizer */ = {
+			isa = PBXGroup;
+			children = (
+				9649D93BB232F9811A75B772 /* HoverGestureRecognizer.h */,
+			);
+			path = HoverGestureRecognizer;
+			sourceTree = "<group>";
+		};
+		AD2685CBE4CFFD63F153B0EC /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				52FAD17A3901CC9E3D357508 /* Control */,
+				DD1B5477E4D7F8775174A092 /* ImageView */,
+				6304ABB568C74382406F04A8 /* LiquidLens */,
+				5D22293C694B9803AB1526FB /* SegmentedControl */,
+				9CDC850DAC9E6FEE33755C2D /* Switch */,
+				87139CE3AB60C5271075FF74 /* TabBar */,
+				4FFB26648F2211ECECEC058A /* View */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		AF3D9687197BC87993F6F8FD /* Internal */ = {
+			isa = PBXGroup;
+			children = (
+				07F6CF8350485A6D57F600A9 /* ImageDecoder.h */,
+				42CFC3822E8AF50D0692C9AA /* UnsupportedImageDecoder.cpp */,
+			);
+			path = Internal;
+			sourceTree = "<group>";
+		};
+		B125023B8EABB2AA5C5880CA /* ../../External/IPR/Source */ = {
+			isa = PBXGroup;
+			children = (
+				630B13ADFA7232327D41EF35 /* Clipper2 */,
+				4A9F3F94E84AB4A5CE41D906 /* Core */,
+				800282710324A4611D8A34AD /* IPR */,
+				21ACE2F37EAD74CBE0183595 /* Platform */,
+			);
+			path = ../../External/IPR/Source;
+			sourceTree = "<group>";
+		};
+		B49533C9AC1A8F8AB21B4C85 /* Submission */ = {
+			isa = PBXGroup;
+			children = (
+				D5CCAB3D735A3BE04D2395F0 /* FrameSubmissionQueue.h */,
+				AEF36D30060486A675516865 /* FrameSubmissionQueue.mm */,
+			);
+			path = Submission;
+			sourceTree = "<group>";
+		};
+		B5DC61390B8BA7DF1999D74E /* RTree */ = {
+			isa = PBXGroup;
+			children = (
+				C3F861342B9F4B07EED8C601 /* RTree.h */,
+			);
+			path = RTree;
+			sourceTree = "<group>";
+		};
+		B8672889CB11857902815A38 /* Internal */ = {
+			isa = PBXGroup;
+			children = (
+				BA995C7BC5182AE864E51B18 /* GestureEnvironment.h */,
+			);
+			path = Internal;
+			sourceTree = "<group>";
+		};
+		BB3EDC239D8D0814680657C0 /* VelocityIntegrator */ = {
+			isa = PBXGroup;
+			children = (
+				0434CD5F2D64C169CB1842FA /* VelocityIntegrator.h */,
+			);
+			path = VelocityIntegrator;
+			sourceTree = "<group>";
+		};
+		BDDC36B88E9DCEA421CE13B9 /* Animation */ = {
+			isa = PBXGroup;
+			children = (
+				80B35E0F7EED57B9B6DEB9D0 /* AdditiveArithmetic.h */,
+				DABF96520A12BB79AE8F3EED /* Spring.h */,
+				F4F9D1D725367BC6A976E1B9 /* UpdateLink */,
+				9FF575E961879E6DC353751E /* VectorArithmetic.h */,
+				BB3EDC239D8D0814680657C0 /* VelocityIntegrator */,
+			);
+			path = Animation;
+			sourceTree = "<group>";
+		};
+		CA73B587534AF02EEFB29014 /* Images */ = {
+			isa = PBXGroup;
+			children = (
+				2F00BEE4E2EF3E43944AED15 /* Image.cpp */,
+				AF3D9687197BC87993F6F8FD /* Internal */,
+			);
+			path = Images;
+			sourceTree = "<group>";
+		};
+		D1E1B2469AE1F5A9E04CEC71 /* Shapes */ = {
+			isa = PBXGroup;
+			children = (
+				489E09F380DC55C817193A3F /* PathFieldKernel.h */,
+				D30699B0788DED4A6DD8C5F5 /* PathFieldKernel.mm */,
+				359FDF3CAB4B9D69DFF95E87 /* PathSegmentCache.h */,
+				F35651134E28CA2E71BF2D65 /* PathSegmentCache.mm */,
+			);
+			path = Shapes;
+			sourceTree = "<group>";
+		};
+		D24B517CD12A4019A7320E31 /* LiquidLens */ = {
+			isa = PBXGroup;
+			children = (
+				D7C5998B19825FDB908A1D8A /* LiquidLensView.h */,
+			);
+			path = LiquidLens;
+			sourceTree = "<group>";
+		};
+		D2BF38E265390723B7DDCB12 /* Events */ = {
+			isa = PBXGroup;
+			children = (
+				E3457480B41B1D2AD1D60BA7 /* Event.cpp */,
+				B6AFEE831115C440A557A83F /* EventDispatcher.cpp */,
+				43E851D730778790271C7D48 /* Responder.cpp */,
+			);
+			path = Events;
+			sourceTree = "<group>";
+		};
+		D3ECB0D890368D7659EE5401 /* ../../include */ = {
+			isa = PBXGroup;
+			children = (
+				454B5BF9843CA1CFC5EE5E4B /* UiUi */,
+			);
+			path = ../../include;
+			sourceTree = "<group>";
+		};
+		D52945FC4A6CAEF1C3657B2B /* Path */ = {
+			isa = PBXGroup;
+			children = (
+				8EAA5B44356459401F2CDBEC /* Path.cpp */,
+				C7955B0A1D8F0AFC8983BAB3 /* Path.h */,
+				72D21B410AD7495A70DD34F7 /* PathCache.cpp */,
+				222CA13F182DACC11CC5000F /* PathCache.h */,
+				2037EA42B4237C3E0325DAB7 /* PathGeometry.cpp */,
+				59892F02F1546E30F68AF652 /* PathGeometry.h */,
+				E14B37A9C485C9DD77AA8E45 /* PathSegmentCache.h */,
+				FFE6B8D0D2007B622BADB90E /* PathStroke.cpp */,
+				F3BD93066F2B024EFC8D76D7 /* PathStroke.h */,
+				623C90A7D023C83E5F8A8A7B /* PathTopology.cpp */,
+				C38FBD6381A6CAD30FE8675E /* PathTopology.h */,
+				8F1141AAC8360ED177036A5A /* PathValidity.cpp */,
+				FAC7B9E052E9005EFDFD6E32 /* PathValidity.h */,
+			);
+			path = Path;
+			sourceTree = "<group>";
+		};
+		DC76BE87C0293EB4DE88F8AE /* TapGestureRecognizer */ = {
+			isa = PBXGroup;
+			children = (
+				9A38FF1106A29DC5A7F920B0 /* TapGestureRecognizer.h */,
+			);
+			path = TapGestureRecognizer;
+			sourceTree = "<group>";
+		};
+		DD1B5477E4D7F8775174A092 /* ImageView */ = {
+			isa = PBXGroup;
+			children = (
+				D8127CA82B8A97EC75F03DF2 /* ImageView.cpp */,
+			);
+			path = ImageView;
+			sourceTree = "<group>";
+		};
+		E07CC1C8358A9441898300DF /* SegmentedControl */ = {
+			isa = PBXGroup;
+			children = (
+				0E445AC53AABF6685264CDB4 /* SegmentedControl.h */,
+			);
+			path = SegmentedControl;
+			sourceTree = "<group>";
+		};
+		E5C6F96F167B3FDDF0455870 /* Filters */ = {
+			isa = PBXGroup;
+			children = (
+				3F8D7E3498861DE9F4F51363 /* AlphaSmoothThresholdFilter.h */,
+				B372FD6523ECC25A3D1AA1D5 /* AlphaSmoothThresholdFilter.mm */,
+				3E04171EDB58B09DDFE797B5 /* AlphaThresholdFilter.h */,
+				C86BB16E3C22E0966D0C348A /* AlphaThresholdFilter.mm */,
+				ABADC746FF5F6871D7FC7671 /* BlurFilter.h */,
+				EE18B5FC62F240DC742C0159 /* BlurFilter.mm */,
+				9E825D8B5A057B10F05FD041 /* ColorAddFilter.h */,
+				B19B582D9E7BCB7D335552E5 /* ColorAddFilter.mm */,
+				2DA51A451E495C72019B9205 /* ColorBrightnessFilter.h */,
+				AA4121EB3365A577BF4EF425 /* ColorBrightnessFilter.mm */,
+				24295C260BBA8D5359D31A65 /* ColorMatrixFilter.h */,
+				B3ECA662CD2E46EE69F35D2D /* ColorMatrixFilter.mm */,
+				9B41E5141EE3F704CB79E6E9 /* DisplacementMapFilter.h */,
+				C57727B1135FF9735E84A537 /* DisplacementMapFilter.mm */,
+				7B53ABF1FC9B89ABBA8CCB6A /* FilterInputs.h */,
+				F954A2049DD945031EB7CE17 /* FilterPass.h */,
+				BA155CF290F9B6F17982C9E0 /* FilterRegistry.h */,
+				CAE42697CC00D45406B1AE68 /* FilterRegistry.mm */,
+				367375F19DC2E1C05B849FBC /* GaussianPasses.h */,
+				37F3CBDAE856B79779B84B70 /* GaussianPasses.mm */,
+				9E0C95E188395D21E63E9B7F /* GlassBackgroundFilter.h */,
+				D93DF0BE797C55651A39D760 /* GlassBackgroundFilter.mm */,
+				96DA19ABFB0B18B8B8473C57 /* GlassForegroundFilter.h */,
+				41C9081E762E6EB9687D909D /* GlassForegroundFilter.mm */,
+				2352419E8B1032B29EC8EBDF /* KeyFillHighlightFilter.mm */,
+				B8E2D7F3487089CAB3FABA98 /* MultiplyColorFilter.h */,
+				561F7B19B9264D75BD4A9C34 /* MultiplyColorFilter.mm */,
+				93733EDCA3796F1A2395588F /* OpacityPairFilter.h */,
+				161374C97F20D5675EDC4B5D /* OpacityPairFilter.mm */,
+				970B7C2977F2CF936D54D39A /* SDFGenerationFilter.h */,
+				8EF7D77681BB7F4A69669F14 /* SDFGenerationFilter.mm */,
+				AA310F5A2F32CF87AC7336C0 /* SDFGlassDisplacementFilter.h */,
+				0E9D1A510A0819AC5E071B51 /* SDFGlassDisplacementFilter.mm */,
+				D0A12F35CCD35159881DA2AA /* SDFKeyFillHighlightFilter.h */,
+				97807A68E081CA94AACA340A /* SDFVisualizationFilter.h */,
+				89D507D61D1680580F4BA551 /* SDFVisualizationFilter.mm */,
+				BA6BA8E66F890E512942A6A0 /* VariableBlurFilter.h */,
+				5355E73DAC6B1CF7595FA1D1 /* VariableBlurFilter.mm */,
+				9BC2B969F5976F559FCB4FDA /* VibrantColorMatrixFilter.h */,
+				AB32B4DA332B014B6F1300C2 /* VibrantColorMatrixFilter.mm */,
+			);
+			path = Filters;
+			sourceTree = "<group>";
+		};
+		E740246A7719F0CFD69C6843 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				86059739427C26365989CAD4 /* SegmentedControl */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		E75ED29F79512B93A9627CBB /* SDF */ = {
+			isa = PBXGroup;
+			children = (
+				6BECAC00D03934D602CB43ED /* IPRSDFLayer+Private.h */,
+				565C8DAAAEDE7C6D86A53F84 /* IPRSDFLayer.mm */,
+				B31BF4F0E59590DB1FD8E6D9 /* IPRSDFLayerCircleSource.mm */,
+				BCA12E338DD6CD6046F25ADA /* IPRSDFLayerEllipseSource.mm */,
+				B752E9A79BA97F31DC5EEDCA /* IPRSDFLayerPathSource+Private.h */,
+				3261C6D59463A37085CD88BD /* IPRSDFLayerPathSource.mm */,
+				780FD1D22797C44E289E908A /* IPRSDFLayerPrimitiveSource+Private.h */,
+				965CD69D3DF10FDCACE54302 /* IPRSDFLayerPrimitiveSource.mm */,
+				8625EBED4552E1426BC378C7 /* IPRSDFLayerRectangleSource.mm */,
+				46819DD70991DD94A26CBE5C /* IPRSDFLayerRoundedRectangleSource.mm */,
+				060E9437A3EAA6DA3810A633 /* IPRSDFLayerSegmentSource.mm */,
+				4A23C8B2E43D3F0D35D9F7DC /* IPRSDFLayerTriangleSource.mm */,
+				31E5758D13FA92ABD79E2702 /* IPRSDFSegmentFieldSource+Private.h */,
+				6B491B40FD923A9787D31394 /* IPRSDFSourceBridge.h */,
+				DBC5F6257AB94315F3BFB266 /* IPRSDFSourceBridge.mm */,
+			);
+			path = SDF;
+			sourceTree = "<group>";
+		};
+		E8373A813B3183217435EE0E /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000100 /* LayerOutput.h */,
+				B1096B07BA1A787C357BAB1E /* DrawableProvider.h */,
+				DAE0ED1D10B057E1904BCFCA /* DrawableProvider.mm */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		E91D99FFB225974D7079C9CE /* Testing */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Testing;
+			sourceTree = "<group>";
+		};
+		ED6CF04E47E31D606E2C864A /* PinchGestureRecognizer */ = {
+			isa = PBXGroup;
+			children = (
+				5CF62EFAF555BFB1823EDAB6 /* PinchGestureRecognizer.h */,
+			);
+			path = PinchGestureRecognizer;
+			sourceTree = "<group>";
+		};
+		ED7820E4306255030052157C = {
+			isa = PBXGroup;
+			children = (
+				ED7820EF306255030052157C /* KitGallery */,
+				6DA13ADDB000B67D42A6D663 /* ../../Source */,
+				D3ECB0D890368D7659EE5401 /* ../../include */,
+				123A7F2FCC9AE7CBBBD7C762 /* ../../Platform */,
+				B125023B8EABB2AA5C5880CA /* ../../External/IPR/Source */,
+				ED7028363062843F008F48C0 /* KitGalleryIOS */,
+				ED7820EE306255030052157C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		ED7820EE306255030052157C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				ED7820ED306255030052157C /* KitGallery.app */,
+				ED7028353062843F008F48C0 /* KitGalleryIOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EE6B829E0A5C878A8DD2D66C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				4193184B5167E442C66D1D59 /* ResourceBundle.h */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		F08CF48E6106755549224628 /* TabBar */ = {
+			isa = PBXGroup;
+			children = (
+				5E946112FA1A737560311C68 /* TabBar.h */,
+			);
+			path = TabBar;
+			sourceTree = "<group>";
+		};
+		F14A3002B46B62DE4969A1CD /* Gestures */ = {
+			isa = PBXGroup;
+			children = (
+				8ED36AA65C97E471442D0E5D /* ContinuousSelectionGestureRecognizer */,
+				AFD042036B15B33A68AA651B /* GestureRecognizer.cpp */,
+				7E9A932728F35A3A80543FEE /* HoverGestureRecognizer */,
+				91CB82A99980F0201B01C12B /* Internal */,
+				16AF52C6CA3B7460B063B1C3 /* LongPressGestureRecognizer */,
+				1B1B8272347F080CDE57E63E /* PanGestureRecognizer */,
+				42748E2A31D2B00E6D79B018 /* PinchGestureRecognizer */,
+				624CA027D754AB66CA1456FA /* RotationGestureRecognizer */,
+				92934FC51EEFC20FB3F0DFC6 /* ScreenEdgePanGestureRecognizer */,
+				9A8F1F0DA0B7F05A5CEEB8CB /* SwipeGestureRecognizer */,
+				35E5F70A7C3645F272A98733 /* TapGestureRecognizer */,
+			);
+			path = Gestures;
+			sourceTree = "<group>";
+		};
+		F31F001579B27E11181CF6D1 /* Rendering */ = {
+			isa = PBXGroup;
+			children = (
+				8D002C55B510197C5A14E98C /* AtlasPolicy.cpp */,
+				449276D8DD38098D07F36726 /* AtlasPolicy.h */,
+				E3288217D79DECB142226A5F /* ContentEncoding.h */,
+				E2FBFEBABBD46589F09E4315 /* DrawBatcher.h */,
+				933EB12E3BC08AE056F7C3ED /* FilterBindings.h */,
+				9C8283CED9CC12EB5111BAC4 /* FrameMetrics.cpp */,
+				A284C64DA8A90FB9DFBEBE20 /* FrameMetrics.h */,
+				8A662071BEDCD41947701F34 /* FrameSubmissionStorage.h */,
+				8E720147103FD3F3E10D7419 /* LayerGeometry.cpp */,
+				53641B917A5727E63D6C53CC /* LayerGeometry.h */,
+				FD0AF1ED68532970DE5996EE /* LayerRenderer.cpp */,
+				879899686B8D3E2467259FDA /* LayerRenderer.h */,
+				1C8181351BDB6C2F322DCC06 /* Projection.h */,
+				4A33631D5887953902C3BC69 /* RasterCache.h */,
+				9A500DE65285FBA2484AA530 /* RasterGeometry.h */,
+				F57CB910802B76856B201F3C /* RectGeometry.h */,
+				9C57F8357825A0CE21F3F75B /* RenderContentGeometry.h */,
+				1B6B59E74EF169FC5181479B /* RenderContext.cpp */,
+				CD4E5132C26DD8E0AB4641AD /* RenderContext.h */,
+				B34D961FFEF9F497B429B1C2 /* RenderDependencies.cpp */,
+				B3957238022FF6DEB808544E /* RenderDependencies.h */,
+				353E423844219A8E4ACA1646 /* RenderState.h */,
+				CB56AF8952E39AD52FC6F636 /* SDFExpression.h */,
+				F53E382BD9518CAA408BE659 /* SDFGeometry.cpp */,
+				F7FB3D27A3D690DAB0CEC795 /* SDFGeometry.h */,
+				74E7DC0E8CA7B435EDD934D8 /* SDGPrecision.h */,
+				74A7828BB00C97ABCEFA16BA /* SDGPrecisionTraversal.cpp */,
+				0274008888CD82A44A6B6C30 /* SDGPrecisionTraversal.h */,
+				4305FEA24E7B20C8E73382B3 /* SDGStorageFormat.h */,
+				6F359B842CD385A8204F1D56 /* SceneComposition.cpp */,
+				A7780E2789320D3B0F05D5C7 /* SceneComposition.h */,
+				4626252E0B819156A608BD62 /* SceneSnapshot.cpp */,
+				002918EFC69E5C5B71BDE36E /* SceneSnapshot.h */,
+				31547DA9A865D0821C2CC230 /* TextureDescriptor.h */,
+				2AE5B8405C3B1A0019323CE2 /* TexturePoolStorage.h */,
+			);
+			path = Rendering;
+			sourceTree = "<group>";
+		};
+		F4F9D1D725367BC6A976E1B9 /* UpdateLink */ = {
+			isa = PBXGroup;
+			children = (
+				3AABC8AA35B68BAAA4C20BAB /* UpdateLink.h */,
+			);
+			path = UpdateLink;
+			sourceTree = "<group>";
+		};
+		F6DD458FF089AFFA9EC4C990 /* Controllers */ = {
+			isa = PBXGroup;
+			children = (
+				3537667760A10C5F2E7761AB /* ViewController.h */,
+			);
+			path = Controllers;
+			sourceTree = "<group>";
+		};
+		F6DD62B5BF8E60A41793F969 /* ContinuousSelectionGestureRecognizer */ = {
+			isa = PBXGroup;
+			children = (
+				774197DFE4B000D211584CA0 /* ContinuousSelectionGestureRecognizer.h */,
+			);
+			path = ContinuousSelectionGestureRecognizer;
+			sourceTree = "<group>";
+		};
+		F94AE7D2A7919E2CFC852665 /* SDF */ = {
+			isa = PBXGroup;
+			children = (
+				A68955D31A10B8F2758F01CB /* SDFFieldMerge.h */,
+				4BF94000A9F30C115C93D8E5 /* SDFFieldMerge.mm */,
+				ADB6DE9CDA03C0286618FA01 /* SDFPointsProvider.h */,
+				CCCCFD790BA1A5796715614C /* SDFPrimitiveBuffer.h */,
+				C7C67BCB5492A6277A97EAA7 /* SDFSourceRegistry.h */,
+				2FF9E6111345518BD07FC291 /* SDFSourceRegistry.mm */,
+			);
+			path = SDF;
+			sourceTree = "<group>";
+		};
+		FC80E7337C43B50E45174175 /* Shaders */ = {
+			isa = PBXGroup;
+			children = (
+				50F7C2A3B1267C8A405FE0EC /* AlphaSmoothThreshold.metal */,
+				F106873FB2CD31F8285AAB80 /* AlphaThreshold.metal */,
+				64D13580559A90D37F4A8B06 /* Blur.metal */,
+				D8F9973155C60FFAA2BBE337 /* ColorAffine.metal */,
+				C587A3C31F2C35E26633B329 /* ColorMatrix.metal */,
+				FC8EDEFB93270A4D42AA94F8 /* Displacement.metal */,
+				071D86DA81CBF4A54C82F69F /* Gaussian.metal */,
+				9D49D57F2CB3EFEC6F49C7A4 /* GlassBackground.metal */,
+				36F99C00C6962C752B84F8DD /* GlassForeground.metal */,
+				9C5BC3A6C620C552FE57FA74 /* KeyFillHighlight.metal */,
+				0F7F2F57C097C335972AA51C /* OpacityPair.metal */,
+				DCE7C14DEB18508C817EB54A /* PathField.metal */,
+				336DDFDD20E7F4B85F45579D /* SDF.metal */,
+				325BDFB4B410C2A37DB0901A /* SDFCompositing.metal */,
+				3BE73D494887EC699F7BD9E6 /* SDFExpression.h */,
+				364F762F6989312FDB24403A /* SDFGeneration.metal */,
+				1BFF1BD5541DB4A9FB8B11B8 /* SDFMath.h */,
+				F7206A889635E1A99DCD502A /* ShaderTypes.h */,
+				1374C38F99A46AE1DB99E9F2 /* Shaders.metal */,
+				FD95093F8870D7AF262E4A4B /* Shadow.metal */,
+				5665B391D089DF45A8D5969F /* VariableBlur.metal */,
+				DB2B4F374B00E7062C309D65 /* VibrantColorMatrix.metal */,
+			);
+			path = Shaders;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		ED7028343062843F008F48C0 /* KitGalleryIOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ED7028493062843F008F48C0 /* Build configuration list for PBXNativeTarget "KitGalleryIOS" */;
+			buildPhases = (
+				AA0000000000000000000002 /* Build UiUi iOS */,
+				ED7028313062843F008F48C0 /* Sources */,
+				ED7028323062843F008F48C0 /* Frameworks */,
+				ED7028333062843F008F48C0 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				ED7028363062843F008F48C0 /* KitGalleryIOS */,
+			);
+			name = KitGalleryIOS;
+			productName = KitGalleryIOS;
+			productReference = ED7028353062843F008F48C0 /* KitGalleryIOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		ED7820EC306255030052157C /* KitGallery */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ED7820FB306255040052157C /* Build configuration list for PBXNativeTarget "KitGallery" */;
+			buildPhases = (
+				AA0000000000000000000001 /* Build UiUi */,
+				ED7820E9306255030052157C /* Sources */,
+				ED7820EA306255030052157C /* Frameworks */,
+				ED7820EB306255030052157C /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				ED7820EF306255030052157C /* KitGallery */,
+			);
+			name = KitGallery;
+			productName = KitGallery;
+			productReference = ED7820ED306255030052157C /* KitGallery.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		ED7820E5306255030052157C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2710;
+				LastUpgradeCheck = 2710;
+				TargetAttributes = {
+					ED7028343062843F008F48C0 = {
+						CreatedOnToolsVersion = 27.1;
+					};
+					ED7820EC306255030052157C = {
+						CreatedOnToolsVersion = 27.1;
+					};
+				};
+			};
+			buildConfigurationList = ED7820E8306255030052157C /* Build configuration list for PBXProject "KitGallery" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = ED7820E4306255030052157C;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = ED7820EE306255030052157C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				ED7820EC306255030052157C /* KitGallery */,
+				ED7028343062843F008F48C0 /* KitGalleryIOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		ED7028333062843F008F48C0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		ED7820EB306255030052157C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		AA0000000000000000000001 /* Build UiUi */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			name = "Build UiUi";
+			shellPath = /bin/bash;
+			shellScript = (
+				"bash \"$SRCROOT/Support/build_dependencies.sh\"",
+			);
+		};
+		AA0000000000000000000002 /* Build UiUi iOS */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			name = "Build UiUi iOS";
+			shellPath = /bin/bash;
+			shellScript = (
+				"bash \"$SRCROOT/Support/build_dependencies.sh\"",
+			);
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		ED7028313062843F008F48C0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		ED7820E9306255030052157C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		ED7028463062843F008F48C0 /* Debug configuration for PBXNativeTarget "KitGalleryIOS" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../..",
+					"$(SRCROOT)/../../include",
+					"$(SRCROOT)/../../Typeset/include",
+					"$(SRCROOT)/../../Platform/UIKit/include",
+					"$(UIUI_IPR_SOURCE_DIR)/Source/Core",
+					"$(UIUI_IPR_SOURCE_DIR)/Source/Clipper2/include",
+				);
+				INFOPLIST_FILE = KitGalleryIOS/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = "$(BUILT_PRODUCTS_DIR)/UiUiLibraries";
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-ObjC",
+					"-lUiUiGallery",
+					"-lUiUiUIKit",
+					"-lUiUi",
+					"-lTypeset",
+					"-lUiUiIPRMetal",
+					"-lIPRCore",
+					"-lIPRClipper2",
+					"-framework",
+					UIKit,
+					"-framework",
+					Metal,
+					"-framework",
+					QuartzCore,
+					"-framework",
+					CoreGraphics,
+					"-framework",
+					ImageIO,
+					"-framework",
+					CoreText,
+					"-framework",
+					IOSurface,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = me.ktiays.KitGalleryIOS;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "KitGalleryIOS/KitGalleryIOS-Bridging-Header.h";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				UIUI_IPR_SOURCE_DIR = "$(SRCROOT)/../../External/IPR";
+				UIUI_SYSTEM_RESOURCES = YES;
+			};
+			name = Debug;
+		};
+		ED7028473062843F008F48C0 /* Release configuration for PBXNativeTarget "KitGalleryIOS" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../..",
+					"$(SRCROOT)/../../include",
+					"$(SRCROOT)/../../Typeset/include",
+					"$(SRCROOT)/../../Platform/UIKit/include",
+					"$(UIUI_IPR_SOURCE_DIR)/Source/Core",
+					"$(UIUI_IPR_SOURCE_DIR)/Source/Clipper2/include",
+				);
+				INFOPLIST_FILE = KitGalleryIOS/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = "$(BUILT_PRODUCTS_DIR)/UiUiLibraries";
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-ObjC",
+					"-lUiUiGallery",
+					"-lUiUiUIKit",
+					"-lUiUi",
+					"-lTypeset",
+					"-lUiUiIPRMetal",
+					"-lIPRCore",
+					"-lIPRClipper2",
+					"-framework",
+					UIKit,
+					"-framework",
+					Metal,
+					"-framework",
+					QuartzCore,
+					"-framework",
+					CoreGraphics,
+					"-framework",
+					ImageIO,
+					"-framework",
+					CoreText,
+					"-framework",
+					IOSurface,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = me.ktiays.KitGalleryIOS;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "KitGalleryIOS/KitGalleryIOS-Bridging-Header.h";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				UIUI_IPR_SOURCE_DIR = "$(SRCROOT)/../../External/IPR";
+				UIUI_SYSTEM_RESOURCES = YES;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		ED7820F9306255040052157C /* Debug configuration for PBXProject "KitGallery" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"IPR_DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		ED7820FA306255040052157C /* Release configuration for PBXProject "KitGallery" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		ED7820FC306255040052157C /* Debug configuration for PBXNativeTarget "KitGallery" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../..",
+					"$(SRCROOT)/../../include",
+					"$(SRCROOT)/../../Typeset/include",
+					"$(SRCROOT)/../../Platform/AppKit/include",
+					"$(UIUI_IPR_SOURCE_DIR)/Source/Core",
+					"$(UIUI_IPR_SOURCE_DIR)/Source/Clipper2/include",
+				);
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = "$(BUILT_PRODUCTS_DIR)/UiUiLibraries";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-ObjC",
+					"-lUiUiAppKit",
+					"-lUiUi",
+					"-lTypeset",
+					"-lUiUiIPRMetal",
+					"-lIPRCore",
+					"-lIPRClipper2",
+					"-framework",
+					AppKit,
+					"-framework",
+					Metal,
+					"-framework",
+					QuartzCore,
+					"-framework",
+					CoreGraphics,
+					"-framework",
+					ImageIO,
+					"-framework",
+					CoreText,
+					"-framework",
+					IOSurface,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = me.ktiays.KitGallery;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				UIUI_IPR_SOURCE_DIR = "$(SRCROOT)/../../External/IPR";
+				UIUI_SYSTEM_RESOURCES = YES;
+			};
+			name = Debug;
+		};
+		ED7820FD306255040052157C /* Release configuration for PBXNativeTarget "KitGallery" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../..",
+					"$(SRCROOT)/../../include",
+					"$(SRCROOT)/../../Typeset/include",
+					"$(SRCROOT)/../../Platform/AppKit/include",
+					"$(UIUI_IPR_SOURCE_DIR)/Source/Core",
+					"$(UIUI_IPR_SOURCE_DIR)/Source/Clipper2/include",
+				);
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = "$(BUILT_PRODUCTS_DIR)/UiUiLibraries";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-ObjC",
+					"-lUiUiAppKit",
+					"-lUiUi",
+					"-lTypeset",
+					"-lUiUiIPRMetal",
+					"-lIPRCore",
+					"-lIPRClipper2",
+					"-framework",
+					AppKit,
+					"-framework",
+					Metal,
+					"-framework",
+					QuartzCore,
+					"-framework",
+					CoreGraphics,
+					"-framework",
+					ImageIO,
+					"-framework",
+					CoreText,
+					"-framework",
+					IOSurface,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = me.ktiays.KitGallery;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				UIUI_IPR_SOURCE_DIR = "$(SRCROOT)/../../External/IPR";
+				UIUI_SYSTEM_RESOURCES = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		ED7028493062843F008F48C0 /* Build configuration list for PBXNativeTarget "KitGalleryIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ED7028463062843F008F48C0 /* Debug configuration for PBXNativeTarget "KitGalleryIOS" */,
+				ED7028473062843F008F48C0 /* Release configuration for PBXNativeTarget "KitGalleryIOS" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		ED7820E8306255030052157C /* Build configuration list for PBXProject "KitGallery" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ED7820F9306255040052157C /* Debug configuration for PBXProject "KitGallery" */,
+				ED7820FA306255040052157C /* Release configuration for PBXProject "KitGallery" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		ED7820FB306255040052157C /* Build configuration list for PBXNativeTarget "KitGallery" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ED7820FC306255040052157C /* Debug configuration for PBXNativeTarget "KitGallery" */,
+				ED7820FD306255040052157C /* Release configuration for PBXNativeTarget "KitGallery" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = ED7820E5306255030052157C /* Project object */;
+	validationLevel = 1;
+}

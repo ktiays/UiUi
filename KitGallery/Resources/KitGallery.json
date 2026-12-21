@@ -1,0 +1,45 @@
+{
+  "images": [
+    {
+      "name": "Wallpapers/WavesLight",
+      "path": "Wallpapers/ipados17_waves_light.jpg",
+      "scale": 2
+    },
+    {
+      "name": "Wallpapers/WavesDark",
+      "path": "Wallpapers/ipados17_waves_dark.jpg",
+      "scale": 2
+    },
+    {
+      "name": "Wallpapers/CirclesBlueLight",
+      "path": "Wallpapers/circles_blue_light.jpg",
+      "scale": 2
+    },
+    {
+      "name": "Wallpapers/CirclesBlueDark",
+      "path": "Wallpapers/circles_blue_dark.jpg",
+      "scale": 2
+    },
+    {
+      "name": "Wallpapers/CirclesPinkLight",
+      "path": "Wallpapers/circles_pink_light.jpg",
+      "scale": 2
+    },
+    {
+      "name": "Wallpapers/CirclesPinkDark",
+      "path": "Wallpapers/circles_pink_dark.jpg",
+      "scale": 2
+    },
+    {
+      "name": "Wallpapers/MiniPurpleLight",
+      "path": "Wallpapers/mini_purple_light.jpg",
+      "scale": 2
+    },
+    {
+      "name": "Wallpapers/MiniPurpleDark",
+      "path": "Wallpapers/mini_purple_dark.jpg",
+      "scale": 2
+    }
+  ],
+  "symbols": []
+}

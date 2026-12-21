@@ -1,0 +1,37 @@
+# Build output and compiler caches.
+.build/
+build/
+.gradle/
+.cxx/
+local.properties
+cmake-build-*/
+.cache/
+compile_commands.json
+/KitGallery/Darwin/com.apple.DeveloperTools/
+
+# Fetched dependencies (script/fetch_ipr.py).
+/External/
+
+# System symbol outlines are Apple's: the build collects them (script/resources/import_system_symbols.sh)
+# outside the source tree, and they are never committed.
+/Resources/System/
+/KitGallery/Resources/KitGallery/
+
+# Local agent and editor configuration.
+/.codex/
+/.vscode/
+
+# macOS and editor-local files.
+.DS_Store
+*.xcuserstate
+xcuserdata/
+*.swp
+*.swo
+
+# Developer notes, captures, and tool configuration.
+/.local/
+/Documentation/Research/
+/.mcp.json
+/.cursor/mcp.json
+
+__pycache__/

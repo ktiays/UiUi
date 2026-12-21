@@ -1,0 +1,32 @@
+set(UIUI_METAL_SDK macosx)
+set(UIUI_METAL_TARGET_FLAGS -mmacosx-version-min=14.0)
+include(cmake/AppleMetal.cmake)
+
+add_library(UiUiAppKit Platform/AppKit/UiUiHostView.mm Platform/Apple/Presentation/DrawableProvider.mm)
+add_library(UiUi::AppKit ALIAS UiUiAppKit)
+target_include_directories(UiUiAppKit PUBLIC Platform/AppKit/include PRIVATE Platform/AppKit "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(UiUiAppKit PUBLIC UiUi::UiUi PRIVATE UiUiIPRMetal "-framework AppKit" "-framework IOSurface")
+target_compile_options(UiUiAppKit PRIVATE -fobjc-arc)
+
+if(UIUI_BUILD_TESTS)
+    add_executable(UiUiDrawableProviderTests Tests/Platform/AppKit/DrawableProviderTests.mm Platform/Apple/Presentation/DrawableProvider.mm)
+    target_include_directories(UiUiDrawableProviderTests PRIVATE Platform/AppKit "${CMAKE_CURRENT_SOURCE_DIR}")
+    target_compile_options(UiUiDrawableProviderTests PRIVATE -fobjc-arc)
+    target_link_libraries(UiUiDrawableProviderTests PRIVATE "-framework AppKit" "-framework QuartzCore")
+    add_test(NAME UiUiDrawableProviderTests COMMAND UiUiDrawableProviderTests)
+
+    add_executable(UiUiRenderThreadLayerOutputTests Tests/Platform/AppKit/RenderThreadLayerOutputTests.mm)
+    target_link_libraries(UiUiRenderThreadLayerOutputTests PRIVATE UiUi::AppKit UiUiIPRMetal "-framework AppKit")
+    target_include_directories(UiUiRenderThreadLayerOutputTests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+    target_compile_options(UiUiRenderThreadLayerOutputTests PRIVATE -fobjc-arc)
+    add_test(NAME UiUiRenderThreadLayerOutputTests COMMAND UiUiRenderThreadLayerOutputTests)
+endif()
+
+# Every application bundle here carries the system resources, as a shipping app would.
+get_property(uiuiBundleCandidates DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+foreach(target IN LISTS uiuiBundleCandidates)
+    get_target_property(isBundle ${target} MACOSX_BUNDLE)
+    if(isBundle)
+        uiui_add_system_resources(${target})
+    endif()
+endforeach()
