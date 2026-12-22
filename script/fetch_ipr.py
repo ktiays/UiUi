@@ -129,3 +129,26 @@ def main(argv=None):
 
 if __name__ == "__main__":
     sys.exit(main())
+    parser.add_argument(
+        "--update",
+        action="store_true",
+        help="update an existing External/IPR checkout to the requested ref",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
+    arguments = parse_arguments(argv)
+    dest = arguments.dest if arguments.dest.is_absolute() else (ROOT / arguments.dest)
+    dest = dest.resolve()
+    if (dest / "CMakeLists.txt").is_file():
+        if not arguments.update:
+            return 0
+        print(f"Updating IPR in {dest} to {arguments.ref}...", flush=True)
+        return update_existing(dest, arguments.repo, arguments.ref)
+    print(f"Fetching IPR ({arguments.ref}) from {arguments.repo} into {dest}...", flush=True)
+    return fetch_into(dest, arguments.repo, arguments.ref)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
