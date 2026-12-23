@@ -15,9 +15,14 @@ struct ViewGlass {
     FlexVariant flexVariant = FlexVariant::Automatic;
     bool allowsGrouping = true;
 
-    ResolvedGlass resolve(ipr::Size size, UserInterfaceStyle userInterfaceStyle, double displayScale) const {
+    ResolvedGlass resolve(ipr::Size size, const TraitCollection &traits) const {
         return GlassMaterialProvider::resolve(
-            {variant, size, userInterfaceStyle, std::nullopt, displayScale}
+            {variant,
+             size,
+             traits.userInterfaceStyle,
+             std::nullopt,
+             traits.displayScale,
+             traits.glassTintAmount}
         );
     }
 

@@ -6,6 +6,7 @@
 #import "Platform/UIKit/include/UiUiHostView.h"
 #import <QuartzCore/CAMetalLayer.h>
 #import <objc/message.h>
+#import <notify.h>
 #import <os/log.h>
 #include "Platform/Apple/Presentation/FrameMetricsLog.h"
 #include "Platform/Apple/Presentation/LayerOutput.h"
@@ -40,6 +41,21 @@ uiui::UserInterfaceSizeClass sizeClass(UIUserInterfaceSizeClass sizeClass) {
         default:
             return uiui::UserInterfaceSizeClass::Unspecified;
     }
+}
+
+// The amount of the Liquid Glass slider in iOS 27's settings, clear (0) to tinted (1), or nothing on a system
+// without it: UIKit's private UIViewGlassTintAmount default, in the com.apple.UIKit domain. No public API
+// gives the amount, and the App Store's approved reasons for reading user defaults (CA92.1) don't cover a
+// value the system wrote.
+std::optional<double> glassTintAmount() {
+    static NSUserDefaults *const defaults = [[NSUserDefaults alloc] initWithSuiteName:@"com.apple.UIKit"];
+    const id value = [defaults objectForKey:@"UIViewGlassTintAmount"];
+    // A launch argument sets the default as a string.
+    if (![value isKindOfClass:NSNumber.class] && ![value isKindOfClass:NSString.class]) {
+        return std::nullopt;
+    }
+    const double amount = [value doubleValue];
+    return std::isfinite(amount) ? std::optional(std::clamp(amount, 0.0, 1.0)) : std::nullopt;
 }
 
 uiui::ContentSizeCategory contentSizeCategory(UIContentSizeCategory category) {
@@ -185,6 +201,8 @@ double transformScaleValueForScale(double scale) {
     BOOL _drawsPointer;
     UIPointerInteraction *_hiddenPointerInteraction API_AVAILABLE(ios(13.4));
     BOOL _prefersPointerLocked;
+    // The registration for changes of the system's glass tint amount.
+    std::optional<int> _glassTintAmountToken;
 }
 
 + (Class)layerClass {
@@ -376,6 +394,18 @@ double transformScaleValueForScale(double scale) {
                    selector:@selector(_memoryWarning:)
                        name:UIApplicationDidReceiveMemoryWarningNotification
                      object:nil];
+        // The system's private Darwin notification of a new Liquid Glass amount (see glassTintAmount). UIKit
+        // posts its own only in an app that has UIKit's glass.
+        __weak UiUiHostView *glassOwner = self;
+        int token;
+        const uint32_t status = notify_register_dispatch(
+            "UIViewGlassTintAmountUpdateNotification", &token, dispatch_get_main_queue(), ^(int) {
+              [glassOwner _updateTraitCollection];
+            }
+        );
+        if (status == NOTIFY_STATUS_OK) {
+            _glassTintAmountToken = token;
+        }
         // The scene's pointer lock reaches UiUi's hover events (WindowScene::setPointerLocked); UiUi's
         // requests (WindowScene::setPrefersPointerLocked) reach the view controller through
         // pointerLockPreferenceDidChange, whose prefersPointerLocked UIKit reads.
@@ -444,8 +474,8 @@ double transformScaleValueForScale(double scale) {
 }
 
 // The scene's traits are this view's: the system appearance and contrast, the level of the
-// presentation it is in, its screen's scale, its size classes, the device idiom and the preferred
-// text size.
+// presentation it is in, its screen's scale, its size classes, the device idiom, the preferred
+// text size and the system's glass tint amount.
 - (void)_updateTraitCollection {
     if (!_windowScene) {
         return;
@@ -519,6 +549,7 @@ double transformScaleValueForScale(double scale) {
     traits.layoutDirection = direction == UITraitEnvironmentLayoutDirectionRightToLeft
                                  ? uiui::TraitEnvironmentLayoutDirection::RightToLeft
                                  : uiui::TraitEnvironmentLayoutDirection::LeftToRight;
+    traits.glassTintAmount = glassTintAmount();
     try {
         // This host's scene stands for UIKit's most active window scene, the base fallback environment:
         // views created outside a window start with its traits.
@@ -836,6 +867,8 @@ static void UiUiSetScrollToTopRegistration(UIWindow *window, UIView *view, BOOL 
     } else {
         _renderer->setNeedsRedraw();
     }
+    // The glass tint amount may have changed in Settings.
+    [self _updateTraitCollection];
     [self setNeedsLayout];
 }
 
@@ -1354,6 +1387,9 @@ static void UiUiSetScrollToTopRegistration(UIWindow *window, UIView *view, BOOL 
 - (void)dealloc {
     [_displayLink invalidate];
     [NSNotificationCenter.defaultCenter removeObserver:self];
+    if (_glassTintAmountToken) {
+        notify_cancel(*_glassTintAmountToken);
+    }
     if (_windowScene) {
         _windowScene->cancelAllPointers();
     }

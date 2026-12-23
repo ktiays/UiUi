@@ -484,6 +484,7 @@ detail::glass::GlassConfiguration makeGlassConfiguration(
     }
     const double scale = traits.displayScale;
     configuration.displayScale = (std::isfinite(scale) && scale > 0.0) ? scale : 3.0;
+    configuration.tintAmount = traits.glassTintAmount;
     return configuration;
 }
 
@@ -984,8 +985,8 @@ void VisualEffectView::layoutSubviews() {
     }
 }
 
-// Re-evaluates dynamic blur, vibrancy, and glass recipes when userInterfaceStyle, userInterfaceLevel, or
-// displayScale changes.
+// Re-evaluates dynamic blur, vibrancy, and glass recipes when userInterfaceStyle, userInterfaceLevel,
+// displayScale, or (glass only) glassTintAmount changes.
 void VisualEffectView::traitCollectionDidChange(const TraitCollection &previous) {
     View::traitCollectionDidChange(previous);
     ensureConfigured();
@@ -994,7 +995,8 @@ void VisualEffectView::traitCollectionDidChange(const TraitCollection &previous)
     const bool styleChanged = (previous.userInterfaceStyle != current.userInterfaceStyle);
     const bool levelChanged = (previous.userInterfaceLevel != current.userInterfaceLevel);
     const bool scaleChanged = (previous.displayScale != current.displayScale);
-    if (!styleChanged && !levelChanged && !scaleChanged) {
+    const bool glassChanged = previous.hasDifferentGlassAppearance(current);
+    if (!levelChanged && !glassChanged) {
         return;
     }
 
@@ -1042,7 +1044,7 @@ void VisualEffectView::traitCollectionDidChange(const TraitCollection &previous)
     }
 
     if (const auto *glass = dynamic_cast<const GlassEffect *>(storage_->effect.get())) {
-        if (styleChanged || scaleChanged) {
+        if (glassChanged) {
             const double duration = detail::ViewAnimationState::currentAnimationDuration();
             if (duration > 0.0 && storage_->hasPresentedGlass && storage_->standaloneGlassGroupView &&
                 ancestorGlassContainerView() == nullptr) {
@@ -1070,7 +1072,7 @@ void VisualEffectView::traitCollectionDidChange(const TraitCollection &previous)
     }
 
     if (dynamic_cast<const GlassContainerEffect *>(storage_->effect.get()) != nullptr) {
-        if (styleChanged || scaleChanged) {
+        if (glassChanged) {
             storage_->transitionKind = Storage::TransitionKind::None;
             View::performWithoutAnimation([this] { applyEffectImmediate(); });
         }

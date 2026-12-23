@@ -265,6 +265,10 @@ class AlertView final : public View {
             reload();
             glassSize_ = {};
         }
+        if (previous.glassTintAmount != traitCollection().glassTintAmount) {
+            glassSize_ = {};
+            setNeedsLayout();
+        }
     }
 
     private:
@@ -393,7 +397,8 @@ class AlertView final : public View {
                          bounds.size,
                          traitCollection().userInterfaceStyle,
                          std::nullopt,
-                         traitCollection().displayScale > 0 ? traitCollection().displayScale : 3}
+                         traitCollection().displayScale > 0 ? traitCollection().displayScale : 3,
+                         traitCollection().glassTintAmount}
                     )
                 );
             }

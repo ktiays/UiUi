@@ -152,6 +152,24 @@ class SheetPanHandler {
 
 class SheetPresentationState {
     public:
+    // Resolves the sheet's glass for its size and traits: regular glass without outer refraction or edge
+    // bleed.
+    void resolveGlass() {
+        const auto &traits = dropShadowView->traitCollection();
+        auto glass = glass::GlassMaterialProvider::resolve(
+            {glass::GlassVariant::Regular,
+             glassSize,
+             traits.userInterfaceStyle,
+             std::nullopt,
+             traits.displayScale,
+             traits.glassTintAmount}
+        );
+        glass.outerRefractionAmount = 0;
+        glass.outerRefractionOpacity = 0;
+        glass.bleedOpacity = 0;
+        glassGroup->setResolvedGlass(glass);
+    }
+
     std::optional<double> latestUserChosenOffset;
     std::shared_ptr<View> dropShadowView;
     std::shared_ptr<View> clippingView;
@@ -159,7 +177,6 @@ class SheetPresentationState {
     // follows the clipping view's rounded shape.
     std::shared_ptr<glass::GlassGroupView> glassGroup;
     ipr::Size glassSize;
-    UserInterfaceStyle glassStyle = UserInterfaceStyle::Unspecified;
     std::shared_ptr<SheetGrabberView> grabber;
     // The sheet's own dimming view (clear, receives taps) and its confined dimming view, which dims the
     // presenting view.
@@ -206,11 +223,19 @@ class SheetPresentationState {
 class SheetDropShadowView final : public View {
     public:
     std::function<bool(double)> tick;
+    std::function<void()> glassAppearanceDidChange;
 
     protected:
     bool advanceAnimations(double timestamp) override {
         const bool pending = tick ? tick(timestamp) : false;
         return View::advanceAnimations(timestamp) || pending;
+    }
+
+    void traitCollectionDidChange(const TraitCollection &previous) override {
+        View::traitCollectionDidChange(previous);
+        if (glassAppearanceDidChange && previous.hasDifferentGlassAppearance(traitCollection())) {
+            glassAppearanceDidChange();
+        }
     }
 };
 
@@ -483,6 +508,11 @@ void SheetPresentationController::ensureViews() {
         const auto sheet = weak.lock();
         return sheet ? sheet->advanceSettle(timestamp) : false;
     };
+    dropShadowView->glassAppearanceDidChange = [weak] {
+        if (const auto sheet = weak.lock()) {
+            sheet->state_->resolveGlass();
+        }
+    };
 }
 
 std::shared_ptr<View> SheetPresentationController::presentedView() const {
@@ -609,28 +639,16 @@ void SheetPresentationController::applyAppearance(const detail::sheet::SheetAppe
         sheet.setTransform(transform);
         state.clippingView->setFrame({0, 0, frame.size.width, frame.size.height});
         state.clippingView->layer()->setCornerRadii(appearance.radii);
-        // Near full height, use the opaque large background (systemBackground); otherwise use regular
-        // sheet glass without outer refraction or edge bleed, resolved for the sheet's size.
+        // Near full height, use the opaque large background (systemBackground); otherwise use the sheet's
+        // glass, resolved for the sheet's size.
         state.glassGroup->setFrame({0, 0, frame.size.width, frame.size.height});
         state.glassGroup->setHidden(appearance.largeBackground);
         state.clippingView->setBackgroundColor(
             appearance.largeBackground ? Color::systemBackground() : Color(0, 0, 0, 0)
         );
-        const auto style = state.dropShadowView->traitCollection().userInterfaceStyle;
-        if (!appearance.largeBackground && (state.glassSize != frame.size || state.glassStyle != style)) {
+        if (!appearance.largeBackground && state.glassSize != frame.size) {
             state.glassSize = frame.size;
-            state.glassStyle = style;
-            auto glass = detail::glass::GlassMaterialProvider::resolve(
-                {detail::glass::GlassVariant::Regular,
-                 frame.size,
-                 style,
-                 std::nullopt,
-                 state.dropShadowView->traitCollection().displayScale}
-            );
-            glass.outerRefractionAmount = 0;
-            glass.outerRefractionOpacity = 0;
-            glass.bleedOpacity = 0;
-            state.glassGroup->setResolvedGlass(glass);
+            state.resolveGlass();
         }
         if (const auto presented = presentedViewController(); presented && presented->isViewLoaded()) {
             presented->view()->setFrame(state.clippingView->bounds());

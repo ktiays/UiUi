@@ -68,7 +68,7 @@ void applyBackground(ipr::GlassBackgroundFilter &filter, const ResolvedGlass &gl
     // Convert the SDR face luminance limit into the filter's inverted clamp threshold.
     filter.setFace(
         {{f(glass.faceWhite), f(glass.faceBlack), f(glass.faceSaturation)},
-         {1, 1, 1, f(glass.faceFillOpacity)},
+         {f(glass.faceFillWhite), f(glass.faceFillWhite), f(glass.faceFillWhite), f(glass.faceFillOpacity)},
          glass.faceOpacity,
          1 - std::clamp(glass.faceMaxLuminance, 0.0, 1.0)}
     );
@@ -158,14 +158,15 @@ double backdropScale(const ResolvedGlass &glass, double pixelLength) {
 }
 
 double sdfBackdropMargin(const ResolvedGlass &glass) {
-    // Capture margin covers the largest sampling reach across refraction, edge bleed, and key-fill lighting.
+    // Capture margin covers the largest sampling reach across refraction, edge bleed, and key-fill lighting,
+    // and the recipe's least margin.
     double refraction = std::max(0.0, glass.innerRefractionAmount);
     if (glass.outerRefractionOpacity != 0 && glass.outerRefractionHeight != 0) {
         refraction = std::max(refraction, glass.outerRefractionAmount);
     }
     const double bleed = glass.bleedOpacity != 0 && glass.bleed != 0 ? std::abs(glass.bleed) : 0;
     const double keyFill = std::max(0.0, -glass.lightingOffset);
-    return std::max({refraction, bleed, keyFill});
+    return std::max({refraction, bleed, keyFill, glass.minimumBackdropMargin});
 }
 
 ipr::SDFKeyFillHighlightEffect makeHighlight() {

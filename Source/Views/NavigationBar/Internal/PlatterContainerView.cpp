@@ -76,8 +76,7 @@ const glass::ResolvedGlass &PlatterContainerView::resolvedGlass() const {
 
 void PlatterContainerView::traitCollectionDidChange(const TraitCollection &previous) {
     View::traitCollectionDidChange(previous);
-    if (previous.userInterfaceStyle != traitCollection().userInterfaceStyle ||
-        previous.displayScale != traitCollection().displayScale) {
+    if (previous.hasDifferentGlassAppearance(traitCollection())) {
         resolveGlass();
         for (size_t index = 0; index < fadingGlasses_.size(); ++index) {
             fadingGlasses_[index]->setResolvedGlass(resolvedGlassFor(fadingMaterialSizes_[index]));
@@ -98,7 +97,8 @@ glass::ResolvedGlass PlatterContainerView::resolvedGlassFor(ipr::Size size) cons
          size,
          traitCollection().userInterfaceStyle,
          std::nullopt,
-         traitCollection().displayScale}
+         traitCollection().displayScale,
+         traitCollection().glassTintAmount}
     );
 }
 } // namespace uiui::detail::navigationBar

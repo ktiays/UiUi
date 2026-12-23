@@ -22,6 +22,9 @@ struct GlassConfiguration {
     std::optional<ipr::Color> controlTint;
     // Display scale of the environment in which the glass resolves.
     double displayScale = 3;
+    // The environment's glass tint amount, clear (0) to tinted (1); unset resolves as 0.5. Control and slider
+    // lenses do not follow it.
+    std::optional<double> tintAmount;
 };
 
 // How a glass recipe chooses the resolution of its backdrop capture. Fixed stores an explicit scale;
@@ -63,6 +66,8 @@ struct ResolvedGlass {
     double faceBlack = 0;
     double faceSaturation = 1;
     double faceFillOpacity = 0;
+    // The face fill's gray level, white (1) to black (0).
+    double faceFillWhite = 1;
     double faceOpacity = 0;
     // Maximum face luminance on an SDR target.
     double faceMaxLuminance = 1;
@@ -110,6 +115,9 @@ struct ResolvedGlass {
     // The recipe's backdrop scale. Not animatable: an interpolated glass takes the destination's,
     // and the estimate reads the interpolated inputs.
     GlassBackdropScale backdropScale;
+    // The least margin of the backdrop capture, in points. Not animatable: an interpolated glass takes the
+    // larger.
+    double minimumBackdropMargin = 0;
 
     // Identity glass that leaves its backdrop unchanged, used as the starting endpoint when a lens lifts.
     static ResolvedGlass identity();

@@ -29,6 +29,8 @@ class VisualEffectShowcaseView final : public uiui::View {
 
     const std::shared_ptr<uiui::Slider> &spacingSlider() const;
 
+    const std::shared_ptr<uiui::Slider> &tintAmountSlider() const;
+
     const std::shared_ptr<uiui::SegmentedControl> &wallpaperPicker() const;
 
     double blockCornerRadius() const;
@@ -37,7 +39,12 @@ class VisualEffectShowcaseView final : public uiui::View {
 
     void applyGlassSpacing(double spacing);
 
+    // Overrides the system's glass tint amount, clear (0) to tinted (1), in the showcase.
+    void applyGlassTintAmount(double amount);
+
     protected:
+    void traitCollectionDidChange(const uiui::TraitCollection &previous) override;
+
     void layoutSubviews() override;
 
     void safeAreaInsetsDidChange() override;

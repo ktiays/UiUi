@@ -531,8 +531,6 @@ void ContextMenuView::computeMenuFrame() {
     const auto list = lists_.front().list;
     auto menuSize = list->preferredSize(std::min(actionsViewWidth(), content.size.width));
     menuSize.height = std::min(menuSize.height, content.size.height);
-    const auto style = traitCollection().userInterfaceStyle;
-    const double displayScale = traitCollection().displayScale;
     if (usesBasicMorph()) {
         if (dimmingView_) {
             dimmingView_->setFrame(bounds());
@@ -582,7 +580,7 @@ void ContextMenuView::computeMenuFrame() {
             expandedPreviewInstalled_ = true;
             previewPlatter_->setExpandedPreview(source_.expandedPreview, layoutResult_.previewBoundsSize);
         }
-        menuGlass_ = glass::ViewGlass::contextMenu().resolve(menuFrame_.size, style, displayScale);
+        menuGlass_ = glass::ViewGlass::contextMenu().resolve(menuFrame_.size, traitCollection());
         sourceGlass_ = menuGlass_;
         return;
     }
@@ -618,10 +616,15 @@ void ContextMenuView::computeMenuFrame() {
         std::max(content.origin.y, content.origin.y + content.size.height - menuSize.height)
     );
     menuFrame_ = {x, y, menuSize.width, menuSize.height};
-    menuGlass_ = glass::ViewGlass::contextMenu().resolve(menuSize, style, displayScale);
+    menuGlass_ = glass::ViewGlass::contextMenu().resolve(menuSize, traitCollection());
     // The bar's glass group is regular glass resolved for the group's shape.
     sourceGlass_ = glass::GlassMaterialProvider::resolve(
-        {glass::GlassVariant::Regular, source_.groupRect.size, style, std::nullopt, displayScale}
+        {glass::GlassVariant::Regular,
+         source_.groupRect.size,
+         traitCollection().userInterfaceStyle,
+         std::nullopt,
+         traitCollection().displayScale,
+         traitCollection().glassTintAmount}
     );
 }
 
@@ -1339,11 +1342,7 @@ void ContextMenuView::updateSubmenus() {
         );
         level.glass->setFrame(menuView_->bounds());
         level.glass->setShapes({{presentedFrame(*level.host), radius * presentedScale(*level.host)}});
-        level.glass->setResolvedGlass(
-            glass::ViewGlass::contextMenu().resolve(
-                frame.size, traitCollection().userInterfaceStyle, traitCollection().displayScale
-            )
-        );
+        level.glass->setResolvedGlass(glass::ViewGlass::contextMenu().resolve(frame.size, traitCollection()));
         level.glass->setAlpha(opacity);
         std::static_pointer_cast<ClipView>(level.clip)->setCornerRadius(radius);
         level.host->layer()->setCornerRadius(radius);

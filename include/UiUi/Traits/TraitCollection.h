@@ -81,6 +81,9 @@ struct TraitCollection {
     TraitEnvironmentLayoutDirection layoutDirection = TraitEnvironmentLayoutDirection::Unspecified;
     UserInterfaceVibrancy vibrancy = UserInterfaceVibrancy::Unspecified;
     UserInterfaceRenderingMode userInterfaceRenderingMode = UserInterfaceRenderingMode::Unspecified;
+    // Where glass is between clear (0) and tinted (1): the Liquid Glass slider of iOS 27's and macOS 27's
+    // settings. Unset resolves as 0.5, the slider's default and the look of systems without it.
+    std::optional<double> glassTintAmount;
     // The treatment content in a container suggests to its labels and images. Its default value, -1, is
     // nullopt here; it affects no color appearance.
     std::optional<MonochromaticTreatment> suggestedMonochromaticTreatment;
@@ -93,6 +96,9 @@ struct TraitCollection {
     // True when a dynamic color may resolve differently in `other`: the traits that select
     // color variants differ once unspecified values are resolved.
     bool hasDifferentColorAppearance(const TraitCollection &other) const;
+
+    // True when glass may resolve differently in `other`: its appearance, display scale or tint amount.
+    bool hasDifferentGlassAppearance(const TraitCollection &other) const;
 
     bool operator==(const TraitCollection &) const = default;
 };

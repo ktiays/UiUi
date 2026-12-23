@@ -45,6 +45,9 @@ void WindowScene::setTraitCollection(TraitCollection traits) {
     if (!std::isfinite(traits.displayScale) || traits.displayScale < 0) {
         throw std::invalid_argument("A display scale must be finite and nonnegative");
     }
+    if (traits.glassTintAmount && !(*traits.glassTintAmount >= 0 && *traits.glassTintAmount <= 1)) {
+        throw std::invalid_argument("A glass tint amount must be between 0 and 1");
+    }
     if (traits == traitCollection_) {
         return;
     }

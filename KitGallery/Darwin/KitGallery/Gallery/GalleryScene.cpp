@@ -549,6 +549,9 @@ struct VisualEffectShowcaseView::Impl {
     std::shared_ptr<uiui::Label> spacingTitle;
     std::shared_ptr<uiui::Label> spacingReadout;
     std::shared_ptr<uiui::Slider> spacingSlider;
+    std::shared_ptr<uiui::Label> tintAmountTitle;
+    std::shared_ptr<uiui::Label> tintAmountReadout;
+    std::shared_ptr<uiui::Slider> tintAmountSlider;
 
     std::array<SectionBadge, 6> badges;
     std::array<GlassTile, 4> glassTiles;
@@ -568,6 +571,12 @@ struct VisualEffectShowcaseView::Impl {
 
     double blockCornerRadius = 20.0;
     double glassSpacing = 24.0;
+
+    void showTintAmount(const uiui::TraitCollection &traits) {
+        const double amount = traits.glassTintAmount.value_or(0.5);
+        tintAmountSlider->setValue(static_cast<float>(amount));
+        tintAmountReadout->setText(std::to_string(static_cast<int>(std::round(amount * 100.0))) + "%");
+    }
 };
 
 VisualEffectShowcaseView::VisualEffectShowcaseView() : impl_(std::make_unique<Impl>()) {}
@@ -688,6 +697,30 @@ std::shared_ptr<VisualEffectShowcaseView> VisualEffectShowcaseView::create() {
         }
     });
     d.inspectorPlatter->contentView()->addSubview(d.spacingSlider);
+
+    d.tintAmountTitle = std::make_shared<uiui::Label>();
+    d.tintAmountTitle->setFont(uiui::Font::systemFont(13, uiui::FontWeight::Semibold));
+    d.tintAmountTitle->setText("Glass Tint Amount");
+    d.inspectorPrimaryVibrancy->contentView()->addSubview(d.tintAmountTitle);
+
+    d.tintAmountReadout = std::make_shared<uiui::Label>();
+    d.tintAmountReadout->setFont(uiui::Font::systemFont(13, uiui::FontWeight::Semibold));
+    d.tintAmountReadout->setTextAlignment(uiui::TextAlignment::Right);
+    d.inspectorSecondaryVibrancy->contentView()->addSubview(d.tintAmountReadout);
+
+    d.tintAmountSlider = std::make_shared<uiui::Slider>();
+    d.tintAmountSlider->setMinimumValueImage(uiui::Image::systemNamed("circle"));
+    d.tintAmountSlider->setMaximumValueImage(uiui::Image::systemNamed("circle.fill"));
+    const std::weak_ptr<uiui::Slider> weakTintAmountSlider = d.tintAmountSlider;
+    d.tintAmountSlider->setAction([weakShowcase, weakTintAmountSlider](auto) {
+        const auto owner = weakShowcase.lock();
+        const auto slider = weakTintAmountSlider.lock();
+        if (owner && slider) {
+            owner->applyGlassTintAmount(slider->value());
+        }
+    });
+    d.inspectorPlatter->contentView()->addSubview(d.tintAmountSlider);
+    d.showTintAmount(showcase->traitCollection());
 
     // Frosted section header capsules.
     constexpr std::array<const char *, 6> sectionTitles = {
@@ -1023,6 +1056,10 @@ const std::shared_ptr<uiui::Slider> &VisualEffectShowcaseView::spacingSlider() c
     return impl_->spacingSlider;
 }
 
+const std::shared_ptr<uiui::Slider> &VisualEffectShowcaseView::tintAmountSlider() const {
+    return impl_->tintAmountSlider;
+}
+
 const std::shared_ptr<uiui::SegmentedControl> &VisualEffectShowcaseView::wallpaperPicker() const {
     return impl_->wallpaperPicker;
 }
@@ -1060,6 +1097,19 @@ void VisualEffectShowcaseView::applyGlassSpacing(double spacing) {
     d.glassContainer->setEffect(uiui::GlassContainerEffect::effectWithSpacing(d.glassSpacing));
 }
 
+void VisualEffectShowcaseView::applyGlassTintAmount(double amount) {
+    auto overrides = traitOverrides();
+    overrides.glassTintAmount = std::clamp(amount, 0.0, 1.0);
+    setTraitOverrides(overrides);
+}
+
+void VisualEffectShowcaseView::traitCollectionDidChange(const uiui::TraitCollection &previous) {
+    uiui::View::traitCollectionDidChange(previous);
+    if (impl_->tintAmountSlider && previous.glassTintAmount != traitCollection().glassTintAmount) {
+        impl_->showTintAmount(traitCollection());
+    }
+}
+
 void VisualEffectShowcaseView::safeAreaInsetsDidChange() {
     uiui::View::safeAreaInsetsDidChange();
     setNeedsLayout();
@@ -1088,7 +1138,7 @@ void VisualEffectShowcaseView::layoutSubviews() {
     double y = 16.0;
 
     // Inspector platter.
-    constexpr double inspectorHeight = 214.0;
+    constexpr double inspectorHeight = 278.0;
     d.inspectorPlatter->setFrame({startX, y, contentWidth, inspectorHeight});
     d.inspectorPrimaryVibrancy->setFrame({0.0, 0.0, contentWidth, inspectorHeight});
     d.inspectorSecondaryVibrancy->setFrame({0.0, 0.0, contentWidth, inspectorHeight});
@@ -1101,6 +1151,9 @@ void VisualEffectShowcaseView::layoutSubviews() {
     d.spacingTitle->setFrame({18.0, 144.0, std::max(40.0, inspectorInner - 68.0), 18.0});
     d.spacingReadout->setFrame({18.0 + inspectorInner - 64.0, 144.0, 64.0, 18.0});
     d.spacingSlider->setFrame({18.0, 166.0, inspectorInner, 32.0});
+    d.tintAmountTitle->setFrame({18.0, 208.0, std::max(40.0, inspectorInner - 68.0), 18.0});
+    d.tintAmountReadout->setFrame({18.0 + inspectorInner - 64.0, 208.0, 64.0, 18.0});
+    d.tintAmountSlider->setFrame({18.0, 230.0, inspectorInner, 32.0});
     y += inspectorHeight + 24.0;
 
     const auto layoutBadge = [&](size_t index) {

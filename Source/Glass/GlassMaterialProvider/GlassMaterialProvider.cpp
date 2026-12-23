@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <array>
 #include <bit>
+#include <cmath>
 #include <numbers>
 
 namespace uiui::detail::glass {
@@ -27,8 +28,18 @@ double highlightSpread(double m) {
     return lerp(80 * pi / 180, pi / 2, std::clamp((m - 96) / 96, 0.0, 1.0));
 }
 
+// The middle of the tint amount, at which the recipes have their standard values.
+constexpr double defaultTintAmount = 0.5;
+
+// A parameter that follows the tint amount in two straight lines: `clear` at 0, `standard` at 0.5, `tinted`
+// at 1.
+double tinting(double clear, double standard, double tinted, double tintAmount) {
+    const double end = tintAmount < defaultTintAmount ? clear : tinted;
+    return standard + (end - standard) * std::abs(2 * tintAmount - 1);
+}
+
 // Regular glass recipe interpolated between small (<= 64 pt) and large (>= 160 pt) sizes.
-ResolvedGlass resolveRegular(ipr::Size size, bool dark) {
+ResolvedGlass resolveRegular(ipr::Size size, bool dark, double tintAmount) {
     const double m = shorterSide(size);
     const double t = std::clamp((m - 64) / 96, 0.0, 1.0);
     ResolvedGlass result;
@@ -47,18 +58,22 @@ ResolvedGlass resolveRegular(ipr::Size size, bool dark) {
     result.blurOpacity2 = 0.5;
     result.blurOpacity3 = 1;
     result.blurFillRadius = 8;
-    result.blurFillDarkenOpacity = dark ? 0.9 : 0;
-    result.blurFillLightenOpacity = dark ? 0 : 0.9;
-    result.blurFillNormalOpacity = 0.5;
+    const double blurFillBlendOpacity = tinting(0.675, 0.9, 0.9, tintAmount);
+    result.blurFillDarkenOpacity = dark ? blurFillBlendOpacity : 0;
+    result.blurFillLightenOpacity = dark ? 0 : blurFillBlendOpacity;
+    result.blurFillNormalOpacity = tintAmount;
     result.faceWhite = dark ? 1.125 : 1.03;
     result.faceBlack = dark ? 0.125 : 0.4;
     result.faceSaturation = dark ? 1.3 : 1.2;
-    // Light: 20% white. Dark: transparent black.
-    result.faceFillOpacity = dark ? 0 : 0.2;
+    // Light: 20% white, from none when clear to 50% when tinted. Dark: transparent black, to 50% of a dark
+    // gray when tinted.
+    result.faceFillOpacity = dark ? tinting(0, 0, 0.5, tintAmount) : tinting(0, 0.2, 0.5, tintAmount);
+    result.faceFillWhite = dark ? tinting(0.125, 0, 0.125, tintAmount) : 1;
     result.faceOpacity = 1;
-    // Light: 0.94 at every size. Dark: 0.6 for the small preset, falling with `t` to 0.35, which
-    // it reaches at 112 points (0.55 at 72, 0.45 at 88, 0.375 at 100).
-    result.faceMaxLuminance = dark ? std::max(0.35, 0.6 * (1 - t)) : 0.94;
+    // Light: 0.94 at every size. Dark: 0.6 for the small preset, falling to 0.35 (0.45 when clear), which
+    // it reaches at 104 points (0.55 at 72, 0.45 at 88, 0.375 at 100).
+    result.faceMaxLuminance =
+        dark ? lerp(0.6, tinting(0.45, 0.35, 0.35, tintAmount), std::clamp((m - 64) / 40, 0.0, 1.0)) : 0.94;
     result.bleed = 0.35 * m;
     result.bleedBlurRadius = t > 0 ? std::min(0.35 * m, 160.0) : 0;
     result.bleedOpacity = (dark ? 0.8 : 0.5) * t;
@@ -83,8 +98,9 @@ ResolvedGlass resolveRegular(ipr::Size size, bool dark) {
     return result;
 }
 
-// Clear glass recipe: lighter blur and stronger refraction with no fill, bleed, or drop shadow.
-ResolvedGlass resolveClear(ipr::Size size) {
+// Clear glass recipe: lighter blur and stronger refraction with no bleed or drop shadow, and a blur fill only
+// above the middle of the tint amount.
+ResolvedGlass resolveClear(ipr::Size size, double tintAmount) {
     const double m = shorterSide(size);
     ResolvedGlass result;
     result.backdropScale = {GlassBackdropScale::Kind::Fixed, 0.5};
@@ -95,13 +111,18 @@ ResolvedGlass resolveClear(ipr::Size size) {
     result.outerRefractionAmount = 0.2 * m;
     result.outerRefractionHeight = 0.125 * m;
     result.outerRefractionDistance = -1;
-    result.blurRadius = 0.75;
+    result.blurRadius = tinting(0, 0.75, 0.75, tintAmount);
     result.blurDistance = -m / 2;
     result.blurDistance1 = -1;
     result.blurOpacity0 = 1;
     result.blurOpacity1 = 0.5;
     result.blurOpacity2 = 0.5;
     result.blurOpacity3 = 1;
+    if (tintAmount > defaultTintAmount) {
+        result.blurFillRadius = 8;
+        result.blurFillNormalOpacity = tinting(0, 0, 1, tintAmount);
+        result.minimumBackdropMargin = 16;
+    }
     result.faceWhite = 1.08;
     result.faceBlack = 0.125;
     result.faceSaturation = 1.06;
@@ -262,6 +283,14 @@ ResolvedGlass::interpolated(const ResolvedGlass &from, const ResolvedGlass &to, 
         static_cast<float>(lerp(from.shadowColor.blue, to.shadowColor.blue, progress)),
         static_cast<float>(lerp(from.shadowColor.alpha, to.shadowColor.alpha, progress))
     };
+    // The fill's level interpolates premultiplied, so a transparent end adds no gray of its own.
+    result.faceFillWhite =
+        result.faceFillOpacity > 0
+            ? lerp(
+                  from.faceFillWhite * from.faceFillOpacity, to.faceFillWhite * to.faceFillOpacity, progress
+              ) / result.faceFillOpacity
+            : to.faceFillWhite;
+    result.minimumBackdropMargin = std::max(from.minimumBackdropMargin, to.minimumBackdropMargin);
     result.bleedDarkenBlend = to.bleedDarkenBlend;
     result.backdropScale = to.backdropScale;
     return result;
@@ -281,13 +310,16 @@ ResolvedGlass withPixelLengthLighting(ResolvedGlass glass, double displayScale) 
 
 ResolvedGlass GlassMaterialProvider::resolve(const GlassConfiguration &configuration) {
     const bool dark = configuration.userInterfaceStyle == UserInterfaceStyle::Dark;
+    const double tintAmount = configuration.tintAmount.value_or(defaultTintAmount);
     switch (configuration.variant) {
         case GlassVariant::Regular:
             return withPixelLengthLighting(
-                resolveRegular(configuration.size, dark), configuration.displayScale
+                resolveRegular(configuration.size, dark, tintAmount), configuration.displayScale
             );
         case GlassVariant::Clear:
-            return withPixelLengthLighting(resolveClear(configuration.size), configuration.displayScale);
+            return withPixelLengthLighting(
+                resolveClear(configuration.size, tintAmount), configuration.displayScale
+            );
         case GlassVariant::Slider:
             return resolveLens(
                 configuration.size, false, dark, configuration.controlTint, configuration.displayScale
@@ -295,7 +327,7 @@ ResolvedGlass GlassMaterialProvider::resolve(const GlassConfiguration &configura
         case GlassVariant::Control:
             return resolveLens(configuration.size, true, dark, std::nullopt, configuration.displayScale);
     }
-    return resolveRegular(configuration.size, dark);
+    return resolveRegular(configuration.size, dark, tintAmount);
 }
 
 ipr::ColorMatrix GlassMaterialProvider::ResolvedStyleProvider::resolveAdaptiveColor(
