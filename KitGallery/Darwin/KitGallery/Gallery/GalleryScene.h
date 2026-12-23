@@ -8,6 +8,7 @@
 #include "UiUi/Views/ScrollView/ScrollView.h"
 #include <array>
 #include <memory>
+#include <optional>
 #include <string_view>
 
 namespace uiui {
@@ -39,12 +40,11 @@ class VisualEffectShowcaseView final : public uiui::View {
 
     void applyGlassSpacing(double spacing);
 
-    // Overrides the system's glass tint amount, clear (0) to tinted (1), in the showcase.
-    void applyGlassTintAmount(double amount);
+    // Previews a glass tint amount, clear (0) to tinted (1), in the showcase's glass alone; nullopt follows
+    // the system again.
+    void applyGlassTintAmount(std::optional<double> amount);
 
     protected:
-    void traitCollectionDidChange(const uiui::TraitCollection &previous) override;
-
     void layoutSubviews() override;
 
     void safeAreaInsetsDidChange() override;

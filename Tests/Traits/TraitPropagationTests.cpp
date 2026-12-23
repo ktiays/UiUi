@@ -9,7 +9,6 @@
 #include "UiUi/Views/Button/Button.h"
 #include "UiUi/Views/ImageView/ImageView.h"
 #include "Scene/ImageContent.h"
-#include <cmath>
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -203,47 +202,6 @@ void propagation() {
         rejected = true;
     }
     require(rejected && other->traitCollection() == elevated, "A negative display scale must be rejected");
-}
-
-void glassTintAmount() {
-    Hierarchy hierarchy;
-    auto parent = std::make_shared<RecordingView>();
-    auto child = std::make_shared<RecordingView>();
-    parent->addSubview(child);
-    hierarchy.window->addSubview(parent);
-    require(!child->traitCollection().glassTintAmount, "The glass tint amount must start unset");
-
-    auto traits = light;
-    traits.glassTintAmount = 0;
-    hierarchy.scene->setTraitCollection(traits);
-    require(child->traitCollection().glassTintAmount == 0.0, "An amount of 0 must reach the hierarchy");
-
-    TraitCollection overrides;
-    overrides.glassTintAmount = 1;
-    child->setTraitOverrides(overrides);
-    require(
-        child->traitCollection().glassTintAmount == 1.0 && parent->traitCollection().glassTintAmount == 0.0,
-        "An override must apply to the view alone"
-    );
-    require(
-        child->traitCollection().hasDifferentGlassAppearance(traits) &&
-            !child->traitCollection().hasDifferentColorAppearance(traits),
-        "The amount changes glass, not colors"
-    );
-
-    for (const double amount : {-0.1, 1.1, std::nan("")}) {
-        bool rejected = false;
-        try {
-            overrides.glassTintAmount = amount;
-            child->setTraitOverrides(overrides);
-        } catch (const std::invalid_argument &) {
-            rejected = true;
-        }
-        require(
-            rejected && child->traitCollection().glassTintAmount == 1.0,
-            "An amount outside 0 to 1 must be rejected"
-        );
-    }
 }
 
 void backgrounds() {
@@ -498,7 +456,6 @@ void buttons() {
 int main() {
     try {
         propagation();
-        glassTintAmount();
         backgrounds();
         controllers();
         images();

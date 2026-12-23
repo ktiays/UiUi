@@ -1096,9 +1096,6 @@ void View::setTraitOverrides(TraitCollection overrides) {
     if (!std::isfinite(overrides.displayScale) || overrides.displayScale < 0) {
         throw std::invalid_argument("A display scale must be finite and nonnegative");
     }
-    if (overrides.glassTintAmount && !(*overrides.glassTintAmount >= 0 && *overrides.glassTintAmount <= 1)) {
-        throw std::invalid_argument("A glass tint amount must be between 0 and 1");
-    }
     if (overrides == traitOverrides_) {
         return;
     }

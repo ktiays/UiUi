@@ -11,6 +11,8 @@ PlatterContainerView::PlatterContainerView() : glass_(makeGlass()) {
     layer()->setName("NavigationBarPlatterContainer");
     glass_->layer()->setName("NavigationBarPlatterGlass");
     resolveGlass();
+    glassTintSubscription_ =
+        GlobalState::shared().observeGlassTintAmount([this] { refreshGlassMaterials(); });
 }
 
 PlatterContainerView::~PlatterContainerView() = default;
@@ -76,11 +78,16 @@ const glass::ResolvedGlass &PlatterContainerView::resolvedGlass() const {
 
 void PlatterContainerView::traitCollectionDidChange(const TraitCollection &previous) {
     View::traitCollectionDidChange(previous);
-    if (previous.hasDifferentGlassAppearance(traitCollection())) {
-        resolveGlass();
-        for (size_t index = 0; index < fadingGlasses_.size(); ++index) {
-            fadingGlasses_[index]->setResolvedGlass(resolvedGlassFor(fadingMaterialSizes_[index]));
-        }
+    if (previous.userInterfaceStyle != traitCollection().userInterfaceStyle ||
+        previous.displayScale != traitCollection().displayScale) {
+        refreshGlassMaterials();
+    }
+}
+
+void PlatterContainerView::refreshGlassMaterials() {
+    resolveGlass();
+    for (size_t index = 0; index < fadingGlasses_.size(); ++index) {
+        fadingGlasses_[index]->setResolvedGlass(resolvedGlassFor(fadingMaterialSizes_[index]));
     }
 }
 
@@ -97,8 +104,7 @@ glass::ResolvedGlass PlatterContainerView::resolvedGlassFor(ipr::Size size) cons
          size,
          traitCollection().userInterfaceStyle,
          std::nullopt,
-         traitCollection().displayScale,
-         traitCollection().glassTintAmount}
+         traitCollection().displayScale}
     );
 }
 } // namespace uiui::detail::navigationBar

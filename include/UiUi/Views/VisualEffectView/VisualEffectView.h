@@ -44,6 +44,13 @@ class VisualEffectView : public View {
     // glass effect when nullptr.
     void setEffect(std::shared_ptr<const VisualEffect> effect);
 
+    // UiUi design: draws this view's glass at a fixed tint amount, clear (0) to tinted (1), instead of the
+    // system's Liquid Glass setting; nullopt follows the setting again. Glass inside a glass container is
+    // drawn by the container, so it takes the container's.
+    void setGlassTintAmountOverride(std::optional<double> amount);
+
+    std::optional<double> glassTintAmountOverride() const;
+
     // Lazily creates and attaches the content container view above internal backdrop and overlay views.
     const std::shared_ptr<View> &contentView();
 
@@ -92,6 +99,14 @@ class VisualEffectView : public View {
     ensureContainerGlassBucket(GlassEffectStyle style, const std::optional<Color> &tintColor);
 
     void refreshContainerBucketMaterials(bool force = false);
+
+    // Resolves this view's glass effect again; standalone glass animates inside an animation block.
+    void refreshGlass(const GlassEffect &glass);
+
+    // Observes the system's glass tint amount while this view draws glass of its own.
+    void updateGlassTintSubscription();
+
+    void glassTintAmountDidChange();
 
     void syncCornerGeometry();
 

@@ -7,6 +7,7 @@
 #import <QuartzCore/CAMetalLayer.h>
 #import <QuartzCore/CADisplayLink.h>
 #import <os/log.h>
+#include "Source/Application/Internal/GlobalState.h"
 #include "Metal/LayerRenderer.h"
 #include "Metal/RenderThread.h"
 #include "UiUi/Application/Application.h"
@@ -20,7 +21,6 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
-#include <optional>
 
 namespace {
 
@@ -41,18 +41,35 @@ void applyOpacityCullThreshold(ipr::metal::LayerRenderer &renderer) {
     }
 }
 
-// The amount of the Liquid Glass slider in macOS 27's settings, clear (0) to tinted (1), or nothing on a
-// system without it: AppKit's private NSGlassTintAmount default, in the global domain. No public API gives
-// the amount, and the App Store's approved reasons for reading user defaults (CA92.1) don't cover a value the
-// system wrote.
-std::optional<double> glassTintAmount() {
+// Reads the Liquid Glass slider of macOS 27's settings, clear (0) to tinted (1), from AppKit's private
+// NSGlassTintAmount default; no public API gives it. The default is missing on earlier systems.
+void refreshGlassTintAmount() {
+    using uiui::detail::GlobalState;
+    double amount = GlobalState::defaultGlassTintAmount;
     const id value = [NSUserDefaults.standardUserDefaults objectForKey:@"NSGlassTintAmount"];
     // A launch argument sets the default as a string.
-    if (![value isKindOfClass:NSNumber.class] && ![value isKindOfClass:NSString.class]) {
-        return std::nullopt;
+    if ([value isKindOfClass:NSNumber.class] || [value isKindOfClass:NSString.class]) {
+        amount = [value doubleValue];
     }
-    const double amount = [value doubleValue];
-    return std::isfinite(amount) ? std::optional(std::clamp(amount, 0.0, 1.0)) : std::nullopt;
+    if (!(amount >= 0 && amount <= 1)) {
+        amount = GlobalState::defaultGlassTintAmount;
+    }
+    GlobalState::shared().setGlassTintAmount(amount);
+}
+
+// Follows the amount for every host view of the process: now, and when the app becomes active, as the
+// slider may have moved in System Settings.
+void installGlassTintBridge() {
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+      [NSNotificationCenter.defaultCenter addObserverForName:NSApplicationDidBecomeActiveNotification
+                                                      object:nil
+                                                       queue:NSOperationQueue.mainQueue
+                                                  usingBlock:^(NSNotification *) {
+                                                    refreshGlassTintAmount();
+                                                  }];
+      refreshGlassTintAmount();
+    });
 }
 
 uint32_t modifiers(NSEventModifierFlags flags) {
@@ -226,6 +243,7 @@ uiui::Key keyForEvent(NSEvent *event) {
             _fixedClock = std::make_shared<double>(1.0);
             _windowScene->setMediaTimeSource([clock = _fixedClock] { return *clock; });
         }
+        installGlassTintBridge();
         _contentWindow = std::make_shared<uiui::Window>();
         if (controller) {
             _contentWindow->setRootViewController(controller);
@@ -328,11 +346,6 @@ uiui::Key keyForEvent(NSEvent *event) {
         [NSNotificationCenter.defaultCenter addObserver:self
                                                selector:@selector(_cancelForNotification:)
                                                    name:NSApplicationDidResignActiveNotification
-                                                 object:nil];
-        // The glass tint amount may have changed in System Settings.
-        [NSNotificationCenter.defaultCenter addObserver:self
-                                               selector:@selector(_updateTraitCollection)
-                                                   name:NSApplicationDidBecomeActiveNotification
                                                  object:nil];
         // Under memory pressure the renderer drops its transient pool, raster cache and decoded
         // image textures between frames and redraws from the model.
@@ -674,7 +687,7 @@ uiui::Key keyForEvent(NSEvent *event) {
 }
 
 // The scene's traits follow the view's effective appearance, which includes the increased
-// contrast setting, its window's backing scale, and the system's glass tint amount.
+// contrast setting, and its window's backing scale.
 - (void)_updateTraitCollection {
     if (!_windowScene) {
         return;
@@ -705,7 +718,6 @@ uiui::Key keyForEvent(NSEvent *event) {
     traits.layoutDirection = self.userInterfaceLayoutDirection == NSUserInterfaceLayoutDirectionRightToLeft
                                  ? uiui::TraitEnvironmentLayoutDirection::RightToLeft
                                  : uiui::TraitEnvironmentLayoutDirection::LeftToRight;
-    traits.glassTintAmount = glassTintAmount();
     try {
         // UiUi's application-wide direction is NSApp's, as UIKit's is UIApplication's. This host's scene
         // stands for UIKit's most active window scene, the base fallback environment: views created

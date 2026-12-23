@@ -22,8 +22,8 @@ struct GlassConfiguration {
     std::optional<ipr::Color> controlTint;
     // Display scale of the environment in which the glass resolves.
     double displayScale = 3;
-    // The environment's glass tint amount, clear (0) to tinted (1); unset resolves as 0.5. Control and slider
-    // lenses do not follow it.
+    // The glass tint amount, clear (0) to tinted (1), in place of the system's (GlobalState). Control and
+    // slider lenses do not follow either.
     std::optional<double> tintAmount;
 };
 

@@ -4,6 +4,7 @@
 //
 
 #include "UiUi/Controllers/AlertController/AlertController.h"
+#include "Source/Application/Internal/GlobalState.h"
 #include "Source/Glass/GlassGroupView/GlassGroupView.h"
 #include "Source/Glass/GlassMaterialProvider/GlassMaterialProvider.h"
 #include "UiUi/Animation/Spring.h"
@@ -190,6 +191,11 @@ class AlertView final : public View {
         );
         actionGroup_->addGestureRecognizer(selection_);
         addInteraction(flex_);
+        // Resolves the glass again in the next layout.
+        glassTintSubscription_ = GlobalState::shared().observeGlassTintAmount([this] {
+            glassSize_ = {};
+            setNeedsLayout();
+        });
     }
 
     void reload() {
@@ -264,10 +270,6 @@ class AlertView final : public View {
             previous.hasDifferentColorAppearance(traitCollection())) {
             reload();
             glassSize_ = {};
-        }
-        if (previous.glassTintAmount != traitCollection().glassTintAmount) {
-            glassSize_ = {};
-            setNeedsLayout();
         }
     }
 
@@ -397,8 +399,7 @@ class AlertView final : public View {
                          bounds.size,
                          traitCollection().userInterfaceStyle,
                          std::nullopt,
-                         traitCollection().displayScale > 0 ? traitCollection().displayScale : 3,
-                         traitCollection().glassTintAmount}
+                         traitCollection().displayScale > 0 ? traitCollection().displayScale : 3}
                     )
                 );
             }
@@ -505,6 +506,7 @@ class AlertView final : public View {
     std::shared_ptr<LongPressGestureRecognizer> selection_;
     std::shared_ptr<FlexInteraction> flex_;
     ipr::Size glassSize_;
+    Subscription glassTintSubscription_;
 };
 
 // The alert centered on the container's safe area within the content insets, over a dimming view of

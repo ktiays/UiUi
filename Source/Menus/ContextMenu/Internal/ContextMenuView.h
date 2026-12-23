@@ -6,6 +6,7 @@
 #pragma once
 
 #include "Source/AnimationKit/LiquidMorphAnimation/LiquidMorphAnimation.h"
+#include "Source/Application/Internal/GlobalState.h"
 #include "Source/Glass/GlassGroupView/GlassGroupView.h"
 #include "Source/Glass/ViewGlass/ViewGlass.h"
 #include "Source/Menus/ContextMenu/Internal/ContextMenuLayoutArbiter/ContextMenuLayoutArbiter.h"
@@ -335,6 +336,16 @@ class ContextMenuView final : public View {
 
     void updateSubmenus();
 
+    // Resolves the menu's glass and the source group's for their shapes.
+    void resolveGlass();
+
+    static ipr::Rect displayedFrame(const Level &level);
+
+    void updateSubmenuGlass(const Level &level);
+
+    // Shows a new glass tint amount in the menu, its morph and its submenus as they are now.
+    void refreshGlassMaterials();
+
     void computeMenuFrame();
 
     // The menu's width for the traits.
@@ -415,6 +426,7 @@ class ContextMenuView final : public View {
     // The menu's glass and the source group's, resolved for their shapes.
     glass::ResolvedGlass menuGlass_;
     glass::ResolvedGlass sourceGlass_;
+    Subscription glassTintSubscription_;
     // The morph glass's material progress from the menu's (0) to the group's (1), animated by the
     // enclosing fluid spring block.
     animationKit::SpringAnimationState glassMaterial_;

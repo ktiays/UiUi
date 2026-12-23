@@ -4,6 +4,7 @@
 //
 
 #include "Source/Glass/GlassMaterialProvider/GlassMaterialProvider.h"
+#include "Source/Application/Internal/GlobalState.h"
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -29,12 +30,12 @@ double highlightSpread(double m) {
 }
 
 // The middle of the tint amount, at which the recipes have their standard values.
-constexpr double defaultTintAmount = 0.5;
+constexpr double standardTintAmount = 0.5;
 
 // A parameter that follows the tint amount in two straight lines: `clear` at 0, `standard` at 0.5, `tinted`
 // at 1.
 double tinting(double clear, double standard, double tinted, double tintAmount) {
-    const double end = tintAmount < defaultTintAmount ? clear : tinted;
+    const double end = tintAmount < standardTintAmount ? clear : tinted;
     return standard + (end - standard) * std::abs(2 * tintAmount - 1);
 }
 
@@ -118,7 +119,7 @@ ResolvedGlass resolveClear(ipr::Size size, double tintAmount) {
     result.blurOpacity1 = 0.5;
     result.blurOpacity2 = 0.5;
     result.blurOpacity3 = 1;
-    if (tintAmount > defaultTintAmount) {
+    if (tintAmount > standardTintAmount) {
         result.blurFillRadius = 8;
         result.blurFillNormalOpacity = tinting(0, 0, 1, tintAmount);
         result.minimumBackdropMargin = 16;
@@ -310,7 +311,8 @@ ResolvedGlass withPixelLengthLighting(ResolvedGlass glass, double displayScale) 
 
 ResolvedGlass GlassMaterialProvider::resolve(const GlassConfiguration &configuration) {
     const bool dark = configuration.userInterfaceStyle == UserInterfaceStyle::Dark;
-    const double tintAmount = configuration.tintAmount.value_or(defaultTintAmount);
+    const double tintAmount =
+        configuration.tintAmount ? *configuration.tintAmount : GlobalState::shared().glassTintAmount();
     switch (configuration.variant) {
         case GlassVariant::Regular:
             return withPixelLengthLighting(

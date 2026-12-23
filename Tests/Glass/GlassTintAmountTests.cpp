@@ -1,9 +1,13 @@
 #include "Scene/GlassBackgroundFilter.h"
+#include "Source/Application/Internal/GlobalState.h"
 #include "Source/Glass/GlassLayers/GlassLayers.h"
+#include "Source/Menus/ContextMenu/Internal/ContextMenuView.h"
 #include "Source/Views/NavigationBar/Internal/PlatterContainerView.h"
 #include "UiUi/Application/WindowScene.h"
 #include "UiUi/Controllers/AlertController/AlertController.h"
 #include "UiUi/Controllers/Presentation/SheetPresentationController.h"
+#include "UiUi/Menus/Action/Action.h"
+#include "UiUi/Menus/Menu/Menu.h"
 #include "UiUi/Views/TabBar/TabBar.h"
 #include "UiUi/Views/VisualEffectView/VisualEffectView.h"
 #include <cmath>
@@ -15,6 +19,7 @@
 
 namespace {
 using namespace uiui;
+using detail::GlobalState;
 using detail::glass::GlassMaterialProvider;
 using detail::glass::GlassVariant;
 using detail::glass::ResolvedGlass;
@@ -135,14 +140,23 @@ void clear() {
     }
 }
 
+// Without an amount of its own, glass takes the system's, which is 0.5 where there is no setting.
 void variants() {
     for (const auto style : {UserInterfaceStyle::Light, UserInterfaceStyle::Dark}) {
         for (const auto variant :
              {GlassVariant::Regular, GlassVariant::Clear, GlassVariant::Slider, GlassVariant::Control}) {
-            const auto unset = resolve(variant, 80, style, std::nullopt);
-            require(unset == resolve(variant, 80, style, 0.5), "An unset amount must resolve as 0.5");
+            const auto standard = resolve(variant, 80, style, std::nullopt);
+            require(standard == resolve(variant, 80, style, 0.5), "The default amount must be 0.5");
             const bool lens = variant == GlassVariant::Slider || variant == GlassVariant::Control;
-            require(lens == (unset == resolve(variant, 80, style, 1)), "Only lenses ignore the amount");
+            require(lens == (standard == resolve(variant, 80, style, 1)), "Only lenses ignore the amount");
+
+            GlobalState::shared().setGlassTintAmount(0.8);
+            require(
+                resolve(variant, 80, style, std::nullopt) == resolve(variant, 80, style, 0.8),
+                "Glass without an amount must take the system's"
+            );
+            require(resolve(variant, 80, style, 0.5) == standard, "An explicit amount must win");
+            GlobalState::shared().setGlassTintAmount(0.5);
         }
     }
 }
@@ -169,58 +183,96 @@ void interpolation() {
     );
 }
 
-// The blur fill opacity of every glass drawn in a layer tree, which for regular glass is the amount. Lenses,
-// which ignore the amount, have no blur fill.
-void collectAmounts(const ipr::Layer &layer, std::vector<double> &amounts) {
+// The inputs of every glass drawn in a layer tree. Lenses, which ignore the amount, have no blur fill.
+void collectGlass(const ipr::Layer &layer, std::vector<ipr::GlassBackgroundInputs> &glasses) {
     for (const auto &filter : layer.filters()) {
         const auto *glass = dynamic_cast<const ipr::GlassBackgroundFilter *>(filter.get());
         if (glass && glass->inputs().blurFillBlurRadius > 0) {
-            amounts.push_back(glass->inputs().blurFillNormalOpacity);
+            glasses.push_back(glass->inputs());
         }
     }
     for (const auto &sublayer : layer.sublayers()) {
-        collectAmounts(*sublayer, amounts);
+        collectGlass(*sublayer, glasses);
     }
 }
 
-void requireAmount(const View &view, double amount, const std::string &name) {
-    std::vector<double> amounts;
-    collectAmounts(*view.outermostLayer(), amounts);
-    require(!amounts.empty(), name + " draws no glass");
-    for (const double drawn : amounts) {
+std::vector<ipr::GlassBackgroundInputs> glassIn(const View &view) {
+    std::vector<ipr::GlassBackgroundInputs> glasses;
+    collectGlass(*view.outermostLayer(), glasses);
+    return glasses;
+}
+
+// The view draws `count` regular glasses, whose blur fill opacity is the amount.
+void requireAmount(const View &view, double amount, const std::string &name, size_t count = 1) {
+    const auto glasses = glassIn(view);
+    require(
+        glasses.size() == count,
+        name + " draws " + std::to_string(glasses.size()) + " glasses, not " + std::to_string(count)
+    );
+    for (const auto &glass : glasses) {
+        const double drawn = glass.blurFillNormalOpacity;
         require(
             near(drawn, amount), name + " drew " + std::to_string(drawn) + " at " + std::to_string(amount)
         );
     }
 }
 
-// Glass on screen follows the scene's amount without a layout or an effect change.
-void views() {
-    auto scene = std::make_shared<WindowScene>();
-    auto window = std::make_shared<Window>();
-    scene->setBounds({0, 0, 400, 800});
-    window->setFrame({0, 0, 400, 800});
-    scene->addWindow(window);
-    window->makeKeyAndVisible();
+// A window on a scene, at the default amount before and after.
+struct Screen {
+    std::shared_ptr<WindowScene> scene = std::make_shared<WindowScene>();
+    std::shared_ptr<Window> window = std::make_shared<Window>();
 
-    const auto makeGlass = [](ipr::Rect frame) {
-        auto view =
-            std::make_shared<VisualEffectView>(GlassEffect::effectWithStyle(GlassEffectStyle::Regular));
-        view->setFrame(frame);
-        return view;
-    };
+    explicit Screen(const std::shared_ptr<ViewController> &root = nullptr) {
+        GlobalState::shared().setGlassTintAmount(0.5);
+        scene->setBounds({0, 0, 400, 800});
+        window->setFrame({0, 0, 400, 800});
+        scene->addWindow(window);
+        if (root) {
+            window->setRootViewController(root);
+        }
+        window->makeKeyAndVisible();
+        window->layoutIfNeeded();
+    }
+
+    ~Screen() {
+        GlobalState::shared().setGlassTintAmount(0.5);
+    }
+};
+
+std::shared_ptr<VisualEffectView> makeGlass(ipr::Rect frame) {
+    auto view = std::make_shared<VisualEffectView>(GlassEffect::effectWithStyle(GlassEffectStyle::Regular));
+    view->setFrame(frame);
+    return view;
+}
+
+std::shared_ptr<VisualEffectView> makeContainer(ipr::Rect frame) {
+    auto view = std::make_shared<VisualEffectView>(GlassContainerEffect::effectWithSpacing(20));
+    view->setFrame(frame);
+    return view;
+}
+
+// Glass on screen follows the system's amount without a layout or a trait change.
+void views() {
+    Screen screen;
+    const auto &window = screen.window;
     const auto single = makeGlass({20, 20, 200, 60});
     window->addSubview(single);
 
-    const auto container = std::make_shared<VisualEffectView>(GlassContainerEffect::effectWithSpacing(20));
-    container->setFrame({20, 100, 300, 60});
-    container->contentView()->addSubview(makeGlass({0, 0, 100, 60}));
-    container->contentView()->addSubview(makeGlass({110, 0, 100, 60}));
-    window->addSubview(container);
+    // Two containers; the elements of each share one glass.
+    const auto first = makeContainer({20, 100, 300, 60});
+    first->contentView()->addSubview(makeGlass({0, 0, 100, 60}));
+    first->contentView()->addSubview(makeGlass({110, 0, 100, 60}));
+    window->addSubview(first);
+    const auto second = makeContainer({20, 180, 300, 60});
+    second->contentView()->addSubview(makeGlass({0, 0, 100, 60}));
+    window->addSubview(second);
 
+    // A platter that fades in a navigation transition has a glass of its own.
     const auto platters = std::make_shared<detail::navigationBar::PlatterContainerView>();
-    platters->setFrame({0, 200, 400, 60});
-    platters->setPlatterShapes({{{20, 0, 100, 44}, 22}}, {100, 44}, {});
+    platters->setFrame({0, 260, 400, 60});
+    platters->setPlatterShapes(
+        {{{20, 0, 100, 44}, 22}}, {100, 44}, {{{{200, 0, 60, 44}, 22}, 0.5, {60, 44}}}
+    );
     window->addSubview(platters);
 
     const auto tabBar = std::make_shared<TabBar>();
@@ -229,41 +281,169 @@ void views() {
     window->addSubview(tabBar);
     window->layoutIfNeeded();
 
+    // A press scales the tab bar's platter; a layout pass would set its frame under the scale.
+    std::shared_ptr<View> platter;
+    for (const auto &view : tabBar->subviews()) {
+        if (view->layer()->name() == "TabBarItemPlatterView") {
+            platter = view;
+        }
+    }
+    require(platter != nullptr, "The tab bar has no platter");
+    platter->setTransform(ipr::Transform3D::scale(1.1, 1.1, 1));
+    const auto center = platter->center();
+    const auto bounds = platter->bounds();
+
     const auto check = [&](double amount) {
         requireAmount(*single, amount, "A glass effect");
-        requireAmount(*container, amount, "A glass container");
-        requireAmount(*platters, amount, "A navigation bar platter");
+        requireAmount(*first, amount, "The first glass container");
+        requireAmount(*second, amount, "The second glass container");
+        requireAmount(*platters, amount, "A navigation bar's platters", 2);
         requireAmount(*tabBar, amount, "A tab bar");
     };
     check(0.5);
+    const auto traits = single->traitCollection();
     for (const double amount : {0.0, 0.3, 1.0}) {
-        TraitCollection traits;
-        traits.glassTintAmount = amount;
-        scene->setTraitCollection(traits);
+        GlobalState::shared().setGlassTintAmount(amount);
         check(amount);
     }
+    require(single->traitCollection() == traits, "The amount must not change the traits");
+    require(
+        platter->center() == center && platter->bounds() == bounds &&
+            platter->transform() == ipr::Transform3D::scale(1.1, 1.1, 1),
+        "The amount must not lay the tab bar's platter out"
+    );
 
-    // A view's own amount reaches its glass alone.
-    TraitCollection overrides;
-    overrides.glassTintAmount = 0.2;
-    single->setTraitOverrides(overrides);
-    requireAmount(*single, 0.2, "An overridden glass effect");
-    requireAmount(*container, 1, "A glass container");
+    // Views that are gone, and glass that a view no longer shows, no longer observe.
+    std::weak_ptr<VisualEffectView> gone;
+    {
+        const auto temporary = makeGlass({20, 340, 100, 60});
+        window->addSubview(temporary);
+        requireAmount(*temporary, 1, "A new glass effect");
+        temporary->removeFromSuperview();
+        gone = temporary;
+    }
+    require(gone.expired(), "An observer must not keep its view alive");
+    first->removeFromSuperview();
+    single->setEffect(nullptr);
+    GlobalState::shared().setGlassTintAmount(0.6);
+    requireAmount(*single, 0.6, "A view without an effect", 0);
+    requireAmount(*second, 0.6, "The remaining container");
+    single->setEffect(GlassEffect::effectWithStyle(GlassEffectStyle::Regular));
+    requireAmount(*single, 0.6, "A restored glass effect");
+    GlobalState::shared().setGlassTintAmount(0.7);
+    requireAmount(*single, 0.7, "A restored glass effect");
+}
+
+// A glass effect moves between a glass of its own and its container's.
+void grouping() {
+    Screen screen;
+    const auto container = makeContainer({20, 20, 300, 60});
+    container->contentView()->addSubview(makeGlass({0, 0, 100, 60}));
+    screen.window->addSubview(container);
+    const auto moving = makeGlass({110, 0, 100, 60});
+    screen.window->addSubview(moving);
+    screen.window->layoutIfNeeded();
+
+    double amount = 0.1;
+    for (int round = 0; round < 2; ++round) {
+        GlobalState::shared().setGlassTintAmount(amount += 0.1);
+        requireAmount(*moving, amount, "A standalone glass effect");
+        requireAmount(*container, amount, "A container beside it");
+
+        moving->removeFromSuperview();
+        container->contentView()->addSubview(moving);
+        screen.window->layoutIfNeeded();
+        GlobalState::shared().setGlassTintAmount(amount += 0.1);
+        requireAmount(*moving, amount, "A grouped glass effect", 0);
+        requireAmount(*container, amount, "Its container");
+
+        moving->removeFromSuperview();
+        // The amount changes while the view is in no window.
+        GlobalState::shared().setGlassTintAmount(amount += 0.1);
+        screen.window->addSubview(moving);
+        screen.window->layoutIfNeeded();
+        requireAmount(*moving, amount, "An ungrouped glass effect");
+        requireAmount(*container, amount, "The container it left");
+    }
+}
+
+// An amount of a view's own applies to its glass alone and hides the system's changes.
+void overrides() {
+    Screen screen;
+    const auto single = makeGlass({20, 20, 200, 60});
+    const auto other = makeGlass({20, 100, 200, 60});
+    const auto container = makeContainer({20, 180, 300, 60});
+    const auto grouped = makeGlass({0, 0, 100, 60});
+    container->contentView()->addSubview(grouped);
+    for (const auto &view : {single, other, container}) {
+        screen.window->addSubview(view);
+    }
+    screen.window->layoutIfNeeded();
+
+    single->setGlassTintAmountOverride(0.2);
+    container->setGlassTintAmountOverride(0.3);
+    const auto check = [&](double amount) {
+        requireAmount(*single, 0.2, "An overridden glass effect");
+        requireAmount(*container, 0.3, "An overridden container");
+        requireAmount(*other, amount, "Another glass effect");
+        require(GlobalState::shared().glassTintAmount() == amount, "An override must not change the setting");
+    };
+    check(0.5);
+    GlobalState::shared().setGlassTintAmount(0.9);
+    check(0.9);
+    single->setFrame({20, 20, 200, 80});
+    grouped->setFrame({0, 0, 120, 60});
+    screen.window->layoutIfNeeded();
+    check(0.9);
+
+    single->setGlassTintAmountOverride(std::nullopt);
+    container->setGlassTintAmountOverride(std::nullopt);
+    requireAmount(*single, 0.9, "A glass effect without its override");
+    requireAmount(*container, 0.9, "A container without its override");
+    GlobalState::shared().setGlassTintAmount(0.4);
+    requireAmount(*single, 0.4, "A glass effect without its override");
+    requireAmount(*container, 0.4, "A container without its override");
+
+    for (const double amount : {-0.1, 1.1, std::nan("")}) {
+        bool rejected = false;
+        try {
+            single->setGlassTintAmountOverride(amount);
+        } catch (const std::invalid_argument &) {
+            rejected = true;
+        }
+        require(rejected && !single->glassTintAmountOverride(), "An amount outside 0 to 1 must be rejected");
+    }
+}
+
+// Glass that fades in when the amount changes goes on from where it is, to the new amount.
+void transitions() {
+    Screen screen;
+    const auto view = std::make_shared<VisualEffectView>();
+    view->setFrame({20, 20, 200, 60});
+    screen.window->addSubview(view);
+    screen.window->layoutIfNeeded();
+    View::animate(1, [&] { view->setEffect(GlassEffect::effectWithStyle(GlassEffectStyle::Regular)); });
+    const auto drawnAt = [&](double timestamp) {
+        view->updateAnimations(timestamp);
+        const auto glasses = glassIn(*view);
+        return glasses.empty() ? 0.0 : static_cast<double>(glasses.front().blurFillNormalOpacity);
+    };
+    drawnAt(10);
+    require(near(drawnAt(10.5), 0.25), "The glass must be half way in");
+    GlobalState::shared().setGlassTintAmount(1);
+    require(near(drawnAt(10.5), 0.5), "The amount must not end or restart the transition");
+    const double later = drawnAt(10.75);
+    require(later > 0.5 && later < 1, "The transition must go on");
+    require(near(drawnAt(11), 1), "The transition must end at the new amount");
+    GlobalState::shared().setGlassTintAmount(0.2);
+    require(near(drawnAt(12), 0.2), "Glass must follow after its transition");
 }
 
 // An alert and a sheet that are already up take a new amount.
 void presentations() {
     for (const bool sheet : {false, true}) {
-        auto scene = std::make_shared<WindowScene>();
-        auto window = std::make_shared<Window>();
-        auto root = std::make_shared<ViewController>();
-        scene->setBounds({0, 0, 400, 800});
-        window->setFrame({0, 0, 400, 800});
-        scene->addWindow(window);
-        window->setRootViewController(root);
-        window->makeKeyAndVisible();
-        window->layoutIfNeeded();
-
+        const auto root = std::make_shared<ViewController>();
+        Screen screen(root);
         std::shared_ptr<ViewController> presented;
         if (sheet) {
             presented = std::make_shared<ViewController>();
@@ -277,16 +457,119 @@ void presentations() {
             presented = alert;
         }
         root->present(presented, false);
-        window->layoutIfNeeded();
+        screen.window->layoutIfNeeded();
         const std::string name = sheet ? "A sheet" : "An alert";
-        requireAmount(*window, 0.5, name);
+        requireAmount(*screen.window, 0.5, name);
+        const auto bounds = presented->view()->bounds();
         for (const double amount : {0.0, 0.3, 1.0}) {
-            TraitCollection traits;
-            traits.glassTintAmount = amount;
-            scene->setTraitCollection(traits);
-            window->layoutIfNeeded();
-            requireAmount(*window, amount, name);
+            GlobalState::shared().setGlassTintAmount(amount);
+            if (!sheet) {
+                // An alert resolves its glass in the next layout, which needs no new size.
+                screen.window->layoutIfNeeded();
+            }
+            requireAmount(*screen.window, amount, name);
+            if (sheet) {
+                const auto glass = glassIn(*screen.window).front();
+                require(
+                    glass.outerRefractionAmount == 0 && glass.bleedOpacity.value_or(0) == 0,
+                    "A sheet's glass must stay without outer refraction and bleed"
+                );
+            }
         }
+        require(presented->view()->bounds() == bounds, name + " must keep its size");
+    }
+}
+
+// A sheet's glass turns dark with the interface, at the amount it has.
+void sheetAppearance() {
+    const auto root = std::make_shared<ViewController>();
+    Screen screen(root);
+    const auto presented = std::make_shared<ViewController>();
+    presented->setModalPresentationStyle(PresentationStyle::PageSheet);
+    presented->sheetPresentationController()->setDetents({SheetPresentationController::Detent::medium()});
+    root->present(presented, false);
+    screen.window->layoutIfNeeded();
+    GlobalState::shared().setGlassTintAmount(0.8);
+    for (const auto style : {UserInterfaceStyle::Dark, UserInterfaceStyle::Light}) {
+        TraitCollection traits;
+        traits.userInterfaceStyle = style;
+        screen.scene->setTraitCollection(traits);
+        requireAmount(*screen.window, 0.8, "A sheet");
+        const auto glass = glassIn(*screen.window).front();
+        require(
+            (glass.blurFillDarkenOpacity > 0) == (style == UserInterfaceStyle::Dark) &&
+                (glass.blurFillLightenOpacity > 0) == (style == UserInterfaceStyle::Light),
+            "A sheet's glass must follow the interface style"
+        );
+    }
+}
+
+// An open menu, its submenu, and the morph it opens with take a new amount.
+void menus() {
+    Screen screen;
+    const auto button = std::make_shared<View>();
+    button->setFrame({340, 60, 44, 44});
+    screen.window->addSubview(button);
+    screen.window->layoutIfNeeded();
+
+    const auto item = [](const char *title) { return Action::create(title, Action::Handler()); };
+    const auto submenu = Menu::create("More", {item("Three"), item("Four")});
+    const auto menu = Menu::create({item("One"), item("Two"), submenu});
+    for (const bool animated : {true, false}) {
+        GlobalState::shared().setGlassTintAmount(0.5);
+        detail::contextMenu::ContextMenuSource source;
+        source.groupRect = source.presentedGroupRect = source.itemRect = {340, 60, 44, 44};
+        source.groupContent = button;
+        source.itemContent = button;
+        const auto view = std::make_shared<detail::contextMenu::ContextMenuView>(menu, source);
+        screen.window->addSubview(view);
+        view->present(animated);
+        double time = 10;
+        const auto advance = [&](double duration) {
+            for (const double end = time + duration; time < end; time += 1.0 / 60) {
+                screen.window->layoutIfNeeded();
+                screen.window->updateAnimations(time);
+            }
+        };
+        if (animated) {
+            // The menu's own glass is ready behind the morph's.
+            advance(0.1);
+            const double progress = view->presentationProgress();
+            const auto shapes = view->morphGlassView()->shapes();
+            require(progress > 0 && progress < 1, "The menu must be opening");
+            GlobalState::shared().setGlassTintAmount(0.2);
+            requireAmount(*view->morphGlassView(), 0.2, "An opening menu");
+            require(
+                view->presentationProgress() == progress && view->morphGlassView()->shapes() == shapes,
+                "The amount must not move the morph"
+            );
+            advance(0.05);
+            require(view->presentationProgress() > progress, "The menu must go on opening");
+            requireAmount(*view->morphGlassView(), 0.2, "An opening menu");
+        }
+        advance(3);
+        require(view->isPresented(), "The menu must be open");
+        const auto frame = view->menuFrame();
+        for (const double amount : {0.0, 0.3, 1.0}) {
+            GlobalState::shared().setGlassTintAmount(amount);
+            requireAmount(*view->glassView(), amount, "An open menu");
+        }
+        view->selectElement(submenu);
+        advance(3);
+        require(view->submenuDepth() == 1, "The submenu must be open");
+        for (const double amount : {0.0, 0.3, 1.0}) {
+            GlobalState::shared().setGlassTintAmount(amount);
+            requireAmount(*view->menuView(), amount, "A menu and its submenu", 2);
+        }
+        require(view->menuFrame() == frame, "The amount must not move the menu");
+
+        view->dismiss(detail::contextMenu::DismissalReason::Programmatic, true);
+        advance(0.1);
+        GlobalState::shared().setGlassTintAmount(0.4);
+        require(view->isDismissing(), "The amount must not end a dismissal");
+        advance(5);
+        require(!view->superview(), "The menu must close");
+        GlobalState::shared().setGlassTintAmount(0.6);
     }
 }
 } // namespace
@@ -298,7 +581,12 @@ int main() {
         variants();
         interpolation();
         views();
+        grouping();
+        overrides();
+        transitions();
         presentations();
+        sheetAppearance();
+        menus();
         std::cout << "UiUi glass tint amount tests passed\n";
         return 0;
     } catch (const std::exception &error) {

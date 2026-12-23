@@ -11,6 +11,7 @@
 #include "Scene/ColorMatrixFilter.h"
 #include "Scene/LuminanceCurveMapFilter.h"
 #include "Source/Animation/ViewAnimation/Internal/ViewAnimationState.h"
+#include "Source/Application/Internal/GlobalState.h"
 #include "Source/Glass/GlassGroupView/GlassGroupView.h"
 #include "Source/Glass/GlassMaterialProvider/GlassMaterialProvider.h"
 #include "UiUi/Application/Window.h"
@@ -20,6 +21,7 @@
 #include <array>
 #include <cmath>
 #include <optional>
+#include <stdexcept>
 #include <vector>
 
 namespace uiui {
@@ -471,7 +473,8 @@ detail::glass::GlassConfiguration makeGlassConfiguration(
     detail::glass::GlassVariant variant,
     ipr::Size size,
     const TraitCollection &traits,
-    const std::optional<Color> &tintColor
+    const std::optional<Color> &tintColor,
+    std::optional<double> tintAmount
 ) {
     detail::glass::GlassConfiguration configuration;
     configuration.variant = variant;
@@ -484,7 +487,7 @@ detail::glass::GlassConfiguration makeGlassConfiguration(
     }
     const double scale = traits.displayScale;
     configuration.displayScale = (std::isfinite(scale) && scale > 0.0) ? scale : 3.0;
-    configuration.tintAmount = traits.glassTintAmount;
+    configuration.tintAmount = tintAmount;
     return configuration;
 }
 
@@ -515,6 +518,7 @@ struct VisualEffectView::Storage {
 
     std::shared_ptr<VisualEffect> effect;
     std::optional<std::string> backdropGroupName;
+    std::optional<double> glassTintAmountOverride;
 
     // Non-glass internal subviews.
     std::shared_ptr<BackdropHostView> backdropView;
@@ -535,6 +539,7 @@ struct VisualEffectView::Storage {
     std::vector<std::weak_ptr<VisualEffectView>> trackedDescendants;
     std::shared_ptr<FlexInteraction> flexInteraction;
     ipr::Size lastResolvedGlassSize{-1.0, -1.0};
+    detail::Subscription glassTintSubscription;
 
     // Corner state.
     std::optional<ExplicitCornerConfiguration> explicitCornerConfig;
@@ -588,6 +593,26 @@ VisualEffectView::~VisualEffectView() {
 
 std::shared_ptr<VisualEffect> VisualEffectView::effect() const {
     return storage_->effect ? storage_->effect->clone() : nullptr;
+}
+
+void VisualEffectView::setGlassTintAmountOverride(std::optional<double> amount) {
+    if (amount && !(*amount >= 0 && *amount <= 1)) {
+        throw std::invalid_argument("A glass tint amount must be between 0 and 1");
+    }
+    ensureConfigured();
+    if (amount == storage_->glassTintAmountOverride) {
+        return;
+    }
+    storage_->glassTintAmountOverride = amount;
+    if (weak_from_this().expired()) {
+        return;
+    }
+    updateGlassTintSubscription();
+    glassTintAmountDidChange();
+}
+
+std::optional<double> VisualEffectView::glassTintAmountOverride() const {
+    return storage_->glassTintAmountOverride;
 }
 
 // Lazily allocates contentView (userInteractionEnabled = true, clipsToBounds = false) and places it above
@@ -720,6 +745,7 @@ void VisualEffectView::setEffect(std::shared_ptr<const VisualEffect> effect) {
                     storage_->contentView->setFrame(bounds());
                 }
 
+                updateGlassTintSubscription();
                 updateContentViewTraits();
                 syncCornerGeometry();
             });
@@ -745,7 +771,8 @@ void VisualEffectView::setEffect(std::shared_ptr<const VisualEffect> effect) {
                                     : detail::glass::GlassVariant::Regular,
                                 bounds().size,
                                 traitCollection(),
-                                nextGlass->tintColor()
+                                nextGlass->tintColor(),
+                                storage_->glassTintAmountOverride
                             ))
                           : detail::glass::ResolvedGlass::identity();
 
@@ -796,6 +823,7 @@ void VisualEffectView::setEffect(std::shared_ptr<const VisualEffect> effect) {
                     storage_->flexInteraction.reset();
                 }
 
+                updateGlassTintSubscription();
                 updateContentViewTraits();
                 syncCornerGeometry();
             });
@@ -961,7 +989,8 @@ void VisualEffectView::layoutSubviews() {
                                                           : detail::glass::GlassVariant::Regular,
                 rect.size,
                 traitCollection(),
-                glass->tintColor()
+                glass->tintColor(),
+                storage_->glassTintAmountOverride
             ));
             storage_->presentedGlass = resolved;
             storage_->hasPresentedGlass = true;
@@ -985,8 +1014,8 @@ void VisualEffectView::layoutSubviews() {
     }
 }
 
-// Re-evaluates dynamic blur, vibrancy, and glass recipes when userInterfaceStyle, userInterfaceLevel,
-// displayScale, or (glass only) glassTintAmount changes.
+// Re-evaluates dynamic blur, vibrancy, and glass recipes when userInterfaceStyle, userInterfaceLevel, or
+// displayScale changes.
 void VisualEffectView::traitCollectionDidChange(const TraitCollection &previous) {
     View::traitCollectionDidChange(previous);
     ensureConfigured();
@@ -995,8 +1024,7 @@ void VisualEffectView::traitCollectionDidChange(const TraitCollection &previous)
     const bool styleChanged = (previous.userInterfaceStyle != current.userInterfaceStyle);
     const bool levelChanged = (previous.userInterfaceLevel != current.userInterfaceLevel);
     const bool scaleChanged = (previous.displayScale != current.displayScale);
-    const bool glassChanged = previous.hasDifferentGlassAppearance(current);
-    if (!levelChanged && !glassChanged) {
+    if (!styleChanged && !levelChanged && !scaleChanged) {
         return;
     }
 
@@ -1044,39 +1072,88 @@ void VisualEffectView::traitCollectionDidChange(const TraitCollection &previous)
     }
 
     if (const auto *glass = dynamic_cast<const GlassEffect *>(storage_->effect.get())) {
-        if (glassChanged) {
-            const double duration = detail::ViewAnimationState::currentAnimationDuration();
-            if (duration > 0.0 && storage_->hasPresentedGlass && storage_->standaloneGlassGroupView &&
-                ancestorGlassContainerView() == nullptr) {
-                const auto target = detail::glass::GlassMaterialProvider::resolve(makeGlassConfiguration(
-                    glass->style() == GlassEffectStyle::Clear ? detail::glass::GlassVariant::Clear
-                                                              : detail::glass::GlassVariant::Regular,
-                    bounds().size,
-                    current,
-                    glass->tintColor()
-                ));
-                storage_->transitionKind = Storage::TransitionKind::Glass;
-                storage_->transitionDuration = duration;
-                const auto win = window();
-                const auto scene = win ? win->windowScene() : nullptr;
-                storage_->transitionStartTime = scene ? scene->currentMediaTime() : std::nullopt;
-                storage_->glassFrom = storage_->presentedGlass;
-                storage_->glassTo = target;
-                setNeedsAnimationUpdate();
-            } else {
-                storage_->transitionKind = Storage::TransitionKind::None;
-                View::performWithoutAnimation([this] { applyEffectImmediate(); });
-            }
+        if (styleChanged || scaleChanged) {
+            refreshGlass(*glass);
         }
         return;
     }
 
     if (dynamic_cast<const GlassContainerEffect *>(storage_->effect.get()) != nullptr) {
-        if (glassChanged) {
+        if (styleChanged || scaleChanged) {
             storage_->transitionKind = Storage::TransitionKind::None;
             View::performWithoutAnimation([this] { applyEffectImmediate(); });
         }
     }
+}
+
+void VisualEffectView::refreshGlass(const GlassEffect &glass) {
+    const double duration = detail::ViewAnimationState::currentAnimationDuration();
+    if (duration > 0.0 && storage_->hasPresentedGlass && storage_->standaloneGlassGroupView &&
+        ancestorGlassContainerView() == nullptr) {
+        const auto target = detail::glass::GlassMaterialProvider::resolve(makeGlassConfiguration(
+            glass.style() == GlassEffectStyle::Clear ? detail::glass::GlassVariant::Clear
+                                                     : detail::glass::GlassVariant::Regular,
+            bounds().size,
+            traitCollection(),
+            glass.tintColor(),
+            storage_->glassTintAmountOverride
+        ));
+        storage_->transitionKind = Storage::TransitionKind::Glass;
+        storage_->transitionDuration = duration;
+        const auto win = window();
+        const auto scene = win ? win->windowScene() : nullptr;
+        storage_->transitionStartTime = scene ? scene->currentMediaTime() : std::nullopt;
+        storage_->glassFrom = storage_->presentedGlass;
+        storage_->glassTo = target;
+        setNeedsAnimationUpdate();
+    } else {
+        storage_->transitionKind = Storage::TransitionKind::None;
+        View::performWithoutAnimation([this] { applyEffectImmediate(); });
+    }
+}
+
+void VisualEffectView::updateGlassTintSubscription() {
+    const bool drawsGlass = dynamic_cast<const GlassContainerEffect *>(storage_->effect.get()) != nullptr ||
+                            (dynamic_cast<const GlassEffect *>(storage_->effect.get()) != nullptr &&
+                             storage_->standaloneGlassGroupView);
+    if (!drawsGlass || storage_->glassTintAmountOverride) {
+        storage_->glassTintSubscription = {};
+        return;
+    }
+    if (storage_->glassTintSubscription) {
+        return;
+    }
+    const std::weak_ptr<VisualEffectView> weak =
+        std::static_pointer_cast<VisualEffectView>(shared_from_this());
+    storage_->glassTintSubscription = detail::GlobalState::shared().observeGlassTintAmount([weak] {
+        if (const auto view = weak.lock()) {
+            view->glassTintAmountDidChange();
+        }
+    });
+}
+
+void VisualEffectView::glassTintAmountDidChange() {
+    if (dynamic_cast<const GlassContainerEffect *>(storage_->effect.get()) != nullptr) {
+        refreshContainerBucketMaterials(true);
+        return;
+    }
+    const auto *glass = dynamic_cast<const GlassEffect *>(storage_->effect.get());
+    if (!glass) {
+        return;
+    }
+    if (storage_->transitionKind == Storage::TransitionKind::Glass) {
+        // A running transition keeps its progress and ends at the new material.
+        storage_->glassTo = detail::glass::GlassMaterialProvider::resolve(makeGlassConfiguration(
+            glass->style() == GlassEffectStyle::Clear ? detail::glass::GlassVariant::Clear
+                                                      : detail::glass::GlassVariant::Regular,
+            bounds().size,
+            traitCollection(),
+            glass->tintColor(),
+            storage_->glassTintAmountOverride
+        ));
+        return;
+    }
+    refreshGlass(*glass);
 }
 
 void VisualEffectView::didMoveToWindow() {
@@ -1330,6 +1407,7 @@ void VisualEffectView::applyEffectImmediate() {
         refreshContainerBucketMaterials(true);
     }
 
+    updateGlassTintSubscription();
     updateContentViewTraits();
     syncCornerGeometry();
 }
@@ -1369,6 +1447,8 @@ void VisualEffectView::refreshGlassContainerAttachment() {
             ancestorContainer->storage_->trackedDescendants.push_back(selfPtr);
         }
         ancestorContainer->refreshContainerBucketMaterials();
+        // The container's subscription covers the glass it draws for this view.
+        updateGlassTintSubscription();
         return;
     }
 
@@ -1397,13 +1477,15 @@ void VisualEffectView::refreshGlassContainerAttachment() {
                                                       : detail::glass::GlassVariant::Regular,
             size,
             traitCollection(),
-            glass->tintColor()
+            glass->tintColor(),
+            storage_->glassTintAmountOverride
         ));
         storage_->presentedGlass = resolved;
         storage_->hasPresentedGlass = true;
         storage_->lastResolvedGlassSize = size;
         storage_->standaloneGlassGroupView->setResolvedGlass(resolved);
     }
+    updateGlassTintSubscription();
 }
 
 void VisualEffectView::notifyDescendantGlassViews() {
@@ -1480,7 +1562,8 @@ VisualEffectView::ensureContainerGlassBucket(GlassEffectStyle style, const std::
                                          : detail::glass::GlassVariant::Regular,
         size,
         traitCollection(),
-        tintColor
+        tintColor,
+        storage_->glassTintAmountOverride
     ));
     groupView->setResolvedGlass(resolved);
 
@@ -1509,7 +1592,8 @@ void VisualEffectView::refreshContainerBucketMaterials(bool force) {
                                                     : detail::glass::GlassVariant::Regular,
             materialSize,
             traitCollection(),
-            bucket.tintColor
+            bucket.tintColor,
+            storage_->glassTintAmountOverride
         ));
         bucket.lastResolvedSize = materialSize;
         bucket.groupView->setResolvedGlass(resolved);

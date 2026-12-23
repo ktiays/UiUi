@@ -62,9 +62,6 @@ TraitCollection TraitCollection::applying(const TraitCollection &overrides) cons
     if (overrides.userInterfaceRenderingMode != UserInterfaceRenderingMode::Unspecified) {
         result.userInterfaceRenderingMode = overrides.userInterfaceRenderingMode;
     }
-    if (overrides.glassTintAmount) {
-        result.glassTintAmount = overrides.glassTintAmount;
-    }
     if (overrides.suggestedMonochromaticTreatment) {
         result.suggestedMonochromaticTreatment = overrides.suggestedMonochromaticTreatment;
     }
@@ -80,10 +77,5 @@ bool TraitCollection::hasDifferentColorAppearance(const TraitCollection &other) 
     return isDark(*this) != isDark(other) || isElevated(*this) != isElevated(other) ||
            isHighContrast(*this) != isHighContrast(other) || vibrancy != other.vibrancy ||
            userInterfaceRenderingMode != other.userInterfaceRenderingMode;
-}
-
-bool TraitCollection::hasDifferentGlassAppearance(const TraitCollection &other) const {
-    return userInterfaceStyle != other.userInterfaceStyle || displayScale != other.displayScale ||
-           glassTintAmount != other.glassTintAmount;
 }
 } // namespace uiui

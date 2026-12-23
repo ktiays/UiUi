@@ -19,6 +19,7 @@
 #include "KitGallery/Darwin/KitGallery/Components/Text/TextDemo.h"
 #include "KitGallery/Darwin/KitGallery/Gallery/Text/GalleryLabel.h"
 #include "KitGallery/Darwin/KitGallery/Gallery/Wallpaper/GalleryWallpaper.h"
+#include "Source/Application/Internal/GlobalState.h"
 #include "UiUi/Views/ActivityIndicatorView/ActivityIndicatorView.h"
 #include "UiUi/Views/Button/Button.h"
 #include "UiUi/Views/ImageView/ImageView.h"
@@ -32,6 +33,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <optional>
 #include <vector>
 
 namespace {
@@ -551,6 +553,7 @@ struct VisualEffectShowcaseView::Impl {
     std::shared_ptr<uiui::Slider> spacingSlider;
     std::shared_ptr<uiui::Label> tintAmountTitle;
     std::shared_ptr<uiui::Label> tintAmountReadout;
+    std::shared_ptr<uiui::Button> tintAmountResetButton;
     std::shared_ptr<uiui::Slider> tintAmountSlider;
 
     std::array<SectionBadge, 6> badges;
@@ -571,11 +574,16 @@ struct VisualEffectShowcaseView::Impl {
 
     double blockCornerRadius = 20.0;
     double glassSpacing = 24.0;
+    // The amount previewed in place of the system's.
+    std::optional<double> tintAmountOverride;
+    uiui::detail::Subscription glassTintSubscription;
 
-    void showTintAmount(const uiui::TraitCollection &traits) {
-        const double amount = traits.glassTintAmount.value_or(0.5);
+    void showTintAmount() {
+        const double amount =
+            tintAmountOverride.value_or(uiui::detail::GlobalState::shared().glassTintAmount());
         tintAmountSlider->setValue(static_cast<float>(amount));
         tintAmountReadout->setText(std::to_string(static_cast<int>(std::round(amount * 100.0))) + "%");
+        tintAmountResetButton->setHidden(!tintAmountOverride);
     }
 };
 
@@ -708,6 +716,17 @@ std::shared_ptr<VisualEffectShowcaseView> VisualEffectShowcaseView::create() {
     d.tintAmountReadout->setTextAlignment(uiui::TextAlignment::Right);
     d.inspectorSecondaryVibrancy->contentView()->addSubview(d.tintAmountReadout);
 
+    d.tintAmountResetButton = std::make_shared<uiui::Button>(uiui::ButtonType::System);
+    d.tintAmountResetButton->setTitle("Reset");
+    d.tintAmountResetButton->setTitleFontSize(13);
+    d.tintAmountResetButton->setTitleFontWeight(uiui::FontWeight::Semibold);
+    d.tintAmountResetButton->setAction([weakShowcase](auto) {
+        if (const auto owner = weakShowcase.lock()) {
+            owner->applyGlassTintAmount(std::nullopt);
+        }
+    });
+    d.inspectorPlatter->contentView()->addSubview(d.tintAmountResetButton);
+
     d.tintAmountSlider = std::make_shared<uiui::Slider>();
     d.tintAmountSlider->setMinimumValueImage(uiui::Image::systemNamed("circle"));
     d.tintAmountSlider->setMaximumValueImage(uiui::Image::systemNamed("circle.fill"));
@@ -720,7 +739,12 @@ std::shared_ptr<VisualEffectShowcaseView> VisualEffectShowcaseView::create() {
         }
     });
     d.inspectorPlatter->contentView()->addSubview(d.tintAmountSlider);
-    d.showTintAmount(showcase->traitCollection());
+    d.showTintAmount();
+    d.glassTintSubscription = uiui::detail::GlobalState::shared().observeGlassTintAmount([weakShowcase] {
+        if (const auto owner = weakShowcase.lock()) {
+            owner->impl_->showTintAmount();
+        }
+    });
 
     // Frosted section header capsules.
     constexpr std::array<const char *, 6> sectionTitles = {
@@ -1097,17 +1121,15 @@ void VisualEffectShowcaseView::applyGlassSpacing(double spacing) {
     d.glassContainer->setEffect(uiui::GlassContainerEffect::effectWithSpacing(d.glassSpacing));
 }
 
-void VisualEffectShowcaseView::applyGlassTintAmount(double amount) {
-    auto overrides = traitOverrides();
-    overrides.glassTintAmount = std::clamp(amount, 0.0, 1.0);
-    setTraitOverrides(overrides);
-}
-
-void VisualEffectShowcaseView::traitCollectionDidChange(const uiui::TraitCollection &previous) {
-    uiui::View::traitCollectionDidChange(previous);
-    if (impl_->tintAmountSlider && previous.glassTintAmount != traitCollection().glassTintAmount) {
-        impl_->showTintAmount(traitCollection());
+void VisualEffectShowcaseView::applyGlassTintAmount(std::optional<double> amount) {
+    auto &d = *impl_;
+    d.tintAmountOverride = amount ? std::optional(std::clamp(*amount, 0.0, 1.0)) : std::nullopt;
+    for (const auto &tile : d.glassTiles) {
+        tile.card->setGlassTintAmountOverride(d.tintAmountOverride);
     }
+    // The container draws its pills' glass.
+    d.glassContainer->setGlassTintAmountOverride(d.tintAmountOverride);
+    d.showTintAmount();
 }
 
 void VisualEffectShowcaseView::safeAreaInsetsDidChange() {
@@ -1151,7 +1173,8 @@ void VisualEffectShowcaseView::layoutSubviews() {
     d.spacingTitle->setFrame({18.0, 144.0, std::max(40.0, inspectorInner - 68.0), 18.0});
     d.spacingReadout->setFrame({18.0 + inspectorInner - 64.0, 144.0, 64.0, 18.0});
     d.spacingSlider->setFrame({18.0, 166.0, inspectorInner, 32.0});
-    d.tintAmountTitle->setFrame({18.0, 208.0, std::max(40.0, inspectorInner - 68.0), 18.0});
+    d.tintAmountTitle->setFrame({18.0, 208.0, std::max(40.0, inspectorInner - 116.0), 18.0});
+    d.tintAmountResetButton->setFrame({18.0 + inspectorInner - 112.0, 202.0, 60.0, 30.0});
     d.tintAmountReadout->setFrame({18.0 + inspectorInner - 64.0, 208.0, 64.0, 18.0});
     d.tintAmountSlider->setFrame({18.0, 230.0, inspectorInner, 32.0});
     y += inspectorHeight + 24.0;

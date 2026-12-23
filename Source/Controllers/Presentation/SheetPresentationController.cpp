@@ -4,6 +4,7 @@
 //
 
 #include "UiUi/Controllers/Presentation/SheetPresentationController.h"
+#include "Source/Application/Internal/GlobalState.h"
 #include "Source/Controllers/Presentation/Internal/SheetLayout.h"
 #include "Source/Glass/GlassGroupView/GlassGroupView.h"
 #include "Source/Glass/GlassMaterialProvider/GlassMaterialProvider.h"
@@ -161,8 +162,7 @@ class SheetPresentationState {
              glassSize,
              traits.userInterfaceStyle,
              std::nullopt,
-             traits.displayScale,
-             traits.glassTintAmount}
+             traits.displayScale}
         );
         glass.outerRefractionAmount = 0;
         glass.outerRefractionOpacity = 0;
@@ -177,6 +177,7 @@ class SheetPresentationState {
     // follows the clipping view's rounded shape.
     std::shared_ptr<glass::GlassGroupView> glassGroup;
     ipr::Size glassSize;
+    Subscription glassTintSubscription;
     std::shared_ptr<SheetGrabberView> grabber;
     // The sheet's own dimming view (clear, receives taps) and its confined dimming view, which dims the
     // presenting view.
@@ -233,7 +234,9 @@ class SheetDropShadowView final : public View {
 
     void traitCollectionDidChange(const TraitCollection &previous) override {
         View::traitCollectionDidChange(previous);
-        if (glassAppearanceDidChange && previous.hasDifferentGlassAppearance(traitCollection())) {
+        if (glassAppearanceDidChange &&
+            (previous.userInterfaceStyle != traitCollection().userInterfaceStyle ||
+             previous.displayScale != traitCollection().displayScale)) {
             glassAppearanceDidChange();
         }
     }
@@ -508,11 +511,13 @@ void SheetPresentationController::ensureViews() {
         const auto sheet = weak.lock();
         return sheet ? sheet->advanceSettle(timestamp) : false;
     };
-    dropShadowView->glassAppearanceDidChange = [weak] {
+    const auto resolveGlass = [weak] {
         if (const auto sheet = weak.lock()) {
             sheet->state_->resolveGlass();
         }
     };
+    dropShadowView->glassAppearanceDidChange = resolveGlass;
+    state.glassTintSubscription = detail::GlobalState::shared().observeGlassTintAmount(resolveGlass);
 }
 
 std::shared_ptr<View> SheetPresentationController::presentedView() const {

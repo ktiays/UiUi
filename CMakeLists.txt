@@ -100,6 +100,7 @@ add_library(UiUi
     Source/Views/CollectionViewListCell/CollectionViewListCell.cpp
     Source/Views/CollectionViewListCell/Internal/AccessoryView.cpp
     Source/Application/Application.cpp
+    Source/Application/Internal/GlobalState.cpp
     Source/Application/Window.cpp
     Source/Application/WindowScene.cpp
     Source/Events/Responder.cpp
@@ -442,6 +443,10 @@ if(UIUI_BUILD_TESTS)
     add_executable(UiUiTraitPropagationTests Tests/Traits/TraitPropagationTests.cpp)
     target_link_libraries(UiUiTraitPropagationTests PRIVATE UiUi::UiUi)
     add_test(NAME UiUiTraitPropagationTests COMMAND UiUiTraitPropagationTests)
+    add_executable(UiUiGlobalStateTests Tests/Application/GlobalStateTests.cpp)
+    target_link_libraries(UiUiGlobalStateTests PRIVATE UiUi::UiUi)
+    target_include_directories(UiUiGlobalStateTests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+    add_test(NAME UiUiGlobalStateTests COMMAND UiUiGlobalStateTests)
     add_executable(UiUiGlassTintAmountTests Tests/Glass/GlassTintAmountTests.cpp)
     target_link_libraries(UiUiGlassTintAmountTests PRIVATE UiUi::UiUi)
     target_include_directories(UiUiGlassTintAmountTests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")

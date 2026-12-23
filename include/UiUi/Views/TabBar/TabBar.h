@@ -9,6 +9,10 @@
 #include "UiUi/Gestures/ContinuousSelectionGestureRecognizer/ContinuousSelectionGestureRecognizer.h"
 
 namespace uiui {
+namespace detail {
+class Subscription;
+} // namespace detail
+
 namespace detail::tabBar {
 class ContentView;
 } // namespace detail::tabBar
@@ -159,6 +163,7 @@ class TabBar : public View {
     std::vector<TabBarItem> items_;
     std::vector<std::shared_ptr<Control>> buttons_;
     std::shared_ptr<detail::glass::GlassGroupView> glassGroupView_;
+    std::unique_ptr<detail::Subscription> glassTintSubscription_;
     std::shared_ptr<detail::tabBar::ContentView> contentView_;
     std::shared_ptr<LiquidLensView> selectionLensView_;
     std::shared_ptr<FlexInteraction> flexInteraction_;

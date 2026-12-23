@@ -4,6 +4,7 @@
 //
 
 #pragma once
+#include "Source/Application/Internal/GlobalState.h"
 #include "Source/Glass/GlassGroupView/GlassGroupView.h"
 #include "UiUi/Views/View/View.h"
 #include <vector>
@@ -53,6 +54,9 @@ class PlatterContainerView final : public View {
     private:
     void resolveGlass();
 
+    // Resolves the union's glass and the fading platters' again for a new appearance or tint amount.
+    void refreshGlassMaterials();
+
     std::shared_ptr<glass::GlassGroupView> makeGlass() const;
 
     glass::ResolvedGlass resolvedGlassFor(ipr::Size size) const;
@@ -61,5 +65,6 @@ class PlatterContainerView final : public View {
     ipr::Size materialSize_;
     std::vector<std::shared_ptr<glass::GlassGroupView>> fadingGlasses_;
     std::vector<ipr::Size> fadingMaterialSizes_;
+    Subscription glassTintSubscription_;
 };
 } // namespace uiui::detail::navigationBar
