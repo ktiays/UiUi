@@ -49,9 +49,14 @@ void fonts() {
     );
     require(Font() == Font::system(17), "The default font is not the 17-point system font");
     require(!Font::named("NoSuchFont-Regular", 12), "An unknown face was substituted");
-    const auto named = Font::named("Helvetica", 12);
+#if defined(_WIN32)
+    const char *namedFamily = "Arial";
+#else
+    const char *namedFamily = "Helvetica";
+#endif
+    const auto named = Font::named(namedFamily, 12);
     require(
-        named && named->familyName() == "Helvetica" && named->pointSize() == 12, "A named face was not found"
+        named && named->familyName() == namedFamily && named->pointSize() == 12, "A named face was not found"
     );
     require(named->withItalic().isItalic(), "Italic face missing");
     bool rejected = false;
