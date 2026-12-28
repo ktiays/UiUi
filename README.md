@@ -2,14 +2,14 @@
 
 ![UiUi controls with Liquid Glass lenses lifted on the tab bar, switch, and slider](Documentation/Images/UiUi.webp)
 
-**UiUi** is a UIKit-style cross-platform C++20 UI framework in namespace `uiui`, bringing UIKit's programming model, interaction feel, and visual craft to **iOS, macOS, Android, and the Web**.
+**UiUi** is a UIKit-style cross-platform C++20 UI framework in namespace `uiui`, bringing UIKit's programming model, interaction feel, and visual craft to **iOS, macOS, Android, Windows, and the Web**.
 
 Designed around UIKit's familiar architecture — views, view controllers, responder chains, gesture arbitration, spring-driven animations, Dynamic Type, trait propagation, and glass/vibrancy materials — UiUi pairs directly with [IPR](https://github.com/ktiays/IPR) for layer-tree GPU rendering (Metal, Vulkan, WebGPU, and WebGL 2) with no intermediate rendering abstraction:
 
 - **UIKit-shaped hierarchy & navigation**: `View`, `Window`, `WindowScene`, `ViewController`, `NavigationController`, `SplitViewController`, `SheetPresentationController`, `AlertController`, and `CollectionView` (flow, compositional, list, and diffable data sources).
 - **Native-feeling controls & materials**: `Button`, `Switch`, `Slider`, `Stepper`, `SegmentedControl`, `TabBar`, `PageControl`, `PickerView`, `ScrollView`, `ContextMenuInteraction`, `PointerInteraction`, `FlexInteraction`, `LiquidLens`, and `VisualEffectView` (blur, vibrancy, and glass effects).
 - **Fluid motion & gesture arbitration**: UIKit-style multi-touch and pointer routing, gesture recognizer failure dependencies and exclusions, in-process spring animations, and rubber-band scroll physics.
-- **Cross-platform hosts & gallery**: ships with `KitGallery` running the same C++ UI across AppKit (macOS), UIKit (iOS), Android (Vulkan), and WebAssembly (WebGPU / WebGL 2).
+- **Cross-platform hosts & gallery**: ships with `KitGallery` running the same C++ UI across AppKit (macOS), UIKit (iOS), Android (Vulkan), Win32 (Windows, WebGPU via Dawn), and WebAssembly (WebGPU / WebGL 2).
 
 ## Dependencies and quick start
 
@@ -30,6 +30,8 @@ cmake -S . -B .build/release -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DUI
 cmake --build .build/release
 ctest --test-dir .build/release --output-on-failure
 ```
+
+On Windows, configure with `-DIPR_WEBGPU=ON` and a native Windows Dawn package (`-DDawn_DIR=<dawn>/lib/cmake/Dawn`); see [Documentation/Windows.md](Documentation/Windows.md).
 
 ### Managing the IPR dependency
 
@@ -78,6 +80,7 @@ spring.update(position, velocity, 100, 1.0 / 60.0);
 - **macOS & iOS**: Open [`KitGallery/Darwin/KitGallery.xcodeproj`](KitGallery/Darwin/KitGallery.xcodeproj), select **KitGallery** (macOS) or **KitGalleryIOS** (iPhone / iPad), and run (**⌘R**). Or build and launch on macOS with `./script/build_and_run.sh`. See [KitGallery/README.md](KitGallery/README.md).
 - **Web (WebGPU & WebGL 2)**: Build, serve, and watch the WebAssembly gallery with `./script/run_web.sh` (or `./script/build_and_run.sh --web`). See [KitGallery/Web/README.md](KitGallery/Web/README.md).
 - **Android (Vulkan)**: Build and install the Vulkan-backed Android gallery from `KitGallery/Android/`. See [KitGallery/Android/README.md](KitGallery/Android/README.md).
+- **Windows (WebGPU via Dawn)**: Build `KitGalleryWin32` (output `KitGallery.exe`) with CMake and Ninja against a native Windows Dawn package. See [Documentation/Windows.md](Documentation/Windows.md).
 
 ## Third-party components
 
