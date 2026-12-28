@@ -13,7 +13,11 @@
 #include <iostream>
 #include <limits>
 #include <stdexcept>
+#if defined(_MSC_VER)
+#include <process.h>
+#else
 #include <unistd.h>
+#endif
 
 #ifndef UIUI_TESTS_EXPECT_SYSTEM_RESOURCES
 #define UIUI_TESTS_EXPECT_SYSTEM_RESOURCES 1
@@ -41,6 +45,30 @@ std::vector<uint8_t> validArchive() {
 void write(const std::filesystem::path &path, const std::vector<uint8_t> &data) {
     std::ofstream file(path, std::ios::binary | std::ios::trunc);
     file.write(reinterpret_cast<const char *>(data.data()), static_cast<std::streamsize>(data.size()));
+}
+
+int processId() {
+#if defined(_MSC_VER)
+    return _getpid();
+#else
+    return getpid();
+#endif
+}
+
+void setResourcePathEnv(const std::filesystem::path &path) {
+#if defined(_MSC_VER)
+    _putenv_s("UIUI_RESOURCES_PATH", path.string().c_str());
+#else
+    setenv("UIUI_RESOURCES_PATH", path.c_str(), 1);
+#endif
+}
+
+void unsetResourcePathEnv() {
+#if defined(_MSC_VER)
+    _putenv_s("UIUI_RESOURCES_PATH", "");
+#else
+    unsetenv("UIUI_RESOURCES_PATH");
+#endif
 }
 
 void structuralValidation() {
@@ -131,7 +159,7 @@ void structuralValidation() {
 
 void systemResourcesLookup() {
     const auto directory =
-        std::filesystem::temp_directory_path() / ("UiUiResourceBundleTests-" + std::to_string(getpid()));
+        std::filesystem::temp_directory_path() / ("UiUiResourceBundleTests-" + std::to_string(processId()));
     std::filesystem::create_directories(directory);
     const auto archive = directory / "Custom.resources";
     write(archive, validArchive());
@@ -143,7 +171,7 @@ void systemResourcesLookup() {
     require(ResourceBundle::system() == custom, "System resources were loaded more than once");
 
     // An explicit path is authoritative, even when it is missing and other locations exist.
-    setenv("UIUI_RESOURCES_PATH", archive.c_str(), 1);
+    setResourcePathEnv(archive);
     ResourceBundle::setSystemResourcesPath(missing);
     require(!ResourceBundle::system(), "A missing explicit path fell back to another location");
     require(!Image::systemNamed("square"), "A symbol resolved without system resources");
@@ -151,12 +179,12 @@ void systemResourcesLookup() {
     // Without an explicit path the environment variable is authoritative.
     ResourceBundle::setSystemResourcesPath(std::nullopt);
     require(ResourceBundle::system() != nullptr, "UIUI_RESOURCES_PATH was not loaded");
-    setenv("UIUI_RESOURCES_PATH", missing.c_str(), 1);
+    setResourcePathEnv(missing);
     ResourceBundle::setSystemResourcesPath(std::nullopt);
     require(!ResourceBundle::system(), "A missing UIUI_RESOURCES_PATH fell back to another location");
 
     // The default lookup finds the build's UiUi.resources beside this executable.
-    unsetenv("UIUI_RESOURCES_PATH");
+    unsetResourcePathEnv();
     ResourceBundle::setSystemResourcesPath(std::nullopt);
     require(
         (ResourceBundle::system() != nullptr) == UIUI_TESTS_EXPECT_SYSTEM_RESOURCES,
