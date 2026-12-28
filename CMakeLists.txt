@@ -4,6 +4,11 @@
 cmake_minimum_required(VERSION 3.20)
 project(UiUi VERSION 0.1.0 LANGUAGES CXX)
 
+# Sources contain UTF-8 string literals (tests and UI text): MSVC must read and encode them as UTF-8.
+if(MSVC)
+    add_compile_options(/utf-8)
+endif()
+
 set(UIUI_IPR_DEFAULT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/External/IPR")
 set(UIUI_IPR_SOURCE_DIR "${UIUI_IPR_DEFAULT_DIR}" CACHE PATH
     "IPR source checkout (defaults to External/IPR, fetched automatically)")
@@ -331,6 +336,15 @@ elseif(EMSCRIPTEN)
     set_source_files_properties(Platform/Web/Images/ImageDecoder.cpp PROPERTIES
         INCLUDE_DIRECTORIES "${EMSCRIPTEN_ROOT_PATH}/third_party"
         COMPILE_OPTIONS "$<$<NOT:$<CONFIG:Debug>>:-O2>")
+elseif(WIN32)
+    # The Windows build: images through the vendored stb_image, vector glyphs through the software
+    # rasterizer, resources beside the executable (or compiled in by cmake/Windows.cmake).
+    target_sources(UiUi PRIVATE
+        Platform/Windows/Application/DefaultWritingDirection.cpp
+        Platform/Windows/Images/ImageDecoder.cpp
+        Platform/Windows/Images/PathRasterizer.cpp
+        Platform/Windows/Resources/ResourceLocation.cpp
+    )
 else()
     target_sources(UiUi PRIVATE
         Source/Application/Internal/UnsupportedDefaultWritingDirection.cpp
@@ -538,6 +552,18 @@ if(UIUI_BUILD_ANDROID)
         message(FATAL_ERROR "UiUiAndroid requires Android")
     endif()
     include(cmake/Android.cmake)
+endif()
+
+set(UIUI_WIN32_DEFAULT OFF)
+if(WIN32 AND NOT EMSCRIPTEN AND NOT ANDROID)
+    set(UIUI_WIN32_DEFAULT ON)
+endif()
+option(UIUI_BUILD_WIN32 "Build the Windows (Win32) host" ${UIUI_WIN32_DEFAULT})
+if(UIUI_BUILD_WIN32)
+    if(NOT WIN32)
+        message(FATAL_ERROR "UiUiWin32 requires Windows")
+    endif()
+    include(cmake/Windows.cmake)
 endif()
 
 # Tests drive contacts through the shared touch input support (Tests/Support/TouchInput.h), included

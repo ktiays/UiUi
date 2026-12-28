@@ -66,6 +66,14 @@ EdgeInsets add(EdgeInsets a, EdgeInsets b) {
     return {a.top + b.top, a.left + b.left, a.bottom + b.bottom, a.right + b.right};
 }
 
+// Pixel-rounded bounds can differ by a unit in the last place from an offset that was clamped and rounded
+// separately (display scales other than 1 and 2, for example). A disagreement below half a pixel is in bounds.
+bool offsetOutsideBounds(ipr::Point offset, ipr::Point minimum, ipr::Point maximum) {
+    constexpr double tolerance = 0.5;
+    return offset.x < minimum.x - tolerance || offset.x > maximum.x + tolerance ||
+           offset.y < minimum.y - tolerance || offset.y > maximum.y + tolerance;
+}
+
 double distanceToRect(ipr::Point point, ipr::Rect rect) {
     const double dx = std::max({rect.origin.x - point.x, 0.0, point.x - (rect.origin.x + rect.size.width)});
     const double dy = std::max({rect.origin.y - point.y, 0.0, point.y - (rect.origin.y + rect.size.height)});
@@ -1017,7 +1025,8 @@ bool ScrollView::canScrollVertically() const {
 bool ScrollView::catchesScrollingAtTouchDown() const {
     const auto offset = contentOffset();
     return storage_->enabled_ &&
-           (storage_->decelerationPaused_ || clampScrollOffsetToBounds(offset) != offset);
+           (storage_->decelerationPaused_ ||
+            offsetOutsideBounds(offset, minimumScrollOffset(), maximumScrollOffset()));
 }
 
 void ScrollView::flashScrollIndicators() {
@@ -1497,7 +1506,7 @@ void ScrollView::beginTrackingWithEvent(double timestamp, ScrollDeviceCategory c
         return;
     }
     const auto offset = contentOffset();
-    const bool outside = clamp(offset, minimumContentOffset(), maximumContentOffset()) != offset;
+    const bool outside = offsetOutsideBounds(offset, minimumContentOffset(), maximumContentOffset());
     const bool moving = s.decelerating_ && s.velocity_ != ipr::Point{};
     if (s.decelerating_ && !s.animating_ && !outside) {
         ++s.revision_;
@@ -1540,7 +1549,7 @@ void ScrollView::pointerTrackingEnded() {
         stopScrollingNotify(true, false);
     }
     if (wasTracking && !s.panUpdated_ && !s.decelerating_ && !s.animating_ && s.enabled_ &&
-        clampScrollOffsetToBounds(contentOffset()) != contentOffset()) {
+        offsetOutsideBounds(contentOffset(), minimumScrollOffset(), maximumScrollOffset())) {
         s.velocity_ = {};
         s.target_ = clampScrollOffsetToBounds(contentOffset());
         s.decelerating_ = true;
@@ -1952,7 +1961,7 @@ void ScrollView::endPanNormal(double timestamp) {
         std::max(low.x, detail::roundToPixel(inset.right_ + s.contentSize_.width, scale) - viewport.width),
         std::max(low.y, detail::roundToPixel(inset.bottom_ + s.contentSize_.height, scale) - viewport.height)
     };
-    const bool outside = clamp(offset, low, high) != offset;
+    const bool outside = offsetOutsideBounds(offset, low, high);
     const double now = mediaTime(timestamp);
     // Anchor deceleration starting offset and timestamp at the current position.
     s.lastUpdateOffset_ = offset;
