@@ -554,6 +554,18 @@ if(UIUI_BUILD_ANDROID)
     include(cmake/Android.cmake)
 endif()
 
+set(UIUI_WIN32_DEFAULT OFF)
+if(WIN32 AND NOT EMSCRIPTEN AND NOT ANDROID)
+    set(UIUI_WIN32_DEFAULT ON)
+endif()
+option(UIUI_BUILD_WIN32 "Build the Windows (Win32) host" ${UIUI_WIN32_DEFAULT})
+if(UIUI_BUILD_WIN32)
+    if(NOT WIN32)
+        message(FATAL_ERROR "UiUiWin32 requires Windows")
+    endif()
+    include(cmake/Windows.cmake)
+endif()
+
 # Tests drive contacts through the shared touch input support (Tests/Support/TouchInput.h), included
 # root-relative; it builds digitizer frames with the header-only testing::TouchDigitizer.
 if(UIUI_BUILD_TESTS)
